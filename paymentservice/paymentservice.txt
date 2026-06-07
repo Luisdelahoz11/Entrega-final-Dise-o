@@ -1,0 +1,3662 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   nb-configuration.xml
+│   paymentservice.txt
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───payment
+│   │   │       ├───client
+│   │   │       │       NotificationClient.java
+│   │   │       │       RentalClient.java
+│   │   │       │       ReservationClient.java
+│   │   │       │       UserClient.java
+│   │   │       │       WompiClient.java
+│   │   │       │       
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       ChargeRequestDto.java
+│   │   │       │       LedgerRequestDto.java
+│   │   │       │       PromotionRequestDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       DuplicateTransactionException.java
+│   │   │       │       PaymentDeclinedException.java
+│   │   │       │       PromotionNotFoundException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       AppliedPromotion.java
+│   │   │       │       LedgerEntry.java
+│   │   │       │       OwnerBalance.java
+│   │   │       │       Promotion.java
+│   │   │       │       Transaction.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       FinanceServlet.java
+│   │   │       │       PaymentServlet.java
+│   │   │       │       PromotionServlet.java
+│   │   │       │       WebhookServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       LedgerDao.java
+│   │   │       │       LedgerDaoImpl.java
+│   │   │       │       OwnerBalanceDao.java
+│   │   │       │       OwnerBalanceDaoImpl.java
+│   │   │       │       PromotionDao.java
+│   │   │       │       PromotionDaoImpl.java
+│   │   │       │       TransactionDao.java
+│   │   │       │       TransactionDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       FinanceService.java
+│   │   │       │       PaymentService.java
+│   │   │       │       PromotionService.java
+│   │   │       │       WompiService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               JwtUtil.java
+│   │   │               SignatureUtil.java
+│   │   │               
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   payment.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───META-INF
+    │   │       persistence.xml
+    │   │       
+    │   └───payment
+    │       ├───client
+    │       │       NotificationClient.class
+    │       │       RentalClient.class
+    │       │       ReservationClient.class
+    │       │       UserClient.class
+    │       │       WompiClient.class
+    │       │       
+    │       ├───config
+    │       │       DatabaseConfig.class
+    │       │       
+    │       ├───dto
+    │       │       ChargeRequestDto.class
+    │       │       LedgerRequestDto.class
+    │       │       PromotionRequestDto.class
+    │       │       
+    │       ├───exception
+    │       │       ApiException.class
+    │       │       DuplicateTransactionException.class
+    │       │       PaymentDeclinedException.class
+    │       │       PromotionNotFoundException.class
+    │       │       
+    │       ├───factory
+    │       │       DaoFactory.class
+    │       │       
+    │       ├───model
+    │       │       AppliedPromotion.class
+    │       │       LedgerEntry.class
+    │       │       OwnerBalance.class
+    │       │       Promotion.class
+    │       │       Transaction.class
+    │       │       
+    │       ├───presentation
+    │       │       FinanceServlet.class
+    │       │       PaymentServlet.class
+    │       │       PromotionServlet.class
+    │       │       WebhookServlet.class
+    │       │       
+    │       ├───repository
+    │       │       LedgerDao.class
+    │       │       LedgerDaoImpl.class
+    │       │       OwnerBalanceDao.class
+    │       │       OwnerBalanceDaoImpl.class
+    │       │       PromotionDao.class
+    │       │       PromotionDaoImpl.class
+    │       │       TransactionDao.class
+    │       │       TransactionDaoImpl.class
+    │       │       
+    │       ├───service
+    │       │       FinanceService.class
+    │       │       PaymentService.class
+    │       │       PromotionService.class
+    │       │       WompiService.class
+    │       │       
+    │       └───util
+    │               JsonUtil.class
+    │               JwtUtil.class
+    │               SignatureUtil.class
+    │               
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    ├───payment
+    │   │   index.html
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───META-INF
+    │       │   │       persistence.xml
+    │       │   │       
+    │       │   └───payment
+    │       │       ├───client
+    │       │       │       NotificationClient.class
+    │       │       │       RentalClient.class
+    │       │       │       ReservationClient.class
+    │       │       │       UserClient.class
+    │       │       │       WompiClient.class
+    │       │       │       
+    │       │       ├───config
+    │       │       │       DatabaseConfig.class
+    │       │       │       
+    │       │       ├───dto
+    │       │       │       ChargeRequestDto.class
+    │       │       │       LedgerRequestDto.class
+    │       │       │       PromotionRequestDto.class
+    │       │       │       
+    │       │       ├───exception
+    │       │       │       ApiException.class
+    │       │       │       DuplicateTransactionException.class
+    │       │       │       PaymentDeclinedException.class
+    │       │       │       PromotionNotFoundException.class
+    │       │       │       
+    │       │       ├───factory
+    │       │       │       DaoFactory.class
+    │       │       │       
+    │       │       ├───model
+    │       │       │       AppliedPromotion.class
+    │       │       │       LedgerEntry.class
+    │       │       │       OwnerBalance.class
+    │       │       │       Promotion.class
+    │       │       │       Transaction.class
+    │       │       │       
+    │       │       ├───presentation
+    │       │       │       FinanceServlet.class
+    │       │       │       PaymentServlet.class
+    │       │       │       PromotionServlet.class
+    │       │       │       WebhookServlet.class
+    │       │       │       
+    │       │       ├───repository
+    │       │       │       LedgerDao.class
+    │       │       │       LedgerDaoImpl.class
+    │       │       │       OwnerBalanceDao.class
+    │       │       │       OwnerBalanceDaoImpl.class
+    │       │       │       PromotionDao.class
+    │       │       │       PromotionDaoImpl.class
+    │       │       │       TransactionDao.class
+    │       │       │       TransactionDaoImpl.class
+    │       │       │       
+    │       │       ├───service
+    │       │       │       FinanceService.class
+    │       │       │       PaymentService.class
+    │       │       │       PromotionService.class
+    │       │       │       WompiService.class
+    │       │       │       
+    │       │       └───util
+    │       │               JsonUtil.class
+    │       │               JwtUtil.class
+    │       │               SignatureUtil.class
+    │       │               
+    │       └───lib
+    │               checker-qual-3.49.3.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               jackson-annotations-2.12.7.jar
+    │               jackson-core-2.12.7.jar
+    │               jackson-databind-2.12.7.1.jar
+    │               jjwt-api-0.12.6.jar
+    │               jjwt-impl-0.12.6.jar
+    │               jjwt-jackson-0.12.6.jar
+    │               postgresql-42.7.7.jar
+    │               
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\client\NotificationClient.java
+==================================================
+
+package payment.client;
+
+import payment.config.DatabaseConfig;
+
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Cliente de comunicación con el Notification Service para envíos de alertas
+ * transaccionales.
+ */
+public class NotificationClient {
+
+    private String getNotifUrl() {
+        // Lee la URL de config.properties automáticamente
+        return DatabaseConfig.getInstance().getProperty("notification.service.url", "http://localhost:8080/notification-servicew");
+    }
+
+    public void enviarConfirmacionPago(String email, long montoCOP) {
+        String json = "{"
+                + "\"event\":\"pago.aprobado\","
+                + "\"to\":\"" + email + "\","
+                + "\"channel\":[\"email\",\"push\"],"
+                + "\"data\":{\"monto\":" + montoCOP + "}"
+                + "}";
+        enviarAsync(json);
+    }
+
+    public void enviarPagoFallido(String email) {
+        String json = "{"
+                + "\"event\":\"pago.fallido\","
+                + "\"to\":\"" + email + "\","
+                + "\"channel\":[\"email\",\"push\"],"
+                + "\"data\":{\"message\":\"Tu pago no pudo procesarse\"}"
+                + "}";
+        enviarAsync(json);
+    }
+
+    private void enviarAsync(String json) {
+        new Thread(() -> {
+            try {
+                // Se construye la URL completa
+                URL url = new URL(getNotifUrl() + "/api/notifications/send");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Content-Type", "application/json");
+                conn.setDoOutput(true);
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(json.getBytes(StandardCharsets.UTF_8));
+                }
+                conn.getResponseCode();
+                conn.disconnect();
+            } catch (Exception e) {
+                System.err.println("Error en NotificationClient enviando notificación asíncrona: " + e.getMessage());
+            }
+        }).start();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\client\RentalClient.java
+==================================================
+
+package payment.client;
+
+import payment.config.DatabaseConfig;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+/**
+ * Cliente para interactuar de forma síncrona/asíncrona con el Rental Service.
+ */
+public class RentalClient {
+
+    private String getRentalUrl() {
+        return DatabaseConfig.getInstance().getProperty("services.rental.url", "http://localhost:8080/RentalService");
+    }
+
+    public void confirmarPago(String referencia) {
+        String rentalId = referencia.replace("rnt_", "");
+        llamarPatch(getRentalUrl() + "/api/rentals/" + rentalId + "/payment-confirmed");
+    }
+
+    public void notificarPagoFallido(String referencia) {
+        String rentalId = referencia.replace("rnt_", "");
+        llamarPatch(getRentalUrl() + "/api/rentals/" + rentalId + "/payment-failed");
+    }
+
+    private void llamarPatch(String urlStr) {
+        // Ejecución en un hilo independiente para evitar demorar el HttpServletResponse
+        new Thread(() -> {
+            try {
+                URL url = new URL(urlStr);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("PATCH");
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
+                conn.getResponseCode(); // Ejecuta la llamada
+                conn.disconnect();
+            } catch (Exception e) {
+                System.err.println("Error notificando al Rental Service en: " + urlStr + " -> " + e.getMessage());
+            }
+        }).start();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\client\ReservationClient.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package payment.client;
+
+import payment.config.DatabaseConfig;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+/**
+ * Cliente para notificar al Reservation Service
+ * cuando un pago de anticipo es aprobado o falla.
+ */
+public class ReservationClient {
+
+    private String getReservationUrl() {
+        return DatabaseConfig.getInstance().getProperty(
+            "services.reservation.url", "http://localhost:8080/ReservationService"
+        );
+    }
+
+    public void confirmarPagoReserva(String referencia) {
+        String reservaId = referencia.replace("res_", "");
+        llamarPatch(getReservationUrl() + "/api/reservations/" + reservaId + "/payment-confirmed");
+    }
+
+    public void notificarPagoFallidoReserva(String referencia) {
+        String reservaId = referencia.replace("res_", "");
+        llamarPatch(getReservationUrl() + "/api/reservations/" + reservaId + "/payment-failed");
+    }
+
+    private void llamarPatch(String urlStr) {
+        new Thread(() -> {
+            try {
+                URL url = new URL(urlStr);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("PATCH");
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
+                conn.getResponseCode();
+                conn.disconnect();
+            } catch (Exception e) {
+                System.err.println("Error notificando al Reservation Service: "
+                    + urlStr + " -> " + e.getMessage());
+            }
+        }).start();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\client\UserClient.java
+==================================================
+
+package payment.client;
+
+import payment.config.DatabaseConfig;
+import payment.util.JsonUtil;
+
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Cliente síncrono para consumir datos del User Service (Nombres, emails, roles).
+ */
+public class UserClient {
+
+    private String getUserUrl() {
+        return DatabaseConfig.getInstance().getProperty("services.user.url", "http://localhost:8080/user");
+    }
+
+    public String obtenerEmail(String userId) {
+        try {
+            String respuesta = get("/api/users/" + userId);
+            return JsonUtil.extractString(respuesta, "email");
+        } catch (Exception e) {
+            System.err.println("UserClient.obtenerEmail error: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public String obtenerNombre(String userId) {
+        try {
+            String respuesta = get("/api/users/" + userId);
+            return JsonUtil.extractString(respuesta, "full_name");
+        } catch (Exception e) {
+            System.err.println("UserClient.obtenerNombre error: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public String obtenerPerfil(String userId) {
+        try {
+            return get("/api/users/" + userId);
+        } catch (Exception e) {
+            System.err.println("UserClient.obtenerPerfil error: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private String get(String endpoint) throws Exception {
+        URL url = new URL(getUserUrl() + endpoint);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("Content-Type", "application/json");
+        conn.setConnectTimeout(5000);
+        conn.setReadTimeout(5000);
+
+        int status = conn.getResponseCode();
+        try (InputStream is = status >= 400 ? conn.getErrorStream() : conn.getInputStream()) {
+            String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            if (status >= 400) {
+                throw new RuntimeException("User Service respondió " + status + ": " + body);
+            }
+            return body;
+        } finally {
+            conn.disconnect();
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\client\WompiClient.java
+==================================================
+
+package payment.client;
+
+import payment.config.DatabaseConfig;
+
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Cliente HTTP para interactuar directamente con la API REST de Wompi.
+ */
+public class WompiClient {
+
+    private String getBaseUrl() {
+        return DatabaseConfig.getInstance().getProperty("wompi.base.url", "https://sandbox.wompi.co/v1");
+    }
+
+    private String getPrivateKey() {
+        return DatabaseConfig.getInstance().getProperty("wompi.private.key", "prv_test_dummy");
+    }
+
+    public String post(String endpoint, String jsonBody) throws Exception {
+        URL url = new URL(getBaseUrl() + endpoint);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("POST");
+        conn.setRequestProperty("Authorization", "Bearer " + getPrivateKey());
+        conn.setRequestProperty("Content-Type", "application/json");
+        conn.setDoOutput(true);
+        conn.setConnectTimeout(10000);
+        conn.setReadTimeout(15000);
+
+        try (OutputStream os = conn.getOutputStream()) {
+            os.write(jsonBody.getBytes(StandardCharsets.UTF_8));
+        }
+
+        int statusCode = conn.getResponseCode();
+        try (InputStream is = statusCode >= 400 ? conn.getErrorStream() : conn.getInputStream()) {
+            String respuesta = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            if (statusCode >= 400) {
+                throw new RuntimeException("Wompi respondió con código de error " + statusCode + ": " + respuesta);
+            }
+            return respuesta;
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    public String get(String endpoint) throws Exception {
+        URL url = new URL(getBaseUrl() + endpoint);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("Authorization", "Bearer " + getPrivateKey());
+        conn.setConnectTimeout(10000);
+        conn.setReadTimeout(15000);
+
+        int statusCode = conn.getResponseCode();
+        try (InputStream is = statusCode >= 400 ? conn.getErrorStream() : conn.getInputStream()) {
+            String respuesta = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            if (statusCode >= 400) {
+                throw new RuntimeException("Wompi respondió con error " + statusCode + ": " + respuesta);
+            }
+            return respuesta;
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    public String getPublic(String endpoint) throws Exception {
+        URL url = new URL(getBaseUrl() + endpoint);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setConnectTimeout(10000);
+        conn.setReadTimeout(15000);
+
+        int statusCode = conn.getResponseCode();
+        try (InputStream is = statusCode >= 400 ? conn.getErrorStream() : conn.getInputStream()) {
+            String respuesta = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            if (statusCode >= 400) {
+                throw new RuntimeException("Wompi público respondió con error " + statusCode + ": " + respuesta);
+            }
+            return respuesta;
+        } finally {
+            conn.disconnect();
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\config\DatabaseConfig.java
+==================================================
+
+package payment.config;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+/**
+ * Patrón Singleton: Centraliza la carga de properties y la provisión 
+ * de conexiones JDBC de manera segura en el entorno de Tomcat.
+ */
+public class DatabaseConfig {
+
+    private static DatabaseConfig instance;
+    private Properties props;
+
+    private DatabaseConfig() {
+        props = new Properties();
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if (input == null) {
+                // Fallbacks para el ambiente local
+                props.setProperty("db.url", "jdbc:postgresql://localhost:5432/payment_db");
+                props.setProperty("db.user", "duban");
+                props.setProperty("db.password", "DubanPro123!");
+                props.setProperty("wompi.public.key", "pub_test_dummy");
+                props.setProperty("wompi.private.key", "prv_test_dummy");
+                props.setProperty("wompi.integrity.secret", "secret_integrity_test");
+                props.setProperty("wompi.events.secret", "secret_events_test");
+            } else {
+                props.load(input);
+            }
+            Class.forName("org.postgresql.Driver");
+        } catch (Exception e) {
+            throw new RuntimeException("Error cargando configuración en el Singleton DatabaseConfig", e);
+        }
+    }
+
+    public static synchronized DatabaseConfig getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConfig();
+        }
+        return instance;
+    }
+
+    public Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password")
+        );
+    }
+
+    public String getProperty(String key, String defaultValue) {
+        return props.getProperty(key, defaultValue);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\dto\ChargeRequestDto.java
+==================================================
+
+package payment.dto;
+
+/**
+ * DTO para la petición de cobro (POST /api/payments/charge)
+ */
+public class ChargeRequestDto {
+    private String cardToken;
+    private String clientEmail;
+    private String clientId;
+    private long montoCOP;
+    private String referencia;
+
+    // Getters y Setters
+    public String getCardToken() { return cardToken; }
+    public void setCardToken(String cardToken) { this.cardToken = cardToken; }
+
+    public String getClientEmail() { return clientEmail; }
+    public void setClientEmail(String clientEmail) { this.clientEmail = clientEmail; }
+
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
+
+    public long getMontoCOP() { return montoCOP; }
+    public void setMontoCOP(long montoCOP) { this.montoCOP = montoCOP; }
+
+    public String getReferencia() { return referencia; }
+    public void setReferencia(String referencia) { this.referencia = referencia; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\dto\LedgerRequestDto.java
+==================================================
+
+package payment.dto;
+
+/**
+ * DTO para registrar un movimiento manual en el libro mayor (POST /api/payments/finance/ledger)
+ */
+public class LedgerRequestDto {
+    private String type;         // INGRESO | EGRESO
+    private String reference;
+    private long amountCOP;
+    private String description;
+    private String ownerId;
+
+    // Getters y Setters
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+
+    public String getReference() { return reference; }
+    public void setReference(String reference) { this.reference = reference; }
+
+    public long getAmountCOP() { return amountCOP; }
+    public void setAmountCOP(long amountCOP) { this.amountCOP = amountCOP; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getOwnerId() { return ownerId; }
+    public void setOwnerId(String ownerId) { this.ownerId = ownerId; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\dto\PromotionRequestDto.java
+==================================================
+
+package payment.dto;
+
+/**
+ * DTO para la petición de creación o edición de promociones (POST /api/payments/promotions)
+ */
+public class PromotionRequestDto {
+    private String code;
+    private String description;
+    private double discount;
+    private long minAmount;
+    private int minRentals;
+    private String validFrom;
+    private String validUntil;
+
+    // Getters y Setters
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public double getDiscount() { return discount; }
+    public void setDiscount(double discount) { this.discount = discount; }
+
+    public long getMinAmount() { return minAmount; }
+    public void setMinAmount(long minAmount) { this.minAmount = minAmount; }
+
+    public int getMinRentals() { return minRentals; }
+    public void setMinRentals(int minRentals) { this.minRentals = minRentals; }
+
+    public String getValidFrom() { return validFrom; }
+    public void setValidFrom(String validFrom) { this.validFrom = validFrom; }
+
+    public String getValidUntil() { return validUntil; }
+    public void setValidUntil(String validUntil) { this.validUntil = validUntil; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\exception\ApiException.java
+==================================================
+
+package payment.exception;
+
+/**
+ * Excepción base del Payment Service.
+ * Todas las excepciones de dominio la extienden para que los controladores
+ * puedan atraparlas con un solo catch y devolver el código HTTP oportuno con un JSON de error.
+ */
+public class ApiException extends RuntimeException {
+
+    private final int httpStatus;
+
+    public ApiException(int httpStatus, String message) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public ApiException(int httpStatus, String message, Throwable cause) {
+        super(message, cause);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() {
+        return httpStatus;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\exception\DuplicateTransactionException.java
+==================================================
+
+package payment.exception;
+
+/**
+ * Se lanza cuando se intenta cobrar una referencia que ya fue pagada satisfactoriamente.
+ * HTTP 409 Conflict: previene la duplicidad de cobros.
+ */
+public class DuplicateTransactionException extends ApiException {
+
+    private final String reference;
+
+    public DuplicateTransactionException(String reference) {
+        super(409,
+            "Ya existe un pago aprobado en el sistema para la referencia '" + reference + "'. "
+            + "No se procesará un cobro duplicado para evitar cobros redundantes."
+        );
+        this.reference = reference;
+    }
+
+    public String getReference() { return reference; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\exception\PaymentDeclinedException.java
+==================================================
+
+package payment.exception;
+
+/**
+ * Se lanza cuando Wompi devuelve status = DECLINED o VOIDED para una transacción.
+ * HTTP 422 Unprocessable Entity.
+ */
+public class PaymentDeclinedException extends ApiException {
+
+    private final String wompiId;
+    private final String reference;
+
+    public PaymentDeclinedException(String wompiId, String reference) {
+        super(422,
+            "El pago fue rechazado por la pasarela de pagos (Referencia: " + reference
+            + ", Wompi ID: " + wompiId + "). "
+            + "Verifica los fondos de tu tarjeta, fecha de expiración o intenta con otro método de pago."
+        );
+        this.wompiId = wompiId;
+        this.reference = reference;
+    }
+
+    public PaymentDeclinedException(String reference) {
+        super(422,
+            "El pago fue rechazado (Referencia: " + reference + "). "
+            + "Verifica los datos de tu tarjeta o intenta con otro método de pago."
+        );
+        this.wompiId = null;
+        this.reference = reference;
+    }
+
+    public String getWompiId() { return wompiId; }
+    public String getReference() { return reference; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\exception\PromotionNotFoundException.java
+==================================================
+
+package payment.exception;
+
+/**
+ * Se lanza cuando no existe o ha expirado una promoción consultada.
+ * HTTP 404 Not Found.
+ */
+public class PromotionNotFoundException extends ApiException {
+
+    public PromotionNotFoundException(long id) {
+        super(404, "No existe ninguna campaña de promoción registrada con el ID: " + id);
+    }
+
+    public PromotionNotFoundException(String code) {
+        super(404, "No se encontró ninguna promoción activa o aplicable con el código de cupón: '" + code + "'");
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\factory\DaoFactory.java
+==================================================
+
+package payment.factory;
+
+import payment.repository.*;
+
+/**
+ * Patrón Fábrica (Factory): Abstrae y automatiza la creación de los DAOs
+ * desacoplándolos de las capas de negocio/servicios.
+ */
+public class DaoFactory {
+
+    private static TransactionDao transactionDaoInstance;
+    private static PromotionDao promotionDaoInstance;
+    private static LedgerDao ledgerDaoInstance;
+    private static OwnerBalanceDao ownerBalanceDaoInstance;
+
+    public static synchronized TransactionDao getTransactionDao() {
+        if (transactionDaoInstance == null) {
+            transactionDaoInstance = new TransactionDaoImpl();
+        }
+        return transactionDaoInstance;
+    }
+
+    public static synchronized PromotionDao getPromotionDao() {
+        if (promotionDaoInstance == null) {
+            promotionDaoInstance = new PromotionDaoImpl();
+        }
+        return promotionDaoInstance;
+    }
+
+    public static synchronized LedgerDao getLedgerDao() {
+        if (ledgerDaoInstance == null) {
+            ledgerDaoInstance = new LedgerDaoImpl();
+        }
+        return ledgerDaoInstance;
+    }
+
+    public static synchronized OwnerBalanceDao getOwnerBalanceDao() {
+        if (ownerBalanceDaoInstance == null) {
+            ownerBalanceDaoInstance = new OwnerBalanceDaoImpl();
+        }
+        return ownerBalanceDaoInstance;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\model\AppliedPromotion.java
+==================================================
+
+package payment.model;
+
+/**
+ * Registro de auditoría independiente para mapear qué transacciones usaron
+ * qué cupones de descuento, cuánto se ahorró y cuándo sucedió.
+ */
+public class AppliedPromotion {
+    private long id;
+    private long promoId;
+    private long transactionId;
+    private String clientId;
+    private double discountApplied;
+    private long savedAmountCOP;
+    private String appliedAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public long getPromoId() { return promoId; }
+    public void setPromoId(long promoId) { this.promoId = promoId; }
+
+    public long getTransactionId() { return transactionId; }
+    public void setTransactionId(long transactionId) { this.transactionId = transactionId; }
+
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
+
+    public double getDiscountApplied() { return discountApplied; }
+    public void setDiscountApplied(double discountApplied) { this.discountApplied = discountApplied; }
+
+    public long getSavedAmountCOP() { return savedAmountCOP; }
+    public void setSavedAmountCOP(long savedAmountCOP) { this.savedAmountCOP = savedAmountCOP; }
+
+    public String getAppliedAt() { return appliedAt; }
+    public void setAppliedAt(String appliedAt) { this.appliedAt = appliedAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\model\LedgerEntry.java
+==================================================
+
+package payment.model;
+
+/**
+ * Representación de un movimiento contable registrado en el libro mayor.
+ * 'INGRESO' = Entrada de efectivo por cobros de alquiler.
+ * 'EGRESO' = Salida por pago de mantenimiento u otros conceptos.
+ */
+public class LedgerEntry {
+    private long id;
+    private String type;         // INGRESO o EGRESO
+    private String reference;    // Referencia de la operación externa (ej. rnt_123, mnt_456)
+    private long amountCOP;      // Valor del movimiento contable (siempre positivo)
+    private String description;
+    private String clientId;     // ID del usuario de la app, opcional
+    private String ownerId;      // ID del arrendador dueño de la bicicleta, opcional
+    private String createdAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+
+    public String getReference() { return reference; }
+    public void setReference(String reference) { this.reference = reference; }
+
+    public long getAmountCOP() { return amountCOP; }
+    public void setAmountCOP(long amountCOP) { this.amountCOP = amountCOP; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
+
+    public String getOwnerId() { return ownerId; }
+    public void setOwnerId(String ownerId) { this.ownerId = ownerId; }
+
+    public String getCreatedAt() { return createdAt; }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\model\OwnerBalance.java
+==================================================
+
+package payment.model;
+
+/**
+ * Balance contable acumulado por un arrendador a nivel de base de datos.
+ * Se actualiza de forma asíncrona o sincrónica con base en los movimientos.
+ */
+public class OwnerBalance {
+    private String ownerId;
+    private long totalEarnings;  // Suma acumulada de INGRESOS
+    private long totalCosts;     // Suma acumulada de EGRESOS
+    private long netBalance;     // totalEarnings - totalCosts
+    private String lastUpdated;
+
+    // Getters y Setters
+    public String getOwnerId() { return ownerId; }
+    public void setOwnerId(String ownerId) { this.ownerId = ownerId; }
+
+    public long getTotalEarnings() { return totalEarnings; }
+    public void setTotalEarnings(long totalEarnings) { this.totalEarnings = totalEarnings; }
+
+    public long getTotalCosts() { return totalCosts; }
+    public void setTotalCosts(long totalCosts) { this.totalCosts = totalCosts; }
+
+    public long getNetBalance() { return netBalance; }
+    public void setNetBalance(long netBalance) { this.netBalance = netBalance; }
+
+    public String getLastUpdated() { return lastUpdated; }
+    public void setLastUpdated(String lastUpdated) { this.lastUpdated = lastUpdated; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\model\Promotion.java
+==================================================
+
+package payment.model;
+
+/**
+ * Modelo para las Promociones y cupones de descuento activos.
+ * Mapeado directo a la tabla "promotions".
+ */
+public class Promotion {
+    private long id;
+    private String code;
+    private String description;
+    private double discount;       // Fracción: 0.15 = 15% de descuento
+    private long minAmount;      // Monto mínimo en COP
+    private int minRentals;     // Número mínimo de alquileres anteriores requeridos
+    private String validFrom;      // Timestamp ISO o nulo
+    private String validUntil;     // Timestamp ISO o nulo
+    private boolean active;        // Soft-delete
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public double getDiscount() { return discount; }
+    public void setDiscount(double discount) { this.discount = discount; }
+
+    public long getMinAmount() { return minAmount; }
+    public void setMinAmount(long minAmount) { this.minAmount = minAmount; }
+
+    public int getMinRentals() { return minRentals; }
+    public void setMinRentals(int minRentals) { this.minRentals = minRentals; }
+
+    public String getValidFrom() { return validFrom; }
+    public void setValidFrom(String validFrom) { this.validFrom = validFrom; }
+
+    public String getValidUntil() { return validUntil; }
+    public void setValidUntil(String validUntil) { this.validUntil = validUntil; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\model\Transaction.java
+==================================================
+
+package payment.model;
+
+/**
+ * Modelo para las Transacciones financieras de cobro en Wompi.
+ * Mapeado directo a la tabla "transactions".
+ */
+public class Transaction {
+    private long id;
+    private String wompiId;
+    private String reference;
+    private String clientId;
+    private String clientEmail;
+    private long amountCOP;
+    private String status;         // APPROVED, PENDING, DECLINED, VOIDED
+    private String paymentMethod;  // CARD, NEQUI, PSE, etc.
+    private String promoApplied;   // Código de promoción, opcional
+    private String createdAt;
+    private String updatedAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getWompiId() { return wompiId; }
+    public void setWompiId(String wompiId) { this.wompiId = wompiId; }
+
+    public String getReference() { return reference; }
+    public void setReference(String reference) { this.reference = reference; }
+
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
+
+    public String getClientEmail() { return clientEmail; }
+    public void setClientEmail(String clientEmail) { this.clientEmail = clientEmail; }
+
+    public long getAmountCOP() { return amountCOP; }
+    public void setAmountCOP(long amountCOP) { this.amountCOP = amountCOP; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+
+    public String getPromoApplied() { return promoApplied; }
+    public void setPromoApplied(String promoApplied) { this.promoApplied = promoApplied; }
+
+    public String getCreatedAt() { return createdAt; }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+
+    public String getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(String updatedAt) { this.updatedAt = updatedAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\presentation\FinanceServlet.java
+==================================================
+
+package payment.presentation;
+
+import payment.dto.LedgerRequestDto;
+import payment.exception.ApiException;
+import payment.model.OwnerBalance;
+import payment.service.FinanceService;
+import payment.util.JsonUtil;
+import payment.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+@WebServlet(name = "FinanceServlet", urlPatterns = {"/api/payments/finance", "/api/payments/finance/*"})
+public class FinanceServlet extends HttpServlet {
+
+    private FinanceService financeService;
+
+    @Override
+    public void init() throws ServletException {
+        this.financeService = new FinanceService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de Autorización ausente."));
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token expirado o inválido."));
+            return;
+        }
+
+        String role = JwtUtil.extractRole(token);
+        String pathInfo = req.getPathInfo();
+
+        try {
+            // GET /api/payments/finance/summary?from=2026-01-01&to=2026-06-30
+            if (pathInfo != null && pathInfo.equals("/summary")) {
+                if (!"ADMIN".equals(role)) {
+                    resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    out.print(JsonUtil.errorJson("Restringido: Solo administradores pueden ver informes generales globales."));
+                    return;
+                }
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+
+                if (from == null || to == null) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Faltan parámetros 'from' o 'to' en la petición de resumen."));
+                    return;
+                }
+
+                long ingresos = financeService.sumarIngresos(from, to);
+                long egresos = financeService.sumarEgresos(from, to);
+
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.financeReportJson(ingresos, egresos, from, to));
+                return;
+            }
+
+            // GET /api/payments/finance/owner/{ownerId}/balance?from=&to=
+            if (pathInfo != null && pathInfo.contains("/owner/")) {
+                String[] segments = pathInfo.split("/");
+                // segments: ["", "owner", "{ownerId}", "balance"]
+                if (segments.length < 4) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Subruta de arrendador con parámetros de balance incompleta."));
+                    return;
+                }
+                String ownerId = segments[2];
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+
+                OwnerBalance balance = financeService.balanceArrendador(ownerId, from, to);
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(balance));
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Acción de consulta financiera no reconocida."));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno consultando balance: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Autenticación obligatoria."));
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token expirado o corrupto."));
+            return;
+        }
+
+        String role = JwtUtil.extractRole(token);
+        String pathInfo = req.getPathInfo();
+
+        try {
+            // POST /api/payments/finance/ledger
+            if (pathInfo != null && pathInfo.equals("/ledger")) {
+                if (!"ADMIN".equals(role)) {
+                    resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    out.print(JsonUtil.errorJson("Restringido: Solo administradores pueden registrar movimientos manuales."));
+                    return;
+                }
+
+                String body = readBody(req);
+                LedgerRequestDto dto = JsonUtil.fromJson(body, LedgerRequestDto.class);
+
+                if (dto == null || dto.getType() == null || dto.getReference() == null) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Carga incompleta para registrar en el libro mayor."));
+                    return;
+                }
+
+                financeService.registrarMovimiento(
+                    dto.getType(),
+                    dto.getReference(),
+                    dto.getAmountCOP(),
+                    dto.getDescription(),
+                    dto.getOwnerId()
+                );
+
+                resp.setStatus(HttpServletResponse.SC_CREATED);
+                out.print(JsonUtil.successJson("Movimiento contable registrado y balances actualizados de forma exitosa."));
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Acción de inserción contable no disponible."));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno persistiendo entrada contable: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        resp.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+        resp.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+        return sb.toString();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\presentation\PaymentServlet.java
+==================================================
+
+package payment.presentation;
+
+import payment.dto.ChargeRequestDto;
+import payment.exception.ApiException;
+import payment.model.Transaction;
+import payment.service.PaymentService;
+import payment.util.JsonUtil;
+import payment.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+
+@WebServlet(name = "PaymentServlet", urlPatterns = {"/api/payments", "/api/payments/*"})
+public class PaymentServlet extends HttpServlet {
+
+    private PaymentService paymentService;
+
+    @Override
+    public void init() throws ServletException {
+        this.paymentService = new PaymentService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("Falta especificar el recurso en la ruta."));
+            return;
+        }
+
+        try {
+            // GET /api/payments/transactions/client/{clientId}
+            if (pathInfo.startsWith("/transactions/client/")) {
+                String clientId = pathInfo.replaceAll("/transactions/client/", "");
+                if (clientId.isEmpty()) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("El clientId es obligatorio."));
+                    return;
+                }
+                List<Transaction> txList = paymentService.historialPorCliente(clientId);
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(txList));
+                return;
+            }
+
+            // GET /api/payments/transactions/{transactionId}
+            if (pathInfo.startsWith("/transactions/")) {
+                String idStr = pathInfo.replaceAll("/transactions/", "");
+                if (idStr.matches("\\d+")) {
+                    long id = Long.parseLong(idStr);
+                    Transaction tx = paymentService.consultarTransaccion(String.valueOf(id));
+                    if (tx == null) {
+                        resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                        out.print(JsonUtil.errorJson("No se encontró la transacción con ID: " + id));
+                    } else {
+                        resp.setStatus(HttpServletResponse.SC_OK);
+                        out.print(JsonUtil.toJson(tx));
+                    }
+                } else {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("ID de transacción no válido en la URL."));
+                }
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Recurso no encontrado."));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno del servidor: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String pathInfo = req.getPathInfo();
+        try {
+            // POST /api/payments/charge
+            if (pathInfo != null && pathInfo.equals("/charge")) {
+                String body = readBody(req);
+                ChargeRequestDto dto = JsonUtil.fromJson(body, ChargeRequestDto.class);
+
+                if (dto == null || dto.getCardToken() == null || dto.getReferencia() == null) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Datos incompletos para procesar el cobro."));
+                    return;
+                }
+
+                Transaction tx = paymentService.procesarCobro(
+                    dto.getCardToken(),
+                    dto.getClientEmail(),
+                    dto.getClientId(),
+                    dto.getMontoCOP(),
+                    dto.getReferencia()
+                );
+
+                resp.setStatus(HttpServletResponse.SC_CREATED);
+                out.print(JsonUtil.toJson(tx));
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Ruta de acción no encontrada."));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error procesando cobro: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        resp.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+        resp.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, DELETE");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest req, HttpServletResponse resp, PrintWriter out) {
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de Autorización ausente."));
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de Autorización expirado o corrupto."));
+            return false;
+        }
+        return true;
+    }
+
+    private String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+        return sb.toString();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\presentation\PromotionServlet.java
+==================================================
+
+package payment.presentation;
+
+import payment.dto.PromotionRequestDto;
+import payment.exception.ApiException;
+import payment.model.Promotion;
+import payment.service.PromotionService;
+import payment.util.JsonUtil;
+import payment.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+
+@WebServlet(name = "PromotionServlet", urlPatterns = {"/api/payments/promotions", "/api/payments/promotions/*"})
+public class PromotionServlet extends HttpServlet {
+
+    private PromotionService promotionService;
+
+    @Override
+    public void init() throws ServletException {
+        this.promotionService = new PromotionService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String pathInfo = req.getPathInfo();
+
+        try {
+            // GET /api/payments/promotions/active
+            if (pathInfo != null && pathInfo.equals("/active")) {
+                List<Promotion> activas = promotionService.listarActivas();
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(activas));
+                return;
+            }
+
+            // GET /api/payments/promotions/apply?clientId=usr_xyz&montoCOP=45000
+            if (pathInfo != null && pathInfo.equals("/apply")) {
+                String clientId = req.getParameter("clientId");
+                String montoStr = req.getParameter("montoCOP");
+
+                if (clientId == null || montoStr == null) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Parámetros 'clientId' y 'montoCOP' requeridos."));
+                    return;
+                }
+
+                long monto = Long.parseLong(montoStr);
+                Promotion promo = promotionService.encontrarAplicable(clientId, monto);
+
+                resp.setStatus(HttpServletResponse.SC_OK);
+                if (promo == null) {
+                    out.print("null");
+                } else {
+                    out.print(JsonUtil.toJson(promo));
+                }
+                return;
+            }
+
+            // GET /api/payments/promotions (Lista completa para ADMIN)
+            if (pathInfo == null || pathInfo.equals("/")) {
+                String authHeader = req.getHeader("Authorization");
+                String role = JwtUtil.extractRole(authHeader.substring(7));
+                if (!"ADMIN".equals(role)) {
+                    resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    out.print(JsonUtil.errorJson("Restringido: Permisos de Administrador insuficientes."));
+                    return;
+                }
+                List<Promotion> todas = promotionService.listarTodas();
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(todas));
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Acción de promoción no reconocida."));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno procesando promoción: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String authHeader = req.getHeader("Authorization");
+        String role = JwtUtil.extractRole(authHeader.substring(7));
+        if (!"ADMIN".equals(role)) {
+            resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            out.print(JsonUtil.errorJson("Acción restringida: Permisos de Administrador insuficientes."));
+            return;
+        }
+
+        try {
+            // POST /api/payments/promotions
+            String body = readBody(req);
+            PromotionRequestDto dto = JsonUtil.fromJson(body, PromotionRequestDto.class);
+
+            if (dto == null || dto.getCode() == null || dto.getDiscount() <= 0) {
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print(JsonUtil.errorJson("Carga incompleta o porcentaje de descuento inconsistente."));
+                return;
+            }
+
+            Promotion creada = promotionService.crear(
+                dto.getCode(),
+                dto.getDescription(),
+                dto.getDiscount(),
+                dto.getMinAmount(),
+                dto.getMinRentals(),
+                dto.getValidFrom(),
+                dto.getValidUntil()
+            );
+
+            resp.setStatus(HttpServletResponse.SC_CREATED);
+            out.print(JsonUtil.toJson(creada));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno creando promoción: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String authHeader = req.getHeader("Authorization");
+        String role = JwtUtil.extractRole(authHeader.substring(7));
+        if (!"ADMIN".equals(role)) {
+            resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            out.print(JsonUtil.errorJson("Acción restringida: Permisos de Administrador insuficientes."));
+            return;
+        }
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID de promoción no especificado en la ruta."));
+            return;
+        }
+
+        String idStr = pathInfo.replaceAll("/", "");
+        if (!idStr.matches("\\d+")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID de promoción con sintaxis incorrecta."));
+            return;
+        }
+
+        try {
+            long id = Long.parseLong(idStr);
+            String body = readBody(req);
+            PromotionRequestDto dto = JsonUtil.fromJson(body, PromotionRequestDto.class);
+
+            if (dto == null) {
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print(JsonUtil.errorJson("Petición de actualización vacía o inválida."));
+                return;
+            }
+
+            Promotion editada = promotionService.editar(
+                id,
+                dto.getDescription(),
+                dto.getDiscount(),
+                dto.getValidUntil()
+            );
+
+            resp.setStatus(HttpServletResponse.SC_OK);
+            out.print(JsonUtil.toJson(editada));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno actualizando promoción: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        if (!isAuthorized(req, resp, out)) {
+            return;
+        }
+
+        String authHeader = req.getHeader("Authorization");
+        String role = JwtUtil.extractRole(authHeader.substring(7));
+        if (!"ADMIN".equals(role)) {
+            resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            out.print(JsonUtil.errorJson("Acción restringida: Permisos de Administrador insuficientes."));
+            return;
+        }
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID no especificado en la ruta."));
+            return;
+        }
+
+        String idStr = pathInfo.replaceAll("/", "");
+        if (!idStr.matches("\\d+")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID con sintaxis numérica incorrecta."));
+            return;
+        }
+
+        try {
+            long id = Long.parseLong(idStr);
+            promotionService.eliminar(id);
+            resp.setStatus(HttpServletResponse.SC_NO_CONTENT); // 204 No Content
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno eliminando promoción: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        resp.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+        resp.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest req, HttpServletResponse resp, PrintWriter out) {
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de Autorización ausente."));
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de Autorización vencido o corrupto."));
+            return false;
+        }
+        return true;
+    }
+
+    private String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+        return sb.toString();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\presentation\WebhookServlet.java
+==================================================
+
+package payment.presentation;
+
+import payment.service.PaymentService;
+import payment.util.JsonUtil;
+import payment.util.SignatureUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+@WebServlet(name = "WebhookServlet", urlPatterns = {"/api/payments/webhook"})
+public class WebhookServlet extends HttpServlet {
+
+    private PaymentService paymentService;
+
+    @Override
+    public void init() throws ServletException {
+        this.paymentService = new PaymentService();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        PrintWriter out = resp.getWriter();
+
+        String bodyJson = readBody(req);
+        String checksum = req.getHeader("x-event-checksum");
+
+        // 1. Validar integridad de la firma provista por Wompi
+        if (!SignatureUtil.verificarWebhook(bodyJson, checksum)) {
+            System.err.println("Webhook rechazado: Firma HMAC inválida detectada.");
+            resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Firma criptográfica del webhook inválida o ausente."));
+            return;
+        }
+
+        // 2. Procesar el evento de negocio
+        String evento = JsonUtil.extractString(bodyJson, "event");
+        if ("transaction.updated".equals(evento)) {
+            // Buscamos los datos dentro de las propiedades anidadas de la transacción
+            // de acuerdo con la fórmula provista por Wompi
+            String wompiId = JsonUtil.extractString(bodyJson, "id");
+            String status = JsonUtil.extractString(bodyJson, "status");
+            String referencia = JsonUtil.extractString(bodyJson, "reference");
+
+            try {
+                paymentService.procesarCambioEstado(wompiId, status, referencia);
+            } catch (Exception e) {
+                System.err.println("Error procesando callback de webhook: " + e.getMessage());
+            }
+        }
+
+        // 3. Siempre responder con un código HTTP 200 para mitigar reintentos redundantes de la pasarela
+        resp.setStatus(HttpServletResponse.SC_OK);
+        out.print(JsonUtil.successJson("Evento procesado con éxito."));
+    }
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+        resp.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, x-event-checksum");
+        resp.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+        return sb.toString();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\LedgerDao.java
+==================================================
+
+package payment.repository;
+
+import payment.model.LedgerEntry;
+import java.util.List;
+
+public interface LedgerDao {
+    long save(String type, String reference, long amountCOP,
+             String description, String ownerId) throws Exception;
+             
+    long saveWithClient(String type, String reference, long amountCOP,
+                       String clientId, String ownerId, String description) throws Exception;
+                       
+    LedgerEntry findById(long id) throws Exception;
+    
+    long sumByType(String type, String from, String to) throws Exception;
+    
+    long sumByOwnerAndType(String ownerId, String type, String from, String to) throws Exception;
+    
+    List<LedgerEntry> findByOwner(String ownerId, String from, String to) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\LedgerDaoImpl.java
+==================================================
+
+package payment.repository;
+
+import payment.config.DatabaseConfig;
+import payment.model.LedgerEntry;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LedgerDaoImpl implements LedgerDao {
+
+    @Override
+    public long save(String type, String reference, long amountCOP,
+                    String description, String ownerId) throws Exception {
+        String sql = "INSERT INTO ledger_entries (type, reference, amount_cop, description, owner_id, created_at) "
+                   + "VALUES (?, ?, ?, ?, ?, NOW()) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, type);
+            ps.setString(2, reference);
+            ps.setLong(3, amountCOP);
+            ps.setString(4, description);
+            ps.setString(5, ownerId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        throw new SQLException("No se pudo registrar la entrada en el libro mayor.");
+    }
+
+    @Override
+    public long saveWithClient(String type, String reference, long amountCOP,
+                              String clientId, String ownerId, String description) throws Exception {
+        String sql = "INSERT INTO ledger_entries (type, reference, amount_cop, client_id, owner_id, description, created_at) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, NOW()) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, type);
+            ps.setString(2, reference);
+            ps.setLong(3, amountCOP);
+            ps.setString(4, clientId);
+            ps.setString(5, ownerId);
+            ps.setString(6, description);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        throw new SQLException("No se pudo registrar la entrada en el libro mayor con cliente.");
+    }
+
+    @Override
+    public LedgerEntry findById(long id) throws Exception {
+        String sql = "SELECT * FROM ledger_entries WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public long sumByType(String type, String from, String to) throws Exception {
+        String sql = "SELECT COALESCE(SUM(amount_cop), 0) FROM ledger_entries "
+                   + "WHERE type = ? AND created_at BETWEEN ?::TIMESTAMP AND ?::TIMESTAMP";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, type);
+            ps.setString(2, from);
+            ps.setString(3, to);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public long sumByOwnerAndType(String ownerId, String type, String from, String to) throws Exception {
+        String sql = "SELECT COALESCE(SUM(amount_cop), 0) FROM ledger_entries "
+                   + "WHERE owner_id = ? AND type = ? AND created_at BETWEEN ?::TIMESTAMP AND ?::TIMESTAMP";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, ownerId);
+            ps.setString(2, type);
+            ps.setString(3, from);
+            ps.setString(4, to);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public List<LedgerEntry> findByOwner(String ownerId, String from, String to) throws Exception {
+        String sql = "SELECT * FROM ledger_entries WHERE owner_id = ? "
+                   + "AND created_at BETWEEN ?::TIMESTAMP AND ?::TIMESTAMP ORDER BY created_at DESC";
+        List<LedgerEntry> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, ownerId);
+            ps.setString(2, from);
+            ps.setString(3, to);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    private LedgerEntry mapRow(ResultSet rs) throws SQLException {
+        LedgerEntry e = new LedgerEntry();
+        e.setId(rs.getLong("id"));
+        e.setType(rs.getString("type"));
+        e.setReference(rs.getString("reference"));
+        e.setAmountCOP(rs.getLong("amount_cop"));
+        e.setDescription(rs.getString("description"));
+        e.setClientId(rs.getString("client_id"));
+        e.setOwnerId(rs.getString("owner_id"));
+        e.setCreatedAt(rs.getString("created_at"));
+        return e;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\OwnerBalanceDao.java
+==================================================
+
+package payment.repository;
+
+import payment.model.OwnerBalance;
+
+public interface OwnerBalanceDao {
+    void upsertBalance(String ownerId, String type, long amountCOP) throws Exception;
+    
+    OwnerBalance findByOwnerId(String ownerId) throws Exception;
+    
+    void recalculate(String ownerId, long totalEarnings, long totalCosts) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\OwnerBalanceDaoImpl.java
+==================================================
+
+package payment.repository;
+
+import payment.config.DatabaseConfig;
+import payment.model.OwnerBalance;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class OwnerBalanceDaoImpl implements OwnerBalanceDao {
+
+@Override
+public void upsertBalance(String ownerId, String type, long amountCOP) throws Exception {
+    // Versión corregida: evita el bug de EXCLUDED con columnas variables
+    String sql = "INSERT INTO owner_balances "
+               + "(owner_id, total_earnings, total_costs, net_balance, last_updated) "
+               + "VALUES (?, "
+               + "  CASE WHEN ? = 'INGRESO' THEN ? ELSE 0 END, "
+               + "  CASE WHEN ? = 'EGRESO'  THEN ? ELSE 0 END, "
+               + "  CASE WHEN ? = 'INGRESO' THEN ? ELSE -? END, "
+               + "  NOW()) "
+               + "ON CONFLICT (owner_id) DO UPDATE SET "
+               + "  total_earnings = owner_balances.total_earnings + "
+               + "      CASE WHEN ? = 'INGRESO' THEN ? ELSE 0 END, "
+               + "  total_costs    = owner_balances.total_costs + "
+               + "      CASE WHEN ? = 'EGRESO'  THEN ? ELSE 0 END, "
+               + "  net_balance    = owner_balances.net_balance + "
+               + "      CASE WHEN ? = 'INGRESO' THEN ? ELSE -? END, "
+               + "  last_updated   = NOW()";
+
+    try (Connection conn = DatabaseConfig.getInstance().getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        // INSERT params (8)
+        ps.setString(1, ownerId);
+        ps.setString(2, type);   ps.setLong(3, amountCOP);
+        ps.setString(4, type);   ps.setLong(5, amountCOP);
+        ps.setString(6, type);   ps.setLong(7, amountCOP);
+        ps.setLong(8, amountCOP);
+        // UPDATE params (8)
+        ps.setString(9, type);   ps.setLong(10, amountCOP);
+        ps.setString(11, type);  ps.setLong(12, amountCOP);
+        ps.setString(13, type);  ps.setLong(14, amountCOP);
+        ps.setLong(15, amountCOP);
+        ps.executeUpdate();
+    }
+}
+
+    @Override
+    public OwnerBalance findByOwnerId(String ownerId) throws Exception {
+        String sql = "SELECT * FROM owner_balances WHERE owner_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, ownerId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        
+        // Si no existe, retornamos balance vacío para evitar NullPointerExceptions
+        OwnerBalance empty = new OwnerBalance();
+        empty.setOwnerId(ownerId);
+        empty.setTotalEarnings(0);
+        empty.setTotalCosts(0);
+        empty.setNetBalance(0);
+        empty.setLastUpdated(java.time.Instant.now().toString());
+        return empty;
+    }
+
+    @Override
+    public void recalculate(String ownerId, long totalEarnings, long totalCosts) throws Exception {
+        String sql = "INSERT INTO owner_balances (owner_id, total_earnings, total_costs, net_balance, last_updated) "
+                   + "VALUES (?, ?, ?, ?, NOW()) "
+                   + "ON CONFLICT (owner_id) DO UPDATE SET "
+                   + "  total_earnings = ?, total_costs = ?, net_balance = ?, last_updated = NOW()";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            long net = totalEarnings - totalCosts;
+            ps.setString(1, ownerId);
+            ps.setLong(2, totalEarnings);
+            ps.setLong(3, totalCosts);
+            ps.setLong(4, net);
+            ps.setLong(5, totalEarnings);
+            ps.setLong(6, totalCosts);
+            ps.setLong(7, net);
+            ps.executeUpdate();
+        }
+    }
+
+    private OwnerBalance mapRow(ResultSet rs) throws SQLException {
+        OwnerBalance ob = new OwnerBalance();
+        ob.setOwnerId(rs.getString("owner_id"));
+        ob.setTotalEarnings(rs.getLong("total_earnings"));
+        ob.setTotalCosts(rs.getLong("total_costs"));
+        ob.setNetBalance(rs.getLong("net_balance"));
+        ob.setLastUpdated(rs.getString("last_updated"));
+        return ob;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\PromotionDao.java
+==================================================
+
+package payment.repository;
+
+import payment.model.Promotion;
+import java.util.List;
+
+public interface PromotionDao {
+    long save(String code, String description, double discount, long minAmount,
+             int minRentals, String validFrom, String validUntil) throws Exception;
+             
+    void update(long id, String description, double discount, String validUntil) throws Exception;
+    
+    void deactivate(long id) throws Exception;
+    
+    Promotion findById(long id) throws Exception;
+    
+    Promotion findByCode(String code) throws Exception;
+    
+    List<Promotion> findActive() throws Exception;
+    
+    List<Promotion> findAll() throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\PromotionDaoImpl.java
+==================================================
+
+package payment.repository;
+
+import payment.config.DatabaseConfig;
+import payment.model.Promotion;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PromotionDaoImpl implements PromotionDao {
+
+    @Override
+    public long save(String code, String description, double discount, long minAmount,
+                    int minRentals, String validFrom, String validUntil) throws Exception {
+        String sql = "INSERT INTO promotions (code, description, discount, min_amount, min_rentals, "
+                   + "valid_from, valid_until, active) "
+                   + "VALUES (?, ?, ?, ?, ?, ?::TIMESTAMP, ?::TIMESTAMP, TRUE) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, code);
+            ps.setString(2, description);
+            ps.setDouble(3, discount);
+            ps.setLong(4, minAmount);
+            ps.setInt(5, minRentals);
+            ps.setString(6, validFrom);
+            ps.setString(7, validUntil);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        throw new SQLException("No se pudo guardar la promoción.");
+    }
+
+    @Override
+    public void update(long id, String description, double discount, String validUntil) throws Exception {
+        String sql = "UPDATE promotions SET description = ?, discount = ?, valid_until = ?::TIMESTAMP "
+                   + "WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, description);
+            ps.setDouble(2, discount);
+            ps.setString(3, validUntil);
+            ps.setLong(4, id);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void deactivate(long id) throws Exception {
+        String sql = "UPDATE promotions SET active = FALSE WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public Promotion findById(long id) throws Exception {
+        String sql = "SELECT * FROM promotions WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Promotion findByCode(String code) throws Exception {
+        String sql = "SELECT * FROM promotions WHERE code = ? AND active = TRUE";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, code);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Promotion> findActive() throws Exception {
+        String sql = "SELECT * FROM promotions WHERE active = TRUE "
+                   + "AND (valid_from IS NULL OR valid_from <= NOW()) "
+                   + "AND (valid_until IS NULL OR valid_until >= NOW()) "
+                   + "ORDER BY discount DESC";
+        List<Promotion> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public List<Promotion> findAll() throws Exception {
+        String sql = "SELECT * FROM promotions ORDER BY id DESC";
+        List<Promotion> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
+        }
+        return list;
+    }
+
+    private Promotion mapRow(ResultSet rs) throws SQLException {
+        Promotion p = new Promotion();
+        p.setId(rs.getLong("id"));
+        p.setCode(rs.getString("code"));
+        p.setDescription(rs.getString("description"));
+        p.setDiscount(rs.getDouble("discount"));
+        p.setMinAmount(rs.getLong("min_amount"));
+        p.setMinRentals(rs.getInt("min_rentals"));
+        p.setValidFrom(rs.getString("valid_from"));
+        p.setValidUntil(rs.getString("valid_until"));
+        p.setActive(rs.getBoolean("active"));
+        return p;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\TransactionDao.java
+==================================================
+
+package payment.repository;
+
+import payment.model.Transaction;
+import java.util.List;
+
+public interface TransactionDao {
+    boolean existsApproved(String reference) throws Exception;
+    
+    long save(String wompiId, String reference, String clientId,
+             String clientEmail, long amountCOP, String status,
+             String paymentMethod, String promoApplied) throws Exception;
+             
+    void updateStatus(String wompiId, String newStatus) throws Exception;
+    
+    Transaction findById(long id) throws Exception;
+    
+    Transaction findByWompiId(String wompiId) throws Exception;
+    
+    List<Transaction> findByClientId(String clientId) throws Exception;
+    
+    int countApprovedByClient(String clientId) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\repository\TransactionDaoImpl.java
+==================================================
+
+package payment.repository;
+
+import payment.config.DatabaseConfig;
+import payment.model.Transaction;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TransactionDaoImpl implements TransactionDao {
+
+    @Override
+    public boolean existsApproved(String reference) throws Exception {
+        String sql = "SELECT COUNT(*) FROM transactions WHERE reference = ? AND status = 'APPROVED'";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, reference);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public long save(String wompiId, String reference, String clientId,
+                    String clientEmail, long amountCOP, String status,
+                    String paymentMethod, String promoApplied) throws Exception {
+        String sql = "INSERT INTO transactions (wompi_id, reference, client_id, client_email, "
+                   + "amount_cop, status, payment_method, promo_applied, created_at) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW()) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, wompiId);
+            ps.setString(2, reference);
+            ps.setString(3, clientId);
+            ps.setString(4, clientEmail);
+            ps.setLong(5, amountCOP);
+            ps.setString(6, status);
+            ps.setString(7, paymentMethod);
+            ps.setString(8, promoApplied);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getLong(1);
+                }
+            }
+        }
+        throw new SQLException("No se pudo guardar la transacción.");
+    }
+
+    @Override
+    public void updateStatus(String wompiId, String newStatus) throws Exception {
+        String sql = "UPDATE transactions SET status = ?, updated_at = NOW() WHERE wompi_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newStatus);
+            ps.setString(2, wompiId);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public Transaction findById(long id) throws Exception {
+        String sql = "SELECT * FROM transactions WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Transaction findByWompiId(String wompiId) throws Exception {
+        String sql = "SELECT * FROM transactions WHERE wompi_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, wompiId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Transaction> findByClientId(String clientId) throws Exception {
+        String sql = "SELECT * FROM transactions WHERE client_id = ? ORDER BY created_at DESC";
+        List<Transaction> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, clientId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public int countApprovedByClient(String clientId) throws Exception {
+        String sql = "SELECT COUNT(*) FROM transactions WHERE client_id = ? AND status = 'APPROVED'";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, clientId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        return 0;
+    }
+
+    private Transaction mapRow(ResultSet rs) throws SQLException {
+        Transaction tx = new Transaction();
+        tx.setId(rs.getLong("id"));
+        tx.setWompiId(rs.getString("wompi_id"));
+        tx.setReference(rs.getString("reference"));
+        tx.setClientId(rs.getString("client_id"));
+        tx.setClientEmail(rs.getString("client_email"));
+        tx.setAmountCOP(rs.getLong("amount_cop"));
+        tx.setStatus(rs.getString("status"));
+        tx.setPaymentMethod(rs.getString("payment_method"));
+        tx.setPromoApplied(rs.getString("promo_applied"));
+        tx.setCreatedAt(rs.getString("created_at"));
+        tx.setUpdatedAt(rs.getString("updated_at"));
+        return tx;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\service\FinanceService.java
+==================================================
+
+package payment.service;
+
+import payment.factory.DaoFactory;
+import payment.model.LedgerEntry;
+import payment.model.OwnerBalance;
+import payment.repository.LedgerDao;
+import payment.repository.OwnerBalanceDao;
+
+import java.util.List;
+
+public class FinanceService {
+
+    private final LedgerDao ledgerDao = DaoFactory.getLedgerDao();
+    private final OwnerBalanceDao ownerBalanceDao = DaoFactory.getOwnerBalanceDao();
+
+    public long sumarIngresos(String from, String to) throws Exception {
+        return ledgerDao.sumByType("INGRESO", from, to);
+    }
+
+    public long sumarEgresos(String from, String to) throws Exception {
+        return ledgerDao.sumByType("EGRESO", from, to);
+    }
+
+    public OwnerBalance balanceArrendador(String ownerId, String from, String to) throws Exception {
+        long earnings = ledgerDao.sumByOwnerAndType(ownerId, "INGRESO", from, to);
+        long costs = ledgerDao.sumByOwnerAndType(ownerId, "EGRESO", from, to);
+
+        OwnerBalance balance = new OwnerBalance();
+        balance.setOwnerId(ownerId);
+        balance.setTotalEarnings(earnings);
+        balance.setTotalCosts(costs);
+        balance.setNetBalance(earnings - costs);
+        balance.setLastUpdated(java.time.Instant.now().toString());
+        return balance;
+    }
+
+    public LedgerEntry registrarMovimiento(String type, String reference, long amountCOP,
+                                          String description, String ownerId) throws Exception {
+        long id = ledgerDao.save(type, reference, amountCOP, description, ownerId);
+
+        // Actualizar el balance acumulativo persistido del arrendador si se proporciona un ID de dueño
+        if (ownerId != null && !ownerId.trim().isEmpty()) {
+            ownerBalanceDao.upsertBalance(ownerId, type, amountCOP);
+        }
+
+        return ledgerDao.findById(id);
+    }
+
+    public List<LedgerEntry> movimientosPorArrendador(String ownerId, String from, String to) throws Exception {
+        return ledgerDao.findByOwner(ownerId, from, to);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\service\PaymentService.java
+==================================================
+
+package payment.service;
+
+import payment.client.NotificationClient;
+import payment.client.RentalClient;
+import payment.exception.DuplicateTransactionException;
+import payment.factory.DaoFactory;
+import payment.model.Promotion;
+import payment.model.Transaction;
+import payment.repository.LedgerDao;
+import payment.repository.TransactionDao;
+
+import java.util.List;
+import payment.client.ReservationClient;
+
+public class PaymentService {
+
+    private final WompiService wompiService = new WompiService();
+    private final PromotionService promotionService = new PromotionService();
+    private final TransactionDao txDao = DaoFactory.getTransactionDao();
+    private final LedgerDao ledgerDao = DaoFactory.getLedgerDao();
+    private final NotificationClient notificationClient = new NotificationClient();
+    private final RentalClient rentalClient = new RentalClient();
+    private final ReservationClient reservationClient = new ReservationClient();
+
+    public Transaction procesarCobro(String cardToken, String clientEmail, String clientId,
+                                    long montoCOP, String referencia) throws Exception {
+
+        // 1. Evitar cobros duplicados para la misma referencia
+        if (txDao.existsApproved(referencia)) {
+            throw new DuplicateTransactionException(referencia);
+        }
+
+        // 2. Buscar y aplicar promoción aplicable de forma transparente
+        long montoFinal = montoCOP;
+        String promoCodigo = null;
+        Promotion promo = promotionService.encontrarAplicable(clientId, montoCOP);
+        if (promo != null) {
+            montoFinal = Math.round(montoCOP * (1.0 - promo.getDiscount()));
+            promoCodigo = promo.getCode();
+        }
+
+        // 3. Crear Token de Pago / Fuente en Wompi
+        String paymentSourceId = wompiService.crearFuentePago(cardToken, clientEmail);
+
+        // 4. Crear la transacción contra la fuente de cobro en Wompi
+        String wompiRespuesta = wompiService.crearTransaccion(
+            paymentSourceId, montoFinal, referencia, clientEmail
+        );
+
+        // 5. Extraer campos del JSON retornado por Wompi
+        String wompiId = payment.util.JsonUtil.extractString(wompiRespuesta, "id");
+        String status = payment.util.JsonUtil.extractString(wompiRespuesta, "status");
+        String method = payment.util.JsonUtil.extractString(wompiRespuesta, "payment_method_type");
+
+        // 6. Persistir la transacción localmente
+        long txId = txDao.save(
+            wompiId, referencia, clientId, clientEmail,
+            montoFinal, status, method, promoCodigo
+        );
+
+        // 7. Si se aprobó sincrónicamente de forma inmediata, registrar ingresos y notificar
+        if ("APPROVED".equals(status)) {
+            ledgerDao.saveWithClient(
+                "INGRESO",
+                referencia,
+                montoFinal,
+                clientId,
+                null, // Se resolverá a nivel de balance del arrendador por Rental asíncronamente
+                "Pago alquiler ref: " + referencia
+            );
+            if (referencia.startsWith("rnt_")) {
+                rentalClient.confirmarPago(referencia);
+            }
+            if (referencia.startsWith("res_")) {
+                reservationClient.confirmarPagoReserva(referencia);
+            }
+            notificationClient.enviarConfirmacionPago(clientEmail, montoFinal);
+        }
+
+        return txDao.findById(txId);
+    }
+
+    public void procesarCambioEstado(String wompiId, String nuevoStatus, String referencia) throws Exception {
+        Transaction tx = txDao.findByWompiId(wompiId);
+        if (tx == null) return;
+
+        txDao.updateStatus(wompiId, nuevoStatus);
+
+        if ("APPROVED".equals(nuevoStatus)) {
+            ledgerDao.saveWithClient(
+                "INGRESO",
+                referencia,
+                tx.getAmountCOP(),
+                tx.getClientId(),
+                null,
+                "Pago aprobado via webhook ref: " + referencia
+            );
+            rentalClient.confirmarPago(referencia);
+            notificationClient.enviarConfirmacionPago(tx.getClientEmail(), tx.getAmountCOP());
+
+        } else if ("DECLINED".equals(nuevoStatus) || "VOIDED".equals(nuevoStatus)) {
+            rentalClient.notificarPagoFallido(referencia);
+            notificationClient.enviarPagoFallido(tx.getClientEmail());
+        }
+        
+        if ("APPROVED".equals(nuevoStatus)) {
+    ledgerDao.saveWithClient(
+        "INGRESO",
+        referencia,
+        tx.getAmountCOP(),
+        tx.getClientId(),
+        null,
+        "Pago aprobado via webhook ref: " + referencia
+    );
+
+    // Si es referencia de alquiler
+    if (referencia.startsWith("rnt_")) {
+        rentalClient.confirmarPago(referencia);
+    }
+
+    // ── NUEVO: Si es referencia de reserva (anticipo) ──
+    if (referencia.startsWith("res_")) {
+        reservationClient.confirmarPagoReserva(referencia);
+    }
+    // ─────────────────────────────────────────────────
+
+    notificationClient.enviarConfirmacionPago(tx.getClientEmail(), tx.getAmountCOP());
+
+} else if ("DECLINED".equals(nuevoStatus) || "VOIDED".equals(nuevoStatus)) {
+
+    if (referencia.startsWith("rnt_")) {
+        rentalClient.notificarPagoFallido(referencia);
+    }
+
+    // ── NUEVO ──
+    if (referencia.startsWith("res_")) {
+        reservationClient.notificarPagoFallidoReserva(referencia);
+    }
+    // ──────────
+
+    notificationClient.enviarPagoFallido(tx.getClientEmail());
+}
+    }
+    
+    
+
+    public Transaction consultarTransaccion(String transactionId) throws Exception {
+        return txDao.findById(Long.parseLong(transactionId));
+    }
+
+    public List<Transaction> historialPorCliente(String clientId) throws Exception {
+        return txDao.findByClientId(clientId);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\service\PromotionService.java
+==================================================
+
+package payment.service;
+
+import payment.exception.PromotionNotFoundException;
+import payment.factory.DaoFactory;
+import payment.model.Promotion;
+import payment.repository.PromotionDao;
+import payment.repository.TransactionDao;
+
+import java.util.List;
+
+public class PromotionService {
+
+    private final PromotionDao promoDao = DaoFactory.getPromotionDao();
+    private final TransactionDao txDao = DaoFactory.getTransactionDao();
+
+    /**
+     * Devuelve la mejor promoción aplicable para un cliente en un monto dado.
+     */
+    public Promotion encontrarAplicable(String clientId, long montoCOP) throws Exception {
+        List<Promotion> activas = promoDao.findActive();
+        int totalRentals = txDao.countApprovedByClient(clientId);
+
+        Promotion mejor = null;
+        for (Promotion p : activas) {
+            if (montoCOP < p.getMinAmount()) continue;
+            if (totalRentals < p.getMinRentals()) continue;
+
+            // Se queda con la que tenga mayor porcentaje de descuento
+            if (mejor == null || p.getDiscount() > mejor.getDiscount()) {
+                mejor = p;
+            }
+        }
+        return mejor;
+    }
+
+    public List<Promotion> listarActivas() throws Exception {
+        return promoDao.findActive();
+    }
+
+    public List<Promotion> listarTodas() throws Exception {
+        return promoDao.findAll();
+    }
+
+    public Promotion crear(String code, String description, double discount,
+                          long minAmount, int minRentals, String validFrom, String validUntil) throws Exception {
+        long id = promoDao.save(code, description, discount, minAmount, minRentals, validFrom, validUntil);
+        return promoDao.findById(id);
+    }
+
+    public Promotion editar(long id, String description, double discount, String validUntil) throws Exception {
+        if (promoDao.findById(id) == null) {
+            throw new PromotionNotFoundException(id);
+        }
+        promoDao.update(id, description, discount, validUntil);
+        return promoDao.findById(id);
+    }
+
+    public void eliminar(long id) throws Exception {
+        if (promoDao.findById(id) == null) {
+            throw new PromotionNotFoundException(id);
+        }
+        promoDao.deactivate(id);
+    }
+
+    public Promotion buscarPorCodigo(String code) throws Exception {
+        Promotion p = promoDao.findByCode(code);
+        if (p == null) {
+            throw new PromotionNotFoundException(code);
+        }
+        return p;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\service\WompiService.java
+==================================================
+
+package payment.service;
+
+import payment.client.WompiClient;
+import payment.config.DatabaseConfig;
+import payment.util.JsonUtil;
+import payment.util.SignatureUtil;
+
+public class WompiService {
+
+    private final WompiClient wompiClient = new WompiClient();
+
+    private String getPublicKey() {
+        return DatabaseConfig.getInstance().getProperty(
+            "wompi.public.key", "pub_test_dummy"
+        );
+    }
+
+    public String crearFuentePago(String cardToken, String clientEmail) throws Exception {
+        String acceptanceToken = obtenerAcceptanceToken();
+
+        String body = "{"
+            + "\"type\":\"CARD\","
+            + "\"token\":\"" + cardToken + "\","
+            + "\"customer_email\":\"" + clientEmail + "\","
+            + "\"acceptance_token\":\"" + acceptanceToken + "\""
+            + "}";
+
+        String respuesta = wompiClient.post("/payment_sources", body);
+
+        // La respuesta de Wompi es: { "data": { "id": 123, ... } }
+        // el id de la fuente de pago es un número entero
+        String paymentSourceId = extraerPaymentSourceId(respuesta);
+        if (paymentSourceId == null) {
+            throw new RuntimeException(
+                "Wompi no devolvió paymentSourceId. Respuesta: " + respuesta
+            );
+        }
+        return paymentSourceId;
+    }
+
+    public String crearTransaccion(
+        String paymentSourceId,
+        long montoCOP,
+        String referencia,
+        String clientEmail
+    ) throws Exception {
+        long montoEnCentavos = montoCOP * 100L;
+        String firma = SignatureUtil.generarFirmaTransaccion(referencia, montoEnCentavos);
+        String acceptanceToken = obtenerAcceptanceToken();
+
+        // CORREGIDO: payment_source_id es número entero en Wompi,
+        // pero lo mandamos como número (sin comillas) porque es Long en su API
+        String body = "{"
+            + "\"amount_in_cents\":"    + montoEnCentavos     + ","
+            + "\"currency\":\"COP\","
+            + "\"customer_email\":\""  + clientEmail         + "\","
+            + "\"reference\":\""       + referencia          + "\","
+            + "\"signature\":\""       + firma               + "\","
+            + "\"acceptance_token\":\"" + acceptanceToken    + "\","
+            + "\"payment_source_id\":" + paymentSourceId     + ","
+            + "\"payment_method\":{"
+            +     "\"installments\":1"
+            + "}"
+            + "}";
+
+        return wompiClient.post("/transactions", body);
+    }
+
+    public String consultarTransaccion(String wompiTxId) throws Exception {
+        return wompiClient.get("/transactions/" + wompiTxId);
+    }
+
+    private String obtenerAcceptanceToken() throws Exception {
+        String respuesta = wompiClient.getPublic("/merchants/" + getPublicKey());
+        // La respuesta tiene: { "data": { "presigned_acceptance": { "acceptance_token": "..." } } }
+        String token = JsonUtil.extractString(respuesta, "acceptance_token");
+        if (token == null) {
+            throw new RuntimeException(
+                "No se pudo obtener acceptance_token. Respuesta: " + respuesta
+            );
+        }
+        return token;
+    }
+
+    private String extraerPaymentSourceId(String json) {
+        // Busca el bloque "data" y extrae el "id" numérico
+        int dataIdx = json.indexOf("\"data\"");
+        if (dataIdx == -1) return null;
+        int braceOpen = json.indexOf("{", dataIdx);
+        if (braceOpen == -1) return null;
+        String dataSection = json.substring(braceOpen);
+        Long id = JsonUtil.extractLong(dataSection, "id");
+        return id == null ? null : String.valueOf(id);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\util\JsonUtil.java
+==================================================
+
+package payment.util;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import java.util.List;
+
+/**
+ * Utilitario de serialización y deserialización JSON estructurada.
+ */
+public class JsonUtil {
+
+    private static final Gson gson = new GsonBuilder()
+        .setDateFormat("yyyy-MM-dd HH:mm:ss")
+        .create();
+
+    public static String toJson(Object obj) {
+        if (obj == null) return "null";
+        return gson.toJson(obj);
+    }
+
+    public static <T> T fromJson(String json, Class<T> clazz) {
+        return gson.fromJson(json, clazz);
+    }
+
+    public static String errorJson(String message) {
+        return "{\"error\":\"" + message + "\"}";
+    }
+
+    public static String successJson(String message) {
+        return "{\"message\":\"" + message + "\"}";
+    }
+
+    public static String financeReportJson(long ingresos, long egresos, String from, String to) {
+        return "{"
+            + "\"from\":\"" + from + "\","
+            + "\"to\":\"" + to + "\","
+            + "\"ingresos\":" + ingresos + ","
+            + "\"egresos\":" + egresos + ","
+            + "\"utilidad\":" + (ingresos - egresos)
+            + "}";
+    }
+
+    // Adaptadores para la compatibilidad con el JSON manual de Wompi de la versión primaria:
+    public static String extractString(String json, String key) {
+        try {
+            return gson.fromJson(json, com.google.gson.JsonObject.class)
+                .get(key).getAsString();
+        } catch (Exception e) {
+            // Fallback manual en caso de que venga anidado o no sea un JSON de primer nivel completo
+            String search = "\"" + key + "\"";
+            int keyPos = json.indexOf(search);
+            if (keyPos == -1) return null;
+            int colon = json.indexOf(":", keyPos + search.length());
+            if (colon == -1) return null;
+            int quote = colon + 1;
+            while (quote < json.length() && json.charAt(quote) != '"') quote++;
+            if (quote >= json.length()) return null;
+            int start = quote + 1;
+            int end = json.indexOf("\"", start);
+            if (end == -1) return null;
+            return json.substring(start, end);
+        }
+    }
+
+    public static Long extractLong(String json, String key) {
+        try {
+            return gson.fromJson(json, com.google.gson.JsonObject.class)
+                .get(key).getAsLong();
+        } catch (Exception e) {
+            String search = "\"" + key + "\"";
+            int keyPos = json.indexOf(search);
+            if (keyPos == -1) return null;
+            int colon = json.indexOf(":", keyPos + search.length());
+            if (colon == -1) return null;
+            int start = colon + 1;
+            while (start < json.length()) {
+                char c = json.charAt(start);
+                if (c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '"') {
+                    start++;
+                } else {
+                    break;
+                }
+            }
+            if (start >= json.length()) return null;
+            int end = start;
+            while (end < json.length() && (Character.isDigit(json.charAt(end)) || json.charAt(end) == '-')) {
+                end++;
+            }
+            String num = json.substring(start, end).trim();
+            if (num.isEmpty()) return null;
+            return Long.parseLong(num);
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\util\JwtUtil.java
+==================================================
+
+package payment.util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\payment\util\SignatureUtil.java
+==================================================
+
+package payment.util;
+
+import payment.config.DatabaseConfig;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+
+/**
+ * Utilidades para firma digital y validación del checksum de transacciones de Wompi.
+ */
+public class SignatureUtil {
+
+    private static String getIntegritySecret() {
+        return DatabaseConfig.getInstance().getProperty("wompi.integrity.secret", "secret_integrity_test");
+    }
+
+    private static String getEventsSecret() {
+        return DatabaseConfig.getInstance().getProperty("wompi.events.secret", "secret_events_test");
+    }
+
+    /**
+     * Fórmula: SHA-256( referencia + montoEnCentavos + 'COP' + secreto )
+     */
+    public static String generarFirmaTransaccion(String referencia, long montoEnCentavos) {
+        try {
+            String cadena = referencia + montoEnCentavos + "COP" + getIntegritySecret();
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(cadena.getBytes(StandardCharsets.UTF_8));
+            return bytesToHex(hash);
+        } catch (Exception e) {
+            throw new RuntimeException("Error fatal generando firma criptográfica.", e);
+        }
+    }
+
+    /**
+     * Fórmula: HMAC-SHA256( cuerpoJson, eventsSecret )
+     */
+    public static boolean verificarWebhook(String bodyJson, String checksumRecibido) {
+        if (checksumRecibido == null || checksumRecibido.isBlank()) return false;
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(
+                getEventsSecret().getBytes(StandardCharsets.UTF_8), "HmacSHA256"
+            ));
+            byte[] hash = mac.doFinal(bodyJson.getBytes(StandardCharsets.UTF_8));
+            String calculado = bytesToHex(hash);
+            return calculado.equalsIgnoreCase(checksumRecibido);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static String bytesToHex(byte[] bytes) {
+        StringBuilder hex = new StringBuilder();
+        for (byte b : bytes) {
+            hex.append(String.format("%02x", b));
+        }
+        return hex.toString();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Base de datos \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+db.url=jdbc:postgresql://localhost:5432/payment_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Wompi \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Saca estas 4 llaves del dashboard de tu cuenta Wompi
+# Desarrolladores \u00e2\u0086\u0092 Llaves de API
+wompi.base.url=https://sandbox.wompi.co/v1
+wompi.public.key=pub_test_SAempQvD0jMwTmLcO1GHC410HDTzL7EN
+wompi.private.key=prv_test_aKvCQXbj4pvPHgGGHVYR6xWSlTBxnLvW
+wompi.integrity.secret=test_integrity_wIcHToQKrJARYzNQ8u8QPtZ7SyKq8PCL
+wompi.events.secret=test_events_fWn2WLYi6BxImGSpALCMZbJ9XrFhnKQo
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Otros microservicios \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Si no est\u00c3\u00a1n corriendo a\u00c3\u00ban, d\u00c3\u00a9jalos as\u00c3\u00ad.
+# Los clientes fallan silenciosamente sin romper el cobro.
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/paymentservice"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Base de datos \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+db.url=jdbc:postgresql://localhost:5432/payment_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Wompi \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Saca estas 4 llaves del dashboard de tu cuenta Wompi
+# Desarrolladores \u00e2\u0086\u0092 Llaves de API
+wompi.base.url=https://sandbox.wompi.co/v1
+wompi.public.key=pub_test_SAempQvD0jMwTmLcO1GHC410HDTzL7EN
+wompi.private.key=prv_test_aKvCQXbj4pvPHgGGHVYR6xWSlTBxnLvW
+wompi.integrity.secret=test_integrity_wIcHToQKrJARYzNQ8u8QPtZ7SyKq8PCL
+wompi.events.secret=test_events_fWn2WLYi6BxImGSpALCMZbJ9XrFhnKQo
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Otros microservicios \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Si no est\u00c3\u00a1n corriendo a\u00c3\u00ban, d\u00c3\u00a9jalos as\u00c3\u00ad.
+# Los clientes fallan silenciosamente sin romper el cobro.
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=payment
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\payment\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/paymentservice"/>
+
+
+==================================================
+ ARCHIVO: .\target\payment\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\payment\WEB-INF\classes\config.properties
+==================================================
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Base de datos \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+db.url=jdbc:postgresql://localhost:5432/payment_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Wompi \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Saca estas 4 llaves del dashboard de tu cuenta Wompi
+# Desarrolladores \u00e2\u0086\u0092 Llaves de API
+wompi.base.url=https://sandbox.wompi.co/v1
+wompi.public.key=pub_test_SAempQvD0jMwTmLcO1GHC410HDTzL7EN
+wompi.private.key=prv_test_aKvCQXbj4pvPHgGGHVYR6xWSlTBxnLvW
+wompi.integrity.secret=test_integrity_wIcHToQKrJARYzNQ8u8QPtZ7SyKq8PCL
+wompi.events.secret=test_events_fWn2WLYi6BxImGSpALCMZbJ9XrFhnKQo
+
+# \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080 Otros microservicios \u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080\u00e2\u0094\u0080
+# Si no est\u00c3\u00a1n corriendo a\u00c3\u00ban, d\u00c3\u00a9jalos as\u00c3\u00ad.
+# Los clientes fallan silenciosamente sin romper el cobro.
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+
+==================================================
+ ARCHIVO: .\target\payment\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\payment\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>payment</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>payment</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+        </dependency>
+
+        <!-- JWT -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+
+        <finalName>payment</finalName>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

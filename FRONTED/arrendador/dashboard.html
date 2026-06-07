@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Panel Arrendador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Arrendador</a>
+  <div class="navbar-user">
+    <div class="user-chip purple"><i class="bi bi-shop" style="color:#7c3aed;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">AR</div>
+    <button class="btn-icon" onclick="logout()" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html" class="active"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="bicicletas.html"><i class="bi bi-bicycle"></i> Mis Bicicletas</a></li>
+      <li><a href="finanzas.html"><i class="bi bi-cash-coin"></i> Finanzas / Balance</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <!-- Hero -->
+    <div class="hero-card mb-4 fade-in" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); box-shadow: 0 8px 24px rgba(109,40,217,0.25);">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:4px;">Propietario de Flota 👋</p>
+          <h2 id="hero-nombre">Cargando...</h2>
+          <p>Administra y rentabiliza tus bicicletas en BikeShare 2026</p>
+        </div>
+        <a href="bicicletas.html?action=new" class="btn-primary-custom" style="background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:14px;transition:all 0.2s ease;"
+          onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+          <i class="bi bi-plus-circle me-2"></i>Añadir Bicicleta
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4 fade-in">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Bicicletas Totales</p>
+              <p class="stat-value" id="stat-total-bikes">—</p>
+            </div>
+            <div class="stat-icon purple"><i class="bi bi-bicycle"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Disponibles / Activas</p>
+              <p class="stat-value" id="stat-disp-bikes">—</p>
+            </div>
+            <div class="stat-icon emerald"><i class="bi bi-check-circle"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">En Mantenimiento</p>
+              <p class="stat-value" id="stat-maint-bikes">—</p>
+            </div>
+            <div class="stat-icon amber"><i class="bi bi-wrench"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Balance Neto</p>
+              <p class="stat-value" id="stat-balance" style="font-size: 24px; margin-top: 8px;">$0</p>
+            </div>
+            <div class="stat-icon blue"><i class="bi bi-cash-stack"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Mis bicis recientes -->
+      <div class="col-12 col-lg-7">
+        <div class="bs-card fade-in">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="section-title mb-0">Estado de Flota Reciente</h6>
+            <a href="bicicletas.html" class="btn-ghost" style="padding:6px 12px;font-size:13px;">Ver todas <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div id="resumen-flota"><div class="text-center py-3 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando...</div></div>
+        </div>
+      </div>
+
+      <!-- Alertas / Novedades -->
+      <div class="col-12 col-lg-5">
+        <div class="bs-card fade-in mb-4">
+          <h6 class="section-title mb-3">Novedades Reportadas en mis Bicicletas</h6>
+          <div id="resumen-novedades"><div class="text-center py-3 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando...</div></div>
+        </div>
+        
+        <div class="bs-card fade-in">
+          <h6 class="section-title mb-3">Accesos rápidos</h6>
+          <div class="d-grid gap-2">
+            <a href="bicicletas.html?action=new" class="btn btn-outline-primary text-start px-3 py-2 fs-13"><i class="bi bi-plus-lg me-2"></i> Añadir nueva bicicleta a la red</a>
+            <a href="finanzas.html" class="btn btn-outline-primary text-start px-3 py-2 fs-13"><i class="bi bi-file-earmark-bar-graph me-2"></i> Conciliar liquidación de ingresos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('arrendador');
+  if (session) {
+    initNavbar();
+    document.getElementById('hero-nombre').textContent = session.nombre || session.email || 'Arrendador';
+    cargarDashboard();
+  }
+
+  async function cargarDashboard() {
+    const ownerId = String(session.id);
+
+    // ── 1. FLOTA: GET /bike-service/bikes → filtramos por creadoPor en cliente
+    // No existe filtro ?idArrendador= en el servlet — solo tipo, estadoOperativo, estadoVinculativo
+    try {
+      const raw  = await BikeAPI.listarTodas();
+      const list = Array.isArray(raw) ? raw : (raw.data || []);
+      // creadoPor = id del usuario que registró la bici (el arrendador)
+      const misBicis = list.filter(b => String(b.creadoPor) === ownerId);
+
+      document.getElementById('stat-total-bikes').textContent =
+        misBicis.length;
+      document.getElementById('stat-disp-bikes').textContent =
+        misBicis.filter(b => b.estadoOperativo === 'Disponible').length;
+      document.getElementById('stat-maint-bikes').textContent =
+        misBicis.filter(b => b.estadoOperativo === 'En mantenimiento').length;
+
+      const fCont = document.getElementById('resumen-flota');
+      if (!misBicis.length) {
+        fCont.innerHTML = `<div class="text-center py-3 text-muted fs-13">
+          Aún no has registrado ninguna bicicleta.
+          <a href="bicicletas.html" style="color:#7c3aed;">Registrar primera →</a>
+        </div>`;
+      } else {
+        fCont.innerHTML = `
+          <table class="bs-table">
+            <thead>
+              <tr><th>#</th><th>Modelo</th><th>Tipo</th><th>Color</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              ${misBicis.slice(0,5).map(b => `
+                <tr>
+                  <td class="col-id">#${b.idBicicleta || '—'}</td>
+                  <td class="fw-500">${b.modelo || '—'}</td>
+                  <td>${b.tipo || '—'}</td>
+                  <td>${b.color || '—'}</td>
+                  <td>${badgeBici(b.estadoOperativo)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+    } catch(e) {
+      document.getElementById('resumen-flota').innerHTML = errorState(e.message);
+      ['stat-total-bikes','stat-disp-bikes','stat-maint-bikes'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+      });
+    }
+
+    // ── 2. BALANCE: GET /api/payments/finance/owner/{ownerId}/balance
+    // OwnerBalance devuelve: { ownerId, grossIncome, platformFee, netBalance, totalRentals }
+    try {
+      const hoy    = new Date().toISOString().split('T')[0];
+      const hace90 = new Date();
+      hace90.setDate(hace90.getDate() - 90);
+      const desde  = hace90.toISOString().split('T')[0];
+
+      const balance = await PaymentAPI.balanceArrendador(ownerId, desde, hoy);
+
+      // Campos reales que serializa Gson desde getters: grossIncome, platformFee, netBalance
+      const neto = balance.netBalance ?? balance.net_balance
+                ?? balance.balanceNeto ?? balance.saldo ?? 0;
+
+      document.getElementById('stat-balance').textContent = formatCOP(neto);
+    } catch {
+      document.getElementById('stat-balance').textContent = '$0';
+    }
+
+    // ── 3. NOVEDADES: GET /review-service/api/novelties
+    // review-service devuelve todas las novedades (no filtra por arrendador)
+    // Campos: userId, role, title, description (MongoDB)
+    try {
+      const raw  = await ReviewAPI.listarNovedades();
+      // La respuesta es un array directo (MongoDB, no envuelto en data)
+      const list = Array.isArray(raw) ? raw : (raw.data || []);
+      const nCont = document.getElementById('resumen-novedades');
+
+      if (!list.length) {
+        nCont.innerHTML = `
+          <div class="bs-alert bs-alert-success">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>No hay novedades reportadas. ¡Todo en orden!</span>
+          </div>`;
+      } else {
+        // Mostramos las últimas 3 (no podemos filtrar por bici del arrendador
+        // porque review-service no tiene ese campo)
+        nCont.innerHTML = list.slice(0,3).map(n => `
+          <div class="bs-alert bs-alert-warning mb-2 p-2">
+            <i class="bi bi-exclamation-triangle-fill" style="flex-shrink:0;"></i>
+            <div>
+              <span class="fw-600">${n.title || n.titulo || 'Novedad'}</span>
+              <span class="fs-12 text-muted ms-2">${n.role || n.tipoUsuario || ''}</span>
+              <p style="margin:2px 0 0 0;font-size:12px;color:#6b7280;">
+                ${n.description || n.descripcion || '—'}
+              </p>
+            </div>
+          </div>`).join('');
+      }
+    } catch {
+      document.getElementById('resumen-novedades').innerHTML =
+        `<p class="text-center text-muted fs-12 py-2">Sin novedades recientes</p>`;
+    }
+  }
+</script>
+</body>
+</html>

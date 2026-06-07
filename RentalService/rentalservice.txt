@@ -1,0 +1,2070 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   nb-configuration.xml
+│   pom.xml
+│   rentalservice.txt
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───com
+│   │   │       └───bikeshare
+│   │   │           ├───rental
+│   │   │           │   ├───config
+│   │   │           │   │       DatabaseConfig.java
+│   │   │           │   │       
+│   │   │           │   ├───model
+│   │   │           │   │       DetalleServicio.java
+│   │   │           │   │       Domicilio.java
+│   │   │           │   │       Factura.java
+│   │   │           │   │       Servicio.java
+│   │   │           │   │       
+│   │   │           │   ├───presentation
+│   │   │           │   │       RentalActionServlet.java
+│   │   │           │   │       RentalServlet.java
+│   │   │           │   │       SecurityFilter.java
+│   │   │           │   │       
+│   │   │           │   ├───repository
+│   │   │           │   │       RentalRepository.java
+│   │   │           │   │       
+│   │   │           │   ├───service
+│   │   │           │   │       RentalService.java
+│   │   │           │   │       ServiceException.java
+│   │   │           │   │       
+│   │   │           │   └───util
+│   │   │           │           DeliveryClient.java
+│   │   │           │           JsonUtil.java
+│   │   │           │           JwtUtil.java
+│   │   │           │           
+│   │   │           └───reservation
+│   │   │               └───client
+│   │   │                       BikeServiceClient.java
+│   │   │                       
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               glassfish-web.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   RentalService.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───com
+    │   │   └───bikeshare
+    │   │       ├───rental
+    │   │       │   ├───config
+    │   │       │   │       DatabaseConfig.class
+    │   │       │   │       
+    │   │       │   ├───model
+    │   │       │   │       DetalleServicio.class
+    │   │       │   │       Domicilio.class
+    │   │       │   │       Factura.class
+    │   │       │   │       Servicio.class
+    │   │       │   │       
+    │   │       │   ├───presentation
+    │   │       │   │       RentalActionServlet.class
+    │   │       │   │       RentalServlet.class
+    │   │       │   │       SecurityFilter.class
+    │   │       │   │       
+    │   │       │   ├───repository
+    │   │       │   │       RentalRepository.class
+    │   │       │   │       
+    │   │       │   ├───service
+    │   │       │   │       RentalService.class
+    │   │       │   │       ServiceException.class
+    │   │       │   │       
+    │   │       │   └───util
+    │   │       │           DeliveryClient.class
+    │   │       │           JsonUtil.class
+    │   │       │           JwtUtil.class
+    │   │       │           
+    │   │       └───reservation
+    │   │           └───client
+    │   │                   BikeServiceClient.class
+    │   │                   
+    │   └───META-INF
+    │           persistence.xml
+    │           
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    ├───RentalService
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   glassfish-web.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───com
+    │       │   │   └───bikeshare
+    │       │   │       ├───rental
+    │       │   │       │   ├───config
+    │       │   │       │   │       DatabaseConfig.class
+    │       │   │       │   │       
+    │       │   │       │   ├───model
+    │       │   │       │   │       DetalleServicio.class
+    │       │   │       │   │       Domicilio.class
+    │       │   │       │   │       Factura.class
+    │       │   │       │   │       Servicio.class
+    │       │   │       │   │       
+    │       │   │       │   ├───presentation
+    │       │   │       │   │       RentalActionServlet.class
+    │       │   │       │   │       RentalServlet.class
+    │       │   │       │   │       SecurityFilter.class
+    │       │   │       │   │       
+    │       │   │       │   ├───repository
+    │       │   │       │   │       RentalRepository.class
+    │       │   │       │   │       
+    │       │   │       │   ├───service
+    │       │   │       │   │       RentalService.class
+    │       │   │       │   │       ServiceException.class
+    │       │   │       │   │       
+    │       │   │       │   └───util
+    │       │   │       │           DeliveryClient.class
+    │       │   │       │           JsonUtil.class
+    │       │   │       │           JwtUtil.class
+    │       │   │       │           
+    │       │   │       └───reservation
+    │       │   │           └───client
+    │       │   │                   BikeServiceClient.class
+    │       │   │                   
+    │       │   └───META-INF
+    │       │           persistence.xml
+    │       │           
+    │       └───lib
+    │               checker-qual-3.49.3.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               jackson-annotations-2.18.2.jar
+    │               jackson-core-2.18.2.jar
+    │               jackson-databind-2.18.2.jar
+    │               jackson-datatype-jsr310-2.18.2.jar
+    │               postgresql-42.7.7.jar
+    │               
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\config\DatabaseConfig.java
+==================================================
+
+package com.bikeshare.rental.config;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author bnuevo
+ */
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DatabaseConfig {
+
+    private static final String URL      = "jdbc:postgresql://localhost:5432/alquiler_db";
+    private static final String USER     = "duban";
+    private static final String PASSWORD = "DubanPro123!";
+
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException("Driver PostgreSQL no encontrado", e);
+        }
+    }
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\model\DetalleServicio.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.model;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+public class DetalleServicio {
+
+    private Integer idServicio;
+    private Integer idAccesorio;
+    private Integer cantidad;
+    private Integer precioUnitario;
+
+    public DetalleServicio() {}
+
+    public DetalleServicio(Integer idServicio, Integer idAccesorio,
+                            Integer cantidad, Integer precioUnitario) {
+        this.idServicio      = idServicio;
+        this.idAccesorio     = idAccesorio;
+        this.cantidad        = cantidad;
+        this.precioUnitario  = precioUnitario;
+    }
+
+    public Integer getIdServicio()                      { return idServicio; }
+    public void setIdServicio(Integer id)               { this.idServicio = id; }
+
+    public Integer getIdAccesorio()                     { return idAccesorio; }
+    public void setIdAccesorio(Integer id)              { this.idAccesorio = id; }
+
+    public Integer getCantidad()                        { return cantidad; }
+    public void setCantidad(Integer c)                  { this.cantidad = c; }
+
+    public Integer getPrecioUnitario()                  { return precioUnitario; }
+    public void setPrecioUnitario(Integer p)            { this.precioUnitario = p; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\model\Domicilio.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.model;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+import java.time.LocalDateTime;
+
+public class Domicilio {
+
+    private Integer idDomicilio;
+    private Integer idServicio;
+    private String direccion;
+    private LocalDateTime fechaEntrega;
+    private String estado;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+
+    public Domicilio() {}
+
+    public Integer getIdDomicilio()                         { return idDomicilio; }
+    public void setIdDomicilio(Integer id)                  { this.idDomicilio = id; }
+
+    public Integer getIdServicio()                          { return idServicio; }
+    public void setIdServicio(Integer id)                   { this.idServicio = id; }
+
+    public String getDireccion()                            { return direccion; }
+    public void setDireccion(String d)                      { this.direccion = d; }
+
+    public LocalDateTime getFechaEntrega()                  { return fechaEntrega; }
+    public void setFechaEntrega(LocalDateTime f)            { this.fechaEntrega = f; }
+
+    public String getEstado()                               { return estado; }
+    public void setEstado(String estado)                    { this.estado = estado; }
+
+    public LocalDateTime getFechaCreacion()                 { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime f)           { this.fechaCreacion = f; }
+
+    public LocalDateTime getFechaActualizacion()            { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime f)      { this.fechaActualizacion = f; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\model\Factura.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.model;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class Factura {
+
+    private Integer idFactura;
+    private Integer idServicio;
+    private LocalDateTime fechaEmision;
+    private String metodoPago;
+    private Integer idPromocion;
+    private BigDecimal total;
+    private String estado;
+    private LocalDateTime fechaCreacion;
+
+    public Factura() {}
+
+    public Integer getIdFactura()                       { return idFactura; }
+    public void setIdFactura(Integer id)                { this.idFactura = id; }
+
+    public Integer getIdServicio()                      { return idServicio; }
+    public void setIdServicio(Integer id)               { this.idServicio = id; }
+
+    public LocalDateTime getFechaEmision()              { return fechaEmision; }
+    public void setFechaEmision(LocalDateTime f)        { this.fechaEmision = f; }
+
+    public String getMetodoPago()                       { return metodoPago; }
+    public void setMetodoPago(String m)                 { this.metodoPago = m; }
+
+    public Integer getIdPromocion()                     { return idPromocion; }
+    public void setIdPromocion(Integer id)              { this.idPromocion = id; }
+
+    public BigDecimal getTotal()                        { return total; }
+    public void setTotal(BigDecimal total)              { this.total = total; }
+
+    public String getEstado()                           { return estado; }
+    public void setEstado(String estado)                { this.estado = estado; }
+
+    public LocalDateTime getFechaCreacion()             { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime f)       { this.fechaCreacion = f; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\model\Servicio.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.model;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Servicio {
+
+    private Integer idServicio;
+    private Integer idUsuarioCliente;
+    private Integer idEmpleado;
+    private Integer idBicicleta;
+    private String tipoServicio;        // Alquiler, Domicilio
+    private String descripcion;
+    private LocalDateTime fechaInicio;
+    private LocalDateTime fechaFin;
+    private String estado;              // Activo, Cancelado, Finalizado, Retrasado
+    private Integer idPrecioTarifa;
+    private Integer idPromocion;
+    private Integer idReserva;
+    private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
+    private Integer creadoPor;
+    private Integer actualizadoPor;
+
+    private List<DetalleServicio> accesorios = new ArrayList<>();
+    private Domicilio domicilio;
+    private Factura factura;
+
+    public Servicio() {}
+
+    public Integer getIdServicio()                          { return idServicio; }
+    public void setIdServicio(Integer id)                   { this.idServicio = id; }
+
+    public Integer getIdUsuarioCliente()                    { return idUsuarioCliente; }
+    public void setIdUsuarioCliente(Integer id)             { this.idUsuarioCliente = id; }
+
+    public Integer getIdEmpleado()                          { return idEmpleado; }
+    public void setIdEmpleado(Integer id)                   { this.idEmpleado = id; }
+
+    public Integer getIdBicicleta()                         { return idBicicleta; }
+    public void setIdBicicleta(Integer id)                  { this.idBicicleta = id; }
+
+    public String getTipoServicio()                         { return tipoServicio; }
+    public void setTipoServicio(String tipo)                { this.tipoServicio = tipo; }
+
+    public String getDescripcion()                          { return descripcion; }
+    public void setDescripcion(String d)                    { this.descripcion = d; }
+
+    public LocalDateTime getFechaInicio()                   { return fechaInicio; }
+    public void setFechaInicio(LocalDateTime f)             { this.fechaInicio = f; }
+
+    public LocalDateTime getFechaFin()                      { return fechaFin; }
+    public void setFechaFin(LocalDateTime f)                { this.fechaFin = f; }
+
+    public String getEstado()                               { return estado; }
+    public void setEstado(String estado)                    { this.estado = estado; }
+
+    public Integer getIdPrecioTarifa()                      { return idPrecioTarifa; }
+    public void setIdPrecioTarifa(Integer id)               { this.idPrecioTarifa = id; }
+
+    public Integer getIdPromocion()                         { return idPromocion; }
+    public void setIdPromocion(Integer id)                  { this.idPromocion = id; }
+
+    public Integer getIdReserva()                           { return idReserva; }
+    public void setIdReserva(Integer id)                    { this.idReserva = id; }
+
+    public LocalDateTime getFechaCreacion()                 { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime f)           { this.fechaCreacion = f; }
+
+    public LocalDateTime getFechaActualizacion()            { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime f)      { this.fechaActualizacion = f; }
+
+    public Integer getCreadoPor()                           { return creadoPor; }
+    public void setCreadoPor(Integer id)                    { this.creadoPor = id; }
+
+    public Integer getActualizadoPor()                      { return actualizadoPor; }
+    public void setActualizadoPor(Integer id)               { this.actualizadoPor = id; }
+
+    public List<DetalleServicio> getAccesorios()            { return accesorios; }
+    public void setAccesorios(List<DetalleServicio> list)   { this.accesorios = list; }
+
+    public Domicilio getDomicilio()                         { return domicilio; }
+    public void setDomicilio(Domicilio d)                   { this.domicilio = d; }
+
+    public Factura getFactura()                             { return factura; }
+    public void setFactura(Factura f)                       { this.factura = f; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\presentation\RentalActionServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.presentation;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+
+import com.bikeshare.rental.model.DetalleServicio;
+import com.bikeshare.rental.model.Domicilio;
+import com.bikeshare.rental.model.Factura;
+import com.bikeshare.rental.model.Servicio;
+import com.bikeshare.rental.service.RentalService;
+import com.bikeshare.rental.service.ServiceException;
+import com.bikeshare.rental.util.JsonUtil;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Map;
+
+/**
+ * PUT /api/rentals-action/{id}/devolucion   → RQ-39
+ * PUT /api/rentals-action/{id}/cambio       → RQ-40
+ * PUT /api/rentals-action/{id}/cancelar     → RQ-47
+ * POST /api/rentals-action/{id}/accesorio   → RQ-48
+ * POST /api/rentals-action/{id}/domicilio   → RQ-49
+ * POST /api/rentals-action/{id}/pagar       → RQ-46
+ */
+@WebServlet("/api/rentals-action/*")
+public class RentalActionServlet extends HttpServlet {
+
+    private final RentalService service = new RentalService();
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse res) {
+        setCors(res);
+        res.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private void setCors(HttpServletResponse res) {
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        setCors(res);
+        String pathInfo = req.getPathInfo(); // ej: /5/devolucion
+        try {
+            String[] parts = pathInfo.substring(1).split("/");
+            int idServicio = Integer.parseInt(parts[0]);
+            String accion  = parts.length > 1 ? parts[1] : "";
+
+            Map<String, Object> body = JsonUtil.readBody(req);
+            int idCliente = Integer.parseInt(body.get("idCliente").toString());
+
+            switch (accion) {
+                case "devolucion": {
+                    // RQ-39
+                    Servicio s = service.registrarDevolucion(idServicio, idCliente);
+                    JsonUtil.writeJson(res, 200, JsonUtil.ok("Devolucion registrada", s));
+                    break;
+                }
+                case "cambio": {
+                    // RQ-40
+                    int nuevaBici = Integer.parseInt(body.get("nuevaBicicleta").toString());
+                    Servicio s = service.cambiarBicicleta(idServicio, idCliente, nuevaBici);
+                    JsonUtil.writeJson(res, 200, JsonUtil.ok("Bicicleta cambiada exitosamente", s));
+                    break;
+                }
+                case "cancelar": {
+                    // RQ-47
+                    service.cancelarAlquiler(idServicio, idCliente);
+                    JsonUtil.writeJson(res, 200, JsonUtil.ok("Alquiler cancelado", null));
+                    break;
+                }
+                default:
+                    JsonUtil.writeError(res, 400, "Accion no reconocida: " + accion);
+            }
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(res, e.getHttpStatus(), e.getMessage());
+        } catch (SQLException e) {
+            JsonUtil.writeError(res, 500, "Error de base de datos: " + e.getMessage());
+        } catch (NumberFormatException | NullPointerException e) {
+            JsonUtil.writeError(res, 400, "Datos invalidos");
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        setCors(res);
+        String pathInfo = req.getPathInfo();
+        try {
+            String[] parts = pathInfo.substring(1).split("/");
+            int idServicio = Integer.parseInt(parts[0]);
+            String accion  = parts.length > 1 ? parts[1] : "";
+
+            Map<String, Object> body = JsonUtil.readBody(req);
+            int idCliente = Integer.parseInt(body.get("idCliente").toString());
+
+            switch (accion) {
+                case "accesorio": {
+                    // RQ-48
+                    int idAccesorio    = Integer.parseInt(body.get("idAccesorio").toString());
+                    int cantidad       = Integer.parseInt(body.get("cantidad").toString());
+                    int precioUnitario = Integer.parseInt(body.get("precioUnitario").toString());
+                    DetalleServicio d = service.agregarAccesorio(idServicio, idCliente,
+                            idAccesorio, cantidad, precioUnitario);
+                    JsonUtil.writeJson(res, 201, JsonUtil.ok("Accesorio agregado", d));
+                    break;
+                }
+                case "domicilio": {
+                    // RQ-49
+                    String direccion = body.get("direccion").toString();
+                    Domicilio dom = service.solicitarDomicilio(idServicio, idCliente, direccion);
+                    JsonUtil.writeJson(res, 201, JsonUtil.ok("Domicilio solicitado", dom));
+                    break;
+                }
+                case "pagar": {
+                    // RQ-46
+                    String metodoPago  = body.get("metodoPago").toString();
+                    BigDecimal total   = new BigDecimal(body.get("total").toString());
+                    Integer idPromocion = body.get("idPromocion") != null
+                            ? Integer.parseInt(body.get("idPromocion").toString()) : null;
+                    Factura f = service.pagarAlquiler(idServicio, idCliente,
+                            metodoPago, total, idPromocion);
+                    JsonUtil.writeJson(res, 201, JsonUtil.ok("Pago registrado", f));
+                    break;
+                }
+                default:
+                    JsonUtil.writeError(res, 400, "Accion no reconocida: " + accion);
+            }
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(res, e.getHttpStatus(), e.getMessage());
+        } catch (SQLException e) {
+            JsonUtil.writeError(res, 500, "Error de base de datos: " + e.getMessage());
+        } catch (NumberFormatException | NullPointerException e) {
+            JsonUtil.writeError(res, 400, "Datos invalidos");
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\presentation\RentalServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.presentation;
+
+/**
+ *
+ * @author bnuevo
+ */
+import com.bikeshare.rental.model.Servicio;
+import com.bikeshare.rental.service.RentalService;
+import com.bikeshare.rental.service.ServiceException;
+import com.bikeshare.rental.util.JsonUtil;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
+
+@WebServlet("/api/rentals/*")
+public class RentalServlet extends HttpServlet {
+
+    private final RentalService service = new RentalService();
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse res) {
+        setCors(res);
+        res.setStatus(HttpServletResponse.SC_OK);
+    }
+
+    private void setCors(HttpServletResponse res) {
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    // POST /api/rentals  → crear alquiler (RQ-45)
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        setCors(res);
+        try {
+            Map<String, Object> body = JsonUtil.readBody(req);
+            int idCliente = Integer.parseInt(body.get("idCliente").toString());
+            int idEmpleado = Integer.parseInt(body.get("idEmpleado").toString());
+            int idBicicleta = Integer.parseInt(body.get("idBicicleta").toString());
+            int idPrecioTarifa = Integer.parseInt(body.get("idPrecioTarifa").toString());
+            Integer idReserva = body.get("idReserva") != null
+                    ? Integer.parseInt(body.get("idReserva").toString()) : null;
+            boolean conDomicilio = body.get("conDomicilio") != null
+                    && Boolean.parseBoolean(body.get("conDomicilio").toString());
+            String direccion = body.get("direccion") != null
+                    ? body.get("direccion").toString() : null;
+            Integer creadoPor = body.get("creadoPor") != null
+                    ? Integer.parseInt(body.get("creadoPor").toString()) : null;
+
+            Servicio creado = service.crearAlquiler(idCliente, idEmpleado, idBicicleta,
+                    idPrecioTarifa, idReserva, conDomicilio, direccion, creadoPor);
+            JsonUtil.writeJson(res, 201, JsonUtil.ok("Alquiler creado exitosamente", creado));
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(res, e.getHttpStatus(), e.getMessage());
+        } catch (SQLException e) {
+            JsonUtil.writeError(res, 500, "Error de base de datos: " + e.getMessage());
+        } catch (NumberFormatException | NullPointerException e) {
+            JsonUtil.writeError(res, 400, "Datos invalidos");
+        }
+    }
+
+    // GET /api/rentals/active       → listar activos Admin (RQ-31)
+    // GET /api/rentals/{id}         → detalle
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        setCors(res);
+        String pathInfo = req.getPathInfo();
+        try {
+            if (pathInfo == null || pathInfo.equals("/")) {
+                JsonUtil.writeError(res, 400, "Ruta no valida");
+                return;
+            }
+
+            // --- NUEVO: Caso para reporte de demanda ---
+            if (pathInfo.equals("/demand")) {
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+                List<java.util.Map<String, Object>> data = service.getDemandByBike(from, to);
+                JsonUtil.writeJson(res, 200, JsonUtil.ok("Demanda por bicicleta", data));
+                return;
+            }
+
+            // --- NUEVO: Caso para reporte de clientes ---
+            if (pathInfo.equals("/top-clients")) {
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+                int limit = req.getParameter("limit") != null ? Integer.parseInt(req.getParameter("limit")) : 50;
+                List<java.util.Map<String, Object>> data = service.getTopClients(from, to, limit);
+                JsonUtil.writeJson(res, 200, JsonUtil.ok("Clientes mas activos", data));
+                return;
+            }
+            if ("/demand".equals(pathInfo)) {
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+                List<Map<String, Object>> data = service.getDemandByBike(from, to);
+                JsonUtil.writeJson(res, 200, JsonUtil.ok("Demanda", data));
+                return;
+            }
+
+            // REPORTE DE TOP CLIENTES (Para report-service)
+            if ("/top-clients".equals(pathInfo)) {
+                String from = req.getParameter("from");
+                String to = req.getParameter("to");
+                List<Map<String, Object>> data = service.getTopClients(from, to, 50);
+                JsonUtil.writeJson(res, 200, JsonUtil.ok("Top Clients", data));
+                return;
+            }
+
+            if (pathInfo.equals("/active")) {
+                List<Servicio> activos = service.getAlquileresActivos();
+                JsonUtil.writeJson(res, 200, JsonUtil.ok("Alquileres activos: " + activos.size(), activos));
+                return;
+            }
+
+            // Caso detalle por ID (el que ya tenías)
+            int id = Integer.parseInt(pathInfo.substring(1));
+            Servicio s = service.getById(id);
+            JsonUtil.writeJson(res, 200, JsonUtil.ok("Alquiler encontrado", s));
+
+        } catch (Exception e) {
+            JsonUtil.writeError(res, 500, "Error: " + e.getMessage());
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\presentation\SecurityFilter.java
+==================================================
+
+package com.bikeshare.rental.presentation;
+
+import com.bikeshare.rental.util.JwtUtil;
+import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+@WebFilter("/*")
+public class SecurityFilter implements Filter {
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) {
+            res.setStatus(200);
+            return;
+        }
+
+        String auth = req.getHeader("Authorization");
+        if (auth == null || !auth.startsWith("Bearer ")) {
+            if (!"GET".equalsIgnoreCase(req.getMethod())) {
+                res.setStatus(401);
+                res.getWriter().write("{\"error\":\"Token requerido\"}");
+                return;
+            }
+        } else if (!JwtUtil.isValid(auth.substring(7))) {
+            res.setStatus(401);
+            res.getWriter().write("{\"error\":\"Token invalido o expirado\"}");
+            return;
+        }
+        chain.doFilter(request, response);
+    }
+    @Override public void init(FilterConfig f) {}
+    @Override public void destroy() {}
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\repository\RentalRepository.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.repository;
+
+/**
+ *
+ * @author bnuevo
+ */
+import com.bikeshare.rental.config.DatabaseConfig;
+import com.bikeshare.rental.model.DetalleServicio;
+import com.bikeshare.rental.model.Domicilio;
+import com.bikeshare.rental.model.Factura;
+import com.bikeshare.rental.model.Servicio;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RentalRepository {
+
+    // ── Crear alquiler ────────────────────────────────────────
+    public Servicio create(Servicio s) throws SQLException {
+        String sql = "INSERT INTO servicio (id_usuario_cliente, id_empleado, id_bicicleta, "
+                + "tipo_servicio, descripcion, fecha_inicio, estado, id_precio_tarifa, "
+                + "id_promocion, id_reserva, creado_por) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                + "RETURNING id_servicio, fecha_creacion";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, s.getIdUsuarioCliente());
+            ps.setInt(2, s.getIdEmpleado());
+            ps.setInt(3, s.getIdBicicleta());
+            ps.setString(4, s.getTipoServicio());
+            ps.setString(5, s.getDescripcion());
+            ps.setTimestamp(6, Timestamp.valueOf(s.getFechaInicio()));
+            ps.setString(7, s.getEstado());
+            ps.setInt(8, s.getIdPrecioTarifa());
+            ps.setObject(9, s.getIdPromocion());
+            ps.setObject(10, s.getIdReserva());
+            ps.setObject(11, s.getCreadoPor());
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                s.setIdServicio(rs.getInt("id_servicio"));
+                s.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+            }
+        }
+        return s;
+    }
+
+    // ── Buscar por ID ─────────────────────────────────────────
+    public Servicio findById(int id) throws SQLException {
+        String sql = "SELECT * FROM servicio WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Servicio s = mapRow(rs);
+                s.setAccesorios(findAccesoriosByServicioId(id));
+                s.setDomicilio(findDomicilioByServicioId(id));
+                s.setFactura(findFacturaByServicioId(id));
+                return s;
+            }
+        }
+        return null;
+    }
+
+    // ── Listar activos (Admin RQ-31) ──────────────────────────
+    public List<Servicio> findAllActive() throws SQLException {
+        List<Servicio> list = new ArrayList<>();
+        String sql = "SELECT * FROM servicio WHERE estado = 'Activo' ORDER BY fecha_inicio ASC";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Servicio s = mapRow(rs);
+                s.setAccesorios(findAccesoriosByServicioId(s.getIdServicio()));
+                s.setDomicilio(findDomicilioByServicioId(s.getIdServicio()));
+                list.add(s);
+            }
+        }
+        return list;
+    }
+
+    // ── Actualizar estado ─────────────────────────────────────
+    public boolean updateEstado(int id, String estado) throws SQLException {
+        String sql = "UPDATE servicio SET estado = ?, fecha_actualizacion = NOW() WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, estado);
+            ps.setInt(2, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    // ── Registrar devolución (fecha_fin) ──────────────────────
+    public boolean registrarDevolucion(int id) throws SQLException {
+        String sql = "UPDATE servicio SET estado = 'Finalizado', fecha_fin = NOW(), "
+                + "fecha_actualizacion = NOW() WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    // ── Agregar accesorio ─────────────────────────────────────
+    public DetalleServicio addAccesorio(DetalleServicio d) throws SQLException {
+        String sql = "INSERT INTO detalleservicio (id_servicio, id_accesorio, cantidad, precio_unitario) "
+                + "VALUES (?, ?, ?, ?)";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, d.getIdServicio());
+            ps.setInt(2, d.getIdAccesorio());
+            ps.setInt(3, d.getCantidad());
+            ps.setInt(4, d.getPrecioUnitario());
+            ps.executeUpdate();
+        }
+        return d;
+    }
+
+    // ── Crear domicilio ───────────────────────────────────────
+    public Domicilio createDomicilio(Domicilio dom) throws SQLException {
+        String sql = "INSERT INTO domicilio (id_servicio, direccion, estado, creado_por) "
+                + "VALUES (?, ?, ?, ?) RETURNING id_domicilio, fecha_creacion";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, dom.getIdServicio());
+            ps.setString(2, dom.getDireccion());
+            ps.setString(3, dom.getEstado());
+            ps.setObject(4, null);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                dom.setIdDomicilio(rs.getInt("id_domicilio"));
+                dom.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+            }
+        }
+        return dom;
+    }
+
+    // ── Crear factura ─────────────────────────────────────────
+    public Factura createFactura(Factura f) throws SQLException {
+        String sql = "INSERT INTO factura (id_servicio, metodo_pago, id_promocion, total, estado) "
+                + "VALUES (?, ?, ?, ?, ?) RETURNING id_factura, fecha_creacion";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, f.getIdServicio());
+            ps.setString(2, f.getMetodoPago());
+            ps.setObject(3, f.getIdPromocion());
+            ps.setBigDecimal(4, f.getTotal());
+            ps.setString(5, f.getEstado());
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                f.setIdFactura(rs.getInt("id_factura"));
+                f.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+            }
+        }
+        return f;
+    }
+
+    // ── Cambiar bicicleta averiada (RQ-40) ────────────────────
+    public boolean cambiarBicicleta(int idServicio, int nuevaBicicleta) throws SQLException {
+        String sql = "UPDATE servicio SET id_bicicleta = ?, fecha_actualizacion = NOW() "
+                + "WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, nuevaBicicleta);
+            ps.setInt(2, idServicio);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    // ── Helpers privados ──────────────────────────────────────
+    private List<DetalleServicio> findAccesoriosByServicioId(int idServicio) throws SQLException {
+        List<DetalleServicio> list = new ArrayList<>();
+        String sql = "SELECT * FROM detalleservicio WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idServicio);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                DetalleServicio d = new DetalleServicio();
+                d.setIdServicio(rs.getInt("id_servicio"));
+                d.setIdAccesorio(rs.getInt("id_accesorio"));
+                d.setCantidad(rs.getInt("cantidad"));
+                d.setPrecioUnitario(rs.getInt("precio_unitario"));
+                list.add(d);
+            }
+        }
+        return list;
+    }
+
+    private Domicilio findDomicilioByServicioId(int idServicio) throws SQLException {
+        String sql = "SELECT * FROM domicilio WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idServicio);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Domicilio d = new Domicilio();
+                d.setIdDomicilio(rs.getInt("id_domicilio"));
+                d.setIdServicio(rs.getInt("id_servicio"));
+                d.setDireccion(rs.getString("direccion"));
+                d.setEstado(rs.getString("estado"));
+                d.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+                Timestamp fe = rs.getTimestamp("fecha_entrega");
+                if (fe != null) {
+                    d.setFechaEntrega(fe.toLocalDateTime());
+                }
+                return d;
+            }
+        }
+        return null;
+    }
+
+    private Factura findFacturaByServicioId(int idServicio) throws SQLException {
+        String sql = "SELECT * FROM factura WHERE id_servicio = ?";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idServicio);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Factura f = new Factura();
+                f.setIdFactura(rs.getInt("id_factura"));
+                f.setIdServicio(rs.getInt("id_servicio"));
+                f.setMetodoPago(rs.getString("metodo_pago"));
+                f.setTotal(rs.getBigDecimal("total"));
+                f.setEstado(rs.getString("estado"));
+                f.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+                Timestamp fe = rs.getTimestamp("fecha_emision");
+                if (fe != null) {
+                    f.setFechaEmision(fe.toLocalDateTime());
+                }
+                return f;
+            }
+        }
+        return null;
+    }
+
+    private Servicio mapRow(ResultSet rs) throws SQLException {
+        Servicio s = new Servicio();
+        s.setIdServicio(rs.getInt("id_servicio"));
+        s.setIdUsuarioCliente(rs.getInt("id_usuario_cliente"));
+        s.setIdEmpleado(rs.getInt("id_empleado"));
+        s.setIdBicicleta(rs.getInt("id_bicicleta"));
+        s.setTipoServicio(rs.getString("tipo_servicio"));
+        s.setDescripcion(rs.getString("descripcion"));
+        s.setFechaInicio(rs.getTimestamp("fecha_inicio").toLocalDateTime());
+        s.setEstado(rs.getString("estado"));
+        s.setIdPrecioTarifa(rs.getInt("id_precio_tarifa"));
+        s.setIdPromocion((Integer) rs.getObject("id_promocion"));
+        s.setIdReserva((Integer) rs.getObject("id_reserva"));
+        s.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+        Timestamp ff = rs.getTimestamp("fecha_fin");
+        if (ff != null) {
+            s.setFechaFin(ff.toLocalDateTime());
+        }
+        Timestamp fa = rs.getTimestamp("fecha_actualizacion");
+        if (fa != null) {
+            s.setFechaActualizacion(fa.toLocalDateTime());
+        }
+        return s;
+    }
+
+    public List<java.util.Map<String, Object>> getDemandReport(String from, String to) throws SQLException {
+        String sql = "SELECT id_bicicleta, COUNT(*) as total FROM servicio WHERE fecha_inicio BETWEEN ?::timestamp AND ?::timestamp GROUP BY id_bicicleta";
+        List<java.util.Map<String, Object>> list = new ArrayList<>();
+        try (Connection con = com.bikeshare.rental.config.DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, from);
+            ps.setString(2, to);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(java.util.Map.of("idBicicleta", rs.getInt("id_bicicleta"), "cantidad", rs.getInt("total")));
+            }
+        }
+        return list;
+    }
+    // ── Métodos para report-service ───────────────────────────
+
+    public List<java.util.Map<String, Object>> getDemandByBike(String from, String to) throws SQLException {
+        String sql = "SELECT id_bicicleta, COUNT(*) as total_rentals, "
+                + "SUM(EXTRACT(EPOCH FROM (COALESCE(fecha_fin, NOW()) - fecha_inicio))/3600) AS total_hours "
+                + "FROM servicio WHERE fecha_inicio BETWEEN ?::date AND ?::date "
+                + "GROUP BY id_bicicleta ORDER BY total_rentals DESC";
+        List<java.util.Map<String, Object>> results = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, from);
+            ps.setString(2, to);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                java.util.Map<String, Object> row = new java.util.LinkedHashMap<>();
+                row.put("id_bicicleta", rs.getInt("id_bicicleta"));
+                row.put("total_rentals", rs.getLong("total_rentals"));
+                row.put("total_hours", rs.getDouble("total_hours"));
+                results.add(row);
+            }
+        }
+        return results;
+    }
+
+    public List<java.util.Map<String, Object>> getTopClients(String from, String to, int limit) throws SQLException {
+        String sql = "SELECT s.id_usuario_cliente, COUNT(s.id_servicio) AS total_rentals, "
+                + "SUM(f.total) AS total_spent FROM servicio s "
+                + "LEFT JOIN factura f ON f.id_servicio = s.id_servicio "
+                + "WHERE s.fecha_inicio BETWEEN ?::date AND ?::date "
+                + "GROUP BY s.id_usuario_cliente ORDER BY total_rentals DESC LIMIT ?";
+        List<java.util.Map<String, Object>> results = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, from);
+            ps.setString(2, to);
+            ps.setInt(3, limit);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                java.util.Map<String, Object> row = new java.util.LinkedHashMap<>();
+                row.put("id_usuario_cliente", rs.getInt("id_usuario_cliente"));
+                row.put("total_rentals", rs.getLong("total_rentals"));
+                row.put("total_spent", rs.getBigDecimal("total_spent"));
+                results.add(row);
+            }
+        }
+        return results;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\service\RentalService.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.service;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+
+import com.bikeshare.rental.model.DetalleServicio;
+import com.bikeshare.rental.model.Domicilio;
+import com.bikeshare.rental.model.Factura;
+import com.bikeshare.rental.model.Servicio;
+import com.bikeshare.rental.repository.RentalRepository;
+import com.bikeshare.reservation.client.BikeServiceClient;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class RentalService {
+
+    private final RentalRepository repository = new RentalRepository();
+
+    // RQ-45: Crear alquiler
+    public Servicio crearAlquiler(int idCliente, int idEmpleado, int idBicicleta,
+                               int idPrecioTarifa, Integer idReserva,
+                               boolean conDomicilio, String direccion, Integer creadoPor)
+        throws ServiceException, SQLException {
+
+    if (idCliente <= 0 || idBicicleta <= 0)
+        throw new ServiceException("idCliente e idBicicleta son requeridos", 400);
+
+    // Verificar reserva si viene con idReserva
+    if (idReserva != null) {
+        try {
+            java.net.HttpURLConnection conn = (java.net.HttpURLConnection)
+                new java.net.URL("http://localhost:8080/ReservationService/api/reservations/" + idReserva)
+                    .openConnection();
+            conn.setRequestMethod("GET");
+            int code = conn.getResponseCode();
+            if (code == 404) throw new ServiceException("La reserva no existe", 404);
+            conn.disconnect();
+        } catch (ServiceException e) {
+            throw e;
+        } catch (Exception e) {
+            System.err.println("Error consultando reserva: " + e.getMessage());
+        }
+    }
+
+    Servicio s = new Servicio();
+    s.setIdUsuarioCliente(idCliente);
+    s.setIdEmpleado(idEmpleado);
+    s.setIdBicicleta(idBicicleta);
+    s.setTipoServicio(conDomicilio ? "Domicilio" : "Alquiler");
+    s.setFechaInicio(LocalDateTime.now());
+    s.setEstado("Activo");
+    s.setIdPrecioTarifa(idPrecioTarifa);
+    s.setIdReserva(idReserva);
+    s.setCreadoPor(creadoPor);
+
+    Servicio creado = repository.create(s);
+
+    // ── NUEVO: bici pasa a Ocupada en Bike Service ──
+    new BikeServiceClient().cambiarEstado(idBicicleta, "Ocupada", idCliente);
+
+    // Marcar reserva como convertida
+    if (idReserva != null) {
+        try {
+            java.net.HttpURLConnection conn = (java.net.HttpURLConnection)
+                new java.net.URL("http://localhost:8081/ReservationService/api/reservations/" + idReserva + "/convert")
+                    .openConnection();
+            conn.setRequestMethod("PUT");
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setDoOutput(true);
+            conn.getOutputStream().write("{}".getBytes());
+            conn.getResponseCode();
+            conn.disconnect();
+        } catch (Exception e) {
+            System.err.println("No se pudo notificar al ReservationService: " + e.getMessage());
+        }
+    }
+
+    if (conDomicilio) {
+        if (direccion == null || direccion.isBlank())
+            throw new ServiceException("La direccion de domicilio es requerida", 400);
+        Domicilio dom = new Domicilio();
+        dom.setIdServicio(creado.getIdServicio());
+        dom.setDireccion(direccion);
+        dom.setEstado("Pendiente");
+        repository.createDomicilio(dom);
+        creado.setDomicilio(dom);
+    }
+
+    return creado;
+}
+
+    // RQ-39: Registrar devolución
+    public Servicio registrarDevolucion(int idServicio, int idCliente)
+        throws ServiceException, SQLException {
+
+    Servicio s = repository.findById(idServicio);
+    if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+    if (!s.getIdUsuarioCliente().equals(idCliente))
+        throw new ServiceException("No tienes permiso para esta accion", 403);
+    if (!"Activo".equals(s.getEstado()))
+        throw new ServiceException("El alquiler no esta activo", 400);
+
+    repository.registrarDevolucion(idServicio);
+
+    // ── NUEVO: bici vuelve a Disponible en Bike Service ──
+    new BikeServiceClient().cambiarEstado(s.getIdBicicleta(), "Disponible", idCliente);
+
+    s.setEstado("Finalizado");
+    s.setFechaFin(LocalDateTime.now());
+    return s;
+}
+
+    // RQ-40: Cambiar bicicleta averiada
+    public Servicio cambiarBicicleta(int idServicio, int idCliente, int nuevaBicicleta)
+        throws ServiceException, SQLException {
+
+    Servicio s = repository.findById(idServicio);
+    if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+    if (!s.getIdUsuarioCliente().equals(idCliente))
+        throw new ServiceException("No tienes permiso para esta accion", 403);
+    if (!"Activo".equals(s.getEstado()))
+        throw new ServiceException("Solo se puede cambiar bicicleta en alquileres activos", 400);
+
+    int biciViejaId = s.getIdBicicleta();
+
+    repository.cambiarBicicleta(idServicio, nuevaBicicleta);
+
+    // ── NUEVO: bici vieja → En mantenimiento, bici nueva → Ocupada ──
+    BikeServiceClient bikeClient = new BikeServiceClient();
+    bikeClient.cambiarEstado(biciViejaId, "En mantenimiento", idCliente);
+    bikeClient.cambiarEstado(nuevaBicicleta, "Ocupada", idCliente);
+
+    s.setIdBicicleta(nuevaBicicleta);
+    return s;
+}
+
+    // RQ-47: Cancelar alquiler
+    public void cancelarAlquiler(int idServicio, int idCliente)
+        throws ServiceException, SQLException {
+
+    Servicio s = repository.findById(idServicio);
+    if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+    if (!s.getIdUsuarioCliente().equals(idCliente))
+        throw new ServiceException("No tienes permiso para esta accion", 403);
+    if ("Cancelado".equals(s.getEstado()) || "Finalizado".equals(s.getEstado()))
+        throw new ServiceException("El alquiler ya no puede cancelarse", 400);
+
+    repository.updateEstado(idServicio, "Cancelado");
+
+    // ── NUEVO: bici vuelve a Disponible en Bike Service ──
+    new BikeServiceClient().cambiarEstado(s.getIdBicicleta(), "Disponible", idCliente);
+}
+
+    // RQ-48: Agregar accesorio al alquiler
+    public DetalleServicio agregarAccesorio(int idServicio, int idCliente,
+                                             int idAccesorio, int cantidad, int precioUnitario)
+            throws ServiceException, SQLException {
+
+        Servicio s = repository.findById(idServicio);
+        if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+        if (!s.getIdUsuarioCliente().equals(idCliente))
+            throw new ServiceException("No tienes permiso para esta accion", 403);
+        if (!"Activo".equals(s.getEstado()))
+            throw new ServiceException("Solo puedes agregar accesorios a alquileres activos", 400);
+
+        DetalleServicio d = new DetalleServicio(idServicio, idAccesorio, cantidad, precioUnitario);
+        return repository.addAccesorio(d);
+    }
+
+    // RQ-49: Solicitar domicilio
+    public Domicilio solicitarDomicilio(int idServicio, int idCliente, String direccion)
+            throws ServiceException, SQLException {
+
+        Servicio s = repository.findById(idServicio);
+        if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+        if (!s.getIdUsuarioCliente().equals(idCliente))
+            throw new ServiceException("No tienes permiso para esta accion", 403);
+        if (!"Activo".equals(s.getEstado()))
+            throw new ServiceException("Solo puedes solicitar domicilio en alquileres activos", 400);
+        if (s.getDomicilio() != null)
+            throw new ServiceException("Este alquiler ya tiene un domicilio asignado", 400);
+        if (direccion == null || direccion.isBlank())
+            throw new ServiceException("La direccion es requerida", 400);
+
+        Domicilio dom = new Domicilio();
+        dom.setIdServicio(idServicio);
+        dom.setDireccion(direccion);
+        dom.setEstado("Pendiente");
+        return repository.createDomicilio(dom);
+    }
+
+    // RQ-46: Pagar alquiler
+    public Factura pagarAlquiler(int idServicio, int idCliente,
+                                  String metodoPago, BigDecimal total, Integer idPromocion)
+            throws ServiceException, SQLException {
+
+        Servicio s = repository.findById(idServicio);
+        if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+        if (!s.getIdUsuarioCliente().equals(idCliente))
+            throw new ServiceException("No tienes permiso para esta accion", 403);
+        if (metodoPago == null || metodoPago.isBlank())
+            throw new ServiceException("El metodo de pago es requerido", 400);
+        if (total == null || total.compareTo(BigDecimal.ZERO) <= 0)
+            throw new ServiceException("El total debe ser mayor a 0", 400);
+
+        Factura f = new Factura();
+        f.setIdServicio(idServicio);
+        f.setMetodoPago(metodoPago);
+        f.setTotal(total);
+        f.setIdPromocion(idPromocion);
+        f.setEstado("Pagada");
+        return repository.createFactura(f);
+    }
+
+    // RQ-31: Listar alquileres activos (Admin)
+    public List<Servicio> getAlquileresActivos() throws SQLException {
+        return repository.findAllActive();
+    }
+
+    public Servicio getById(int id) throws ServiceException, SQLException {
+        Servicio s = repository.findById(id);
+        if (s == null) throw new ServiceException("Alquiler no encontrado", 404);
+        return s;
+    }
+    
+    public List<java.util.Map<String, Object>> getDemandByBike(String from, String to) throws SQLException {
+        return repository.getDemandByBike(from, to);
+    }
+
+    public List<java.util.Map<String, Object>> getTopClients(String from, String to, int limit) throws SQLException {
+        return repository.getTopClients(from, to, limit);
+    }
+    
+    
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\service\ServiceException.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.service;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+public class ServiceException extends Exception {
+
+    private final int httpStatus;
+
+    public ServiceException(String message, int httpStatus) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() {
+        return httpStatus;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\util\DeliveryClient.java
+==================================================
+
+package com.bikeshare.rental.util;
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+
+public class DeliveryClient {
+    private static final String URL = "http://localhost:8080/delivery/api/deliveries";
+    private static final HttpClient client = HttpClient.newBuilder().build();
+
+    public static void programarEntrega(int idAlquiler, int idCliente, String nombre, String direccion, String token) {
+        try {
+            String body = "{\"delivery_id\":\"" + idAlquiler + "\", \"bike_id\":\"N/A\", " +
+                          "\"client\":{\"id\":\""+idCliente+"\",\"name\":\""+nombre+"\"}, " +
+                          "\"destination\":{\"address\":\""+direccion+"\",\"lat\":0,\"lng\":0}}";
+            HttpRequest req = HttpRequest.newBuilder().uri(URI.create(URL))
+                .header("Content-Type", "application/json")
+                .header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString(body)).build();
+            client.send(req, HttpResponse.BodyHandlers.ofString());
+        } catch (Exception e) { System.err.println("Error llamando a Delivery: " + e.getMessage()); }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\util\JsonUtil.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.util;
+
+/**
+ *
+ * @author bnuevo
+ */
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class JsonUtil {
+
+    private static final ObjectMapper MAPPER = new ObjectMapper()
+            .registerModule(new JavaTimeModule())
+            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+
+    public static Map<String, Object> readBody(HttpServletRequest req) throws IOException {
+        String body = req.getReader().lines().collect(Collectors.joining());
+        if (body == null || body.isBlank()) return new HashMap<>();
+        return MAPPER.readValue(body, Map.class);
+    }
+
+    public static void writeJson(HttpServletResponse res, int status, Object data) throws IOException {
+        res.setStatus(status);
+        res.setContentType("application/json;charset=UTF-8");
+        MAPPER.writeValue(res.getWriter(), data);
+    }
+
+    public static void writeError(HttpServletResponse res, int status, String message) throws IOException {
+        Map<String, Object> error = new HashMap<>();
+        error.put("error", true);
+        error.put("message", message);
+        error.put("status", status);
+        writeJson(res, status, error);
+    }
+
+    public static Map<String, Object> ok(String message, Object data) {
+        Map<String, Object> resp = new HashMap<>();
+        resp.put("success", true);
+        resp.put("message", message);
+        resp.put("data", data);
+        return resp;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\rental\util\JwtUtil.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.bikeshare.rental.util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\com\bikeshare\reservation\client\BikeServiceClient.java
+==================================================
+
+
+package com.bikeshare.reservation.client;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+
+/**
+ *
+ * @author bnuevo
+ */
+public class BikeServiceClient {
+
+    private static final String BIKE_SERVICE_URL = "http://localhost:8080/bike-service";
+    private static final HttpClient http = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .build();
+
+    /**
+     * Cambia el estado operativo de una bicicleta.
+     * Estados válidos: "Disponible", "Ocupada", "En mantenimiento", "Retirada"
+     */
+    public void cambiarEstado(int idBicicleta, String nuevoEstado, int actualizadoPor) {
+        try {
+            String body = "{\"nuevoEstado\":\"" + nuevoEstado + "\","
+                        + "\"actualizadoPor\":" + actualizadoPor + "}";
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BIKE_SERVICE_URL + "/bikes/" + idBicicleta + "/status"))
+                    .method("PATCH", HttpRequest.BodyPublishers.ofString(body))
+                    .header("Content-Type", "application/json")
+                    .timeout(Duration.ofSeconds(5))
+                    .build();
+
+            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != 200) {
+                System.err.println("[BikeServiceClient] WARN: no se pudo cambiar estado de bici "
+                        + idBicicleta + " → " + nuevoEstado
+                        + " | HTTP " + response.statusCode()
+                        + " | " + response.body());
+            }
+
+        } catch (Exception e) {
+            // Logueamos pero no rompemos el flujo del alquiler
+            System.err.println("[BikeServiceClient] ERROR conectando a Bike Service: " + e.getMessage());
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/RentalService"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\glassfish-web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<!--
+    Copyright (c) 1997, 2018 Oracle and/or its affiliates. All rights reserved.
+    
+    This program and the accompanying materials are made available under the
+    terms of the Eclipse Public License v. 2.0, which is available at
+    http://www.eclipse.org/legal/epl-2.0.
+
+    This Source Code may also be made available under the following Secondary
+    Licenses when the conditions for such availability set forth in the
+    Eclipse Public License v. 2.0 are satisfied: GNU General Public License,
+    version 2 with the GNU Classpath Exception, which is available at
+    https://www.gnu.org/software/classpath/license.html.
+
+    SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+-->
+<glassfish-web-app error-url="">
+  <class-loader delegate="true"/>
+  <jsp-config>
+    <property name="keepgenerated" value="true">
+      <description>Keep a copy of the generated servlet class' java code.</description>
+    </property>
+  </jsp-config>
+</glassfish-web-app>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=RentalService
+groupId=com.bikeshare
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/RentalService"/>
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\WEB-INF\classes\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\WEB-INF\glassfish-web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<!--
+    Copyright (c) 1997, 2018 Oracle and/or its affiliates. All rights reserved.
+    
+    This program and the accompanying materials are made available under the
+    terms of the Eclipse Public License v. 2.0, which is available at
+    http://www.eclipse.org/legal/epl-2.0.
+
+    This Source Code may also be made available under the following Secondary
+    Licenses when the conditions for such availability set forth in the
+    Eclipse Public License v. 2.0 are satisfied: GNU General Public License,
+    version 2 with the GNU Classpath Exception, which is available at
+    https://www.gnu.org/software/classpath/license.html.
+
+    SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+-->
+<glassfish-web-app error-url="">
+  <class-loader delegate="true"/>
+  <jsp-config>
+    <property name="keepgenerated" value="true">
+      <description>Keep a copy of the generated servlet class' java code.</description>
+    </property>
+  </jsp-config>
+</glassfish-web-app>
+
+
+==================================================
+ ARCHIVO: .\target\RentalService\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+        <org-netbeans-modules-maven-jaxws.rest_2e_config_2e_type>ide</org-netbeans-modules-maven-jaxws.rest_2e_config_2e_type>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bikeshare</groupId>
+    <artifactId>RentalService</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>RentalService</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <!-- Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+        </dependency>
+
+        <!-- Jackson -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.18.2</version>
+        </dependency>
+
+        <!-- Java Time -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+            <version>2.18.2</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>RentalService</finalName>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

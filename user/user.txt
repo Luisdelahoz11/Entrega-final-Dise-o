@@ -1,0 +1,1411 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   nb-configuration.xml
+│   pom.xml
+│   user.txt
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───user
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       InactiveMechanicDto.java
+│   │   │       │       UserDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       User.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       UserServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       UserDao.java
+│   │   │       │       UserDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       UserService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   user-1.0-SNAPSHOT.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───META-INF
+    │   │       persistence.xml
+    │   │       
+    │   └───user
+    │       ├───config
+    │       │       DatabaseConfig.class
+    │       │       
+    │       ├───dto
+    │       │       InactiveMechanicDto.class
+    │       │       UserDto.class
+    │       │       
+    │       ├───exception
+    │       │       ApiException.class
+    │       │       
+    │       ├───factory
+    │       │       DaoFactory.class
+    │       │       
+    │       ├───model
+    │       │       User.class
+    │       │       
+    │       ├───presentation
+    │       │       UserServlet.class
+    │       │       
+    │       ├───repository
+    │       │       UserDao.class
+    │       │       UserDaoImpl.class
+    │       │       
+    │       ├───service
+    │       │       UserService.class
+    │       │       
+    │       └───util
+    │               JsonUtil.class
+    │               
+    ├───endorsed
+    │       jakarta.jakartaee-api-10.0.0.jar
+    │       
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    ├───test-classes
+    └───user-1.0-SNAPSHOT
+        │   index.html
+        │   
+        ├───META-INF
+        │       context.xml
+        │       
+        └───WEB-INF
+            │   beans.xml
+            │   web.xml
+            │   
+            ├───classes
+            │   │   config.properties
+            │   │   
+            │   ├───META-INF
+            │   │       persistence.xml
+            │   │       
+            │   └───user
+            │       ├───config
+            │       │       DatabaseConfig.class
+            │       │       
+            │       ├───dto
+            │       │       InactiveMechanicDto.class
+            │       │       UserDto.class
+            │       │       
+            │       ├───exception
+            │       │       ApiException.class
+            │       │       
+            │       ├───factory
+            │       │       DaoFactory.class
+            │       │       
+            │       ├───model
+            │       │       User.class
+            │       │       
+            │       ├───presentation
+            │       │       UserServlet.class
+            │       │       
+            │       ├───repository
+            │       │       UserDao.class
+            │       │       UserDaoImpl.class
+            │       │       
+            │       ├───service
+            │       │       UserService.class
+            │       │       
+            │       └───util
+            │               JsonUtil.class
+            │               
+            └───lib
+                    checker-qual-3.49.3.jar
+                    error_prone_annotations-2.38.0.jar
+                    gson-2.13.1.jar
+                    postgresql-42.7.7.jar
+                    
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\config\DatabaseConfig.java
+==================================================
+
+package user.config;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+/**
+ * Singleton de base de datos para la capa de gestión de perfiles de usuario.
+ */
+public class DatabaseConfig {
+
+    private static DatabaseConfig instance;
+    private Properties props;
+
+    private DatabaseConfig() {
+        props = new Properties();
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if (input != null) {
+                props.load(input);
+            } else {
+                props.setProperty("db.url", "jdbc:postgresql://localhost:5432/user_db");
+                props.setProperty("db.user", "duban");
+                props.setProperty("db.password", "DubanPro123!");
+            }
+            Class.forName("org.postgresql.Driver");
+        } catch (Exception e) {
+            throw new RuntimeException("Error cargando configuración de base de datos para User Service", e);
+        }
+    }
+
+    public static synchronized DatabaseConfig getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConfig();
+        }
+        return instance;
+    }
+
+    public Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password")
+        );
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\dto\InactiveMechanicDto.java
+==================================================
+
+package user.dto;
+
+import java.sql.Timestamp;
+
+/**
+ * DTO que reporta los empleados (por ejemplo, mecánicos o repartidores) inactivos
+ * por un período específico.
+ */
+public class InactiveMechanicDto {
+    private long id;
+    private String name;
+    private String role;
+    private Timestamp lastActivity;
+    private int daysInactive;
+    private int assignedMaintenances;
+
+    public InactiveMechanicDto() {}
+
+    public InactiveMechanicDto(long id, String name, String role, Timestamp lastActivity, int daysInactive, int assignedMaintenances) {
+        this.id = id;
+        this.name = name;
+        this.role = role;
+        this.lastActivity = lastActivity;
+        this.daysInactive = daysInactive;
+        this.assignedMaintenances = assignedMaintenances;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public Timestamp getLastActivity() { return lastActivity; }
+    public void setLastActivity(Timestamp lastActivity) { this.lastActivity = lastActivity; }
+
+    public int getDaysInactive() { return daysInactive; }
+    public void setDaysInactive(int daysInactive) { this.daysInactive = daysInactive; }
+
+    public int getAssignedMaintenances() { return assignedMaintenances; }
+    public void setAssignedMaintenances(int assignedMaintenances) { this.assignedMaintenances = assignedMaintenances; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\dto\UserDto.java
+==================================================
+
+package user.dto;
+
+/**
+ * DTO para la transferencia de perfiles de usuario sin exponer contraseñas ni hashes de seguridad.
+ */
+public class UserDto {
+    private long id;
+    private String name;
+    private String email;
+    private String role;
+    private String phone;
+    private String address;
+    private boolean active;
+
+    public UserDto() {}
+
+    public UserDto(long id, String name, String email, String role, String phone, String address, boolean active) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.role = role;
+        this.phone = phone;
+        this.address = address;
+        this.active = active;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\exception\ApiException.java
+==================================================
+
+package user.exception;
+
+/**
+ * Excepción personalizada para manejar códigos HTTP y errores de validación.
+ */
+public class ApiException extends RuntimeException {
+    private final int httpStatus;
+
+    public ApiException(int httpStatus, String message) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() {
+        return httpStatus;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\factory\DaoFactory.java
+==================================================
+
+package user.factory;
+
+import user.repository.UserDao;
+import user.repository.UserDaoImpl;
+
+/**
+ * Patrón Fábrica (Factory) para desacoplar e instanciar adecuadamente la persistencia.
+ */
+public class DaoFactory {
+
+    private static UserDao userDaoInstance = new UserDaoImpl();
+
+    public static UserDao getUserDao() {
+        return userDaoInstance;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\model\User.java
+==================================================
+
+package user.model;
+
+import java.sql.Timestamp;
+
+/**
+ * Entidad de dominio de usuario para la capa de gestión de perfiles (User Service).
+ */
+public class User {
+    private long id;
+    private String name;
+    private String email;
+    private String role;
+    private String phone;
+    private String address;
+    private boolean active;
+    private Timestamp lastActivity;
+    private Timestamp createdAt;
+
+    public User() {}
+
+    public User(long id, String name, String email, String role, String phone, String address, boolean active, Timestamp lastActivity, Timestamp createdAt) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.role = role;
+        this.phone = phone;
+        this.address = address;
+        this.active = active;
+        this.lastActivity = lastActivity;
+        this.createdAt = createdAt;
+    }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+
+    public Timestamp getLastActivity() { return lastActivity; }
+    public void setLastActivity(Timestamp lastActivity) { this.lastActivity = lastActivity; }
+
+    public Timestamp getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\presentation\UserServlet.java
+==================================================
+
+package user.presentation;
+
+import user.dto.UserDto;
+import user.dto.InactiveMechanicDto;
+import user.exception.ApiException;
+import user.service.UserService;
+import user.util.JsonUtil;
+import user.model.User;
+import user.factory.DaoFactory;
+import java.sql.Timestamp;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+
+/**
+ * Jakarta Servlet MVC Controller: UserServlet procesa consultas, filtros,
+ * asignaciones, y CRUDs detallados con control robusto de errores de red en la
+ * gestión de perfiles.
+ */
+@WebServlet(name = "UserServlet", urlPatterns = {"/api/users", "/api/users/*"})
+public class UserServlet extends HttpServlet {
+
+    private UserService userService;
+
+    @Override
+    public void init() throws ServletException {
+        this.userService = new UserService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        String pathInfo = req.getPathInfo();
+
+        try {
+            // GET /api/users/inactive-mechanics?days=100
+            if (pathInfo != null && pathInfo.equals("/inactive-mechanics")) {
+                String daysParam = req.getParameter("days");
+                int days = (daysParam != null) ? Integer.parseInt(daysParam) : 100;
+
+                List<InactiveMechanicDto> mechanics = userService.listarMecanicosInactivos(days);
+
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(mechanics));
+                return;
+            }
+
+            // GET /api/users/{id}
+            if (pathInfo != null && !pathInfo.equals("/")) {
+                String idStr = pathInfo.substring(1);
+
+                try {
+                    long id = Long.parseLong(idStr);
+
+                    UserDto dto = userService.obtenerPerfilPorId(id);
+
+                    resp.setStatus(HttpServletResponse.SC_OK);
+                    out.print(JsonUtil.toJson(dto));
+                    return;
+
+                } catch (NumberFormatException e) {
+                    resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("ID de usuario inválido."));
+                    return;
+                }
+            }
+
+            // CONSULTA POR EMAIL (Requerido por Auth Service)
+            String emailFilter = req.getParameter("email");
+
+            if (emailFilter != null && !emailFilter.trim().isEmpty()) {
+                UserDto dto = userService.obtenerPerfilPorEmail(emailFilter);
+
+                resp.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(dto));
+                return;
+            }
+
+            // GET /api/users o GET /api/users?role=MECANICO
+            String roleFilter = req.getParameter("role");
+
+            List<UserDto> users = userService.listarUsuariosPorRol(roleFilter);
+
+            resp.setStatus(HttpServletResponse.SC_OK);
+            out.print(JsonUtil.toJson(users));
+
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        try {
+            String body = readBody(req);
+            UserDto dto = JsonUtil.fromJson(body, UserDto.class);
+
+            if (dto == null || dto.getEmail() == null || dto.getName() == null) {
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print(JsonUtil.errorJson("Parámetros de perfil insuficientes."));
+                return;
+            }
+
+            User newUser = new User();
+
+            // 1. CORRECCIÓN CLAVE: Asignar el ID enviado desde el Auth Service
+            newUser.setId(dto.getId());
+
+            newUser.setName(dto.getName());
+            newUser.setEmail(dto.getEmail());
+            newUser.setRole(dto.getRole() != null ? dto.getRole() : "CLIENTE");
+            newUser.setPhone(dto.getPhone());
+            newUser.setAddress(dto.getAddress());
+            newUser.setActive(true);
+
+            Timestamp now = new Timestamp(System.currentTimeMillis());
+            newUser.setLastActivity(now);
+            newUser.setCreatedAt(now);
+
+            // 2. CORRECCIÓN CLAVE: Usar save() para realizar un INSERT (en vez de update)
+            boolean success = DaoFactory.getUserDao().save(newUser);
+
+            if (!success) {
+                resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                out.print(JsonUtil.errorJson("No fue posible crear el perfil."));
+                return;
+            }
+
+            resp.setStatus(HttpServletResponse.SC_CREATED);
+            out.print(JsonUtil.toJson(dto));
+
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error registrando perfil: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID requerido para desactivación segura."));
+            return;
+        }
+
+        String idStr = pathInfo.substring(1);
+        try {
+            long id = Long.parseLong(idStr);
+            userService.eliminarUsuario(id);
+            resp.setStatus(HttpServletResponse.SC_NO_CONTENT);
+        } catch (NumberFormatException e) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID inválido para borrado lógico."));
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error borrando lógicamente el perfil: " + e.getMessage()));
+        }
+    }
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+    	setupHeaders(resp);
+    	resp.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    	resp.setStatus(204);
+    } 
+
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+    }
+
+    private String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+        return sb.toString();
+    }
+
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        setupHeaders(resp);
+        PrintWriter out = resp.getWriter();
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID requerido para actualización."));
+            return;
+        }
+
+        try {
+            long id = Long.parseLong(pathInfo.substring(1));
+            String body = readBody(req);
+            UserDto dto = JsonUtil.fromJson(body, UserDto.class);
+            UserDto updated = userService.actualizarPerfil(id, dto);
+            resp.setStatus(HttpServletResponse.SC_OK);
+            out.print(JsonUtil.toJson(updated));
+        } catch (NumberFormatException e) {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("ID inválido."));
+        } catch (ApiException e) {
+            resp.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error actualizando perfil: " + e.getMessage()));
+        }
+    }
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        setupHeaders(resp);
+        resp.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+        resp.setStatus(HttpServletResponse.SC_OK);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\repository\UserDao.java
+==================================================
+
+package user.repository;
+
+import user.model.User;
+import user.dto.InactiveMechanicDto;
+
+import java.util.List;
+
+/**
+ * Interface DAO que desacopla la persistencia del sistema de usuarios del
+ * negocio.
+ */
+public interface UserDao {
+
+    User findById(long id) throws Exception;
+
+    User findByEmail(String email) throws Exception;
+
+    List<User> listAll(String roleFilter) throws Exception;
+
+    boolean save(User user) throws Exception;
+
+    boolean update(User user) throws Exception;
+
+    boolean delete(long id) throws Exception;
+
+    List<InactiveMechanicDto> listInactiveMechanics(int minDaysInactive) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\repository\UserDaoImpl.java
+==================================================
+
+package user.repository;
+
+import user.model.User;
+import user.config.DatabaseConfig;
+import user.dto.InactiveMechanicDto;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementación de persistencia JDBC para el servicio de usuarios.
+ */
+public class UserDaoImpl implements UserDao {
+
+    @Override
+    public User findById(long id) throws Exception {
+        String sql = "SELECT id, name, email, role, phone, address, active, last_activity, created_at FROM users WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapUser(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public User findByEmail(String email) throws Exception {
+        String sql = "SELECT id, name, email, role, phone, address, active, last_activity, created_at FROM users WHERE email = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapUser(rs);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<User> listAll(String roleFilter) throws Exception {
+        List<User> list = new ArrayList<>();
+        StringBuilder sql = new StringBuilder("SELECT id, name, email, role, phone, address, active, last_activity, created_at FROM users");
+        if (roleFilter != null && !roleFilter.trim().isEmpty()) {
+            sql.append(" WHERE role = ?");
+        }
+
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            if (roleFilter != null && !roleFilter.trim().isEmpty()) {
+                ps.setString(1, roleFilter.toUpperCase());
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapUser(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public boolean update(User user) throws Exception {
+        String sql = "UPDATE users SET name = ?, email = ?, role = ?, phone = ?, address = ?, active = ?, last_activity = ? WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, user.getName());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getRole());
+            ps.setString(4, user.getPhone());
+            ps.setString(5, user.getAddress());
+            ps.setBoolean(6, user.isActive());
+            ps.setTimestamp(7, user.getLastActivity());
+            ps.setLong(8, user.getId());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public boolean delete(long id) throws Exception {
+        // En lugar de eliminación física para no romper llaves foráneas, aplicamos un borrado lógico (desactivación).
+        String sql = "UPDATE users SET active = false WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public List<InactiveMechanicDto> listInactiveMechanics(int minDaysInactive) throws Exception {
+        List<InactiveMechanicDto> result = new ArrayList<>();
+        // Query de ejemplo que calcula mecánicos inactivos
+        String sql = "SELECT id, name, role, last_activity, "
+                + "EXTRACT(DAY FROM (NOW() - last_activity)) as days_inactive "
+                + "FROM users WHERE role = 'MECANICO' AND active = true "
+                + "AND last_activity < NOW() - CAST(? || ' days' AS INTERVAL)";
+
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, minDaysInactive);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    InactiveMechanicDto dto = new InactiveMechanicDto();
+                    dto.setId(rs.getLong("id"));
+                    dto.setName(rs.getString("name"));
+                    dto.setRole(rs.getString("role"));
+                    dto.setLastActivity(rs.getTimestamp("last_activity"));
+                    dto.setDaysInactive(rs.getInt("days_inactive"));
+                    dto.setAssignedMaintenances(0); // Mockeado o calculado por el servicio
+                    result.add(dto);
+                }
+            }
+        } catch (SQLException e) {
+            // Manejamos posible sintaxis no compatible si la base de datos no soporta Postgres temporalmente (ej. H2 de testing)
+            // Agregando lógica de retorno segura
+            throw e;
+        }
+        return result;
+    }
+
+    private User mapUser(ResultSet rs) throws SQLException {
+        User u = new User();
+        u.setId(rs.getLong("id"));
+        u.setName(rs.getString("name"));
+        u.setEmail(rs.getString("email"));
+        u.setRole(rs.getString("role"));
+        u.setPhone(rs.getString("phone"));
+        u.setAddress(rs.getString("address"));
+        u.setActive(rs.getBoolean("active"));
+        u.setLastActivity(rs.getTimestamp("last_activity"));
+        u.setCreatedAt(rs.getTimestamp("created_at"));
+        return u;
+    }
+
+    // Agrega esta implementación al final de tu clase UserDaoImpl
+    @Override
+    public boolean save(User user) throws Exception {
+        String sql = "INSERT INTO users (id, name, email, role, phone, address, active, last_activity, created_at) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DatabaseConfig.getInstance().getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, user.getId()); // Sincroniza el ID exacto asignado por Auth
+            ps.setString(2, user.getName());
+            ps.setString(3, user.getEmail());
+            ps.setString(4, user.getRole());
+            ps.setString(5, user.getPhone());
+            ps.setString(6, user.getAddress());
+            ps.setBoolean(7, user.isActive());
+            ps.setTimestamp(8, user.getLastActivity());
+            ps.setTimestamp(9, user.getCreatedAt());
+
+            return ps.executeUpdate() > 0;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\service\UserService.java
+==================================================
+
+package user.service;
+
+import user.dto.UserDto;
+import user.dto.InactiveMechanicDto;
+import user.exception.ApiException;
+import user.factory.DaoFactory;
+import user.model.User;
+import user.repository.UserDao;
+
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Servicio de Negocio de Gestión de Perfiles (User Service):
+ * Implementa las reglas y flujos de negocio definidos en la especificación de arquitectura.
+ */
+public class UserService {
+
+    private final UserDao userDao;
+
+    public UserService() {
+        this.userDao = DaoFactory.getUserDao();
+    }
+
+    public UserDto obtenerPerfilPorId(long id) {
+        try {
+            User user = userDao.findById(id);
+            if (user == null) {
+                throw new ApiException(404, "Perfil de usuario no encontrado con ID: " + id);
+            }
+            return mapToDto(user);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error de base de datos consultando perfil: " + e.getMessage());
+        }
+    }
+
+    public UserDto obtenerPerfilPorEmail(String email) {
+        try {
+            User user = userDao.findByEmail(email);
+            if (user == null) {
+                throw new ApiException(404, "Perfil de usuario no encontrado con Email: " + email);
+            }
+            return mapToDto(user);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error de base de datos consultando perfil por email: " + e.getMessage());
+        }
+    }
+
+    public List<UserDto> listarUsuariosPorRol(String roleFilter) {
+        try {
+            List<User> users = userDao.listAll(roleFilter);
+            List<UserDto> dtos = new ArrayList<>();
+            for (User u : users) {
+                dtos.add(mapToDto(u));
+            }
+            return dtos;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error listando perfiles de usuario: " + e.getMessage());
+        }
+    }
+
+    public UserDto actualizarPerfil(long id, UserDto dto) {
+        try {
+            User user = userDao.findById(id);
+            if (user == null) {
+                throw new ApiException(404, "Imposible actualizar: Usuario no existe.");
+            }
+
+            // Actualizamos campos permitidos
+            user.setName(dto.getName());
+            user.setPhone(dto.getPhone());
+            user.setAddress(dto.getAddress());
+            user.setActive(dto.isActive());
+            user.setLastActivity(new Timestamp(System.currentTimeMillis()));
+
+            boolean success = userDao.update(user);
+            if (!success) {
+                throw new ApiException(500, "Fracasó la actualización del usuario.");
+            }
+
+            return mapToDto(user);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error actualizando perfil del usuario: " + e.getMessage());
+        }
+    }
+
+    public void eliminarUsuario(long id) {
+        try {
+            boolean success = userDao.delete(id);
+            if (!success) {
+                throw new ApiException(404, "El usuario a desactivar no existe.");
+            }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error de conexión desactivando usuario: " + e.getMessage());
+        }
+    }
+
+    public List<InactiveMechanicDto> listarMecanicosInactivos(int diasInactivos) {
+        try {
+            return userDao.listInactiveMechanics(diasInactivos);
+        } catch (Exception e) {
+            throw new ApiException(500, "Error procesando reporte de mecánicos inactivos: " + e.getMessage());
+        }
+    }
+
+    private UserDto mapToDto(User u) {
+        return new UserDto(
+            u.getId(), u.getName(), u.getEmail(), u.getRole(),
+            u.getPhone(), u.getAddress(), u.isActive()
+        );
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\user\util\JsonUtil.java
+==================================================
+
+package user.util;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+/**
+ * Utilidades para serialización/deserialización JSON usando Google Gson de forma desacoplada.
+ */
+public class JsonUtil {
+
+    private static final Gson gson = new GsonBuilder()
+        .setDateFormat("yyyy-MM-dd HH:mm:ss")
+        .create();
+
+    public static String toJson(Object obj) {
+        if (obj == null) return "null";
+        return gson.toJson(obj);
+    }
+
+    public static <T> T fromJson(String json, Class<T> clazz) {
+        return gson.fromJson(json, clazz);
+    }
+
+    public static String errorJson(String message) {
+        return "{\"error\":\"" + message + "\"}";
+    }
+
+    public static String successJson(String message) {
+        return "{\"message\":\"" + message + "\"}";
+    }
+
+    public static String extractString(String json, String key) {
+        try {
+            return gson.fromJson(json, com.google.gson.JsonObject.class)
+                .get(key).getAsString();
+        } catch (Exception e) {
+            String search = "\"" + key + "\"";
+            int keyPos = json.indexOf(search);
+            if (keyPos == -1) return null;
+            int colon = json.indexOf(":", keyPos + search.length());
+            if (colon == -1) return null;
+            int quote = colon + 1;
+            while (quote < json.length() && json.charAt(quote) != '"') quote++;
+            if (quote >= json.length()) return null;
+            int start = quote + 1;
+            int end = json.indexOf("\"", start);
+            if (end == -1) return null;
+            return json.substring(start, end);
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/user_db
+db.user=duban
+db.password=DubanPro123!
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/user"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/user_db
+db.user=duban
+db.password=DubanPro123!
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=user
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\user-1.0-SNAPSHOT\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/user"/>
+
+
+==================================================
+ ARCHIVO: .\target\user-1.0-SNAPSHOT\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\user-1.0-SNAPSHOT\WEB-INF\classes\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/user_db
+db.user=duban
+db.password=DubanPro123!
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\user-1.0-SNAPSHOT\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\user-1.0-SNAPSHOT\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>user</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>user-1.0-SNAPSHOT</name>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <jakartaee>10.0.0</jakartaee>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                    <compilerArguments>
+                        <endorseddirs>${endorsed.dir}</endorseddirs>
+                    </compilerArguments>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>2.6</version>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${endorsed.dir}</outputDirectory>
+                            <silent>true</silent>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>jakarta.platform</groupId>
+                                    <artifactId>jakarta.jakartaee-api</artifactId>
+                                    <version>${jakartaee}</version>
+                                    <type>jar</type>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

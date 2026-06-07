@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Mis Entregas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare</a>
+  <div class="navbar-user">
+    <div class="user-chip emerald"><i class="bi bi-person-fill" style="color:#059669;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">CL</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="reservas.html"><i class="bi bi-calendar-check"></i> Mis Reservas</a></li>
+      <li><a href="alquileres.html"><i class="bi bi-clock-history"></i> Mis Alquileres</a></li>
+      <li><a href="entregas.html" class="active"><i class="bi bi-truck"></i> Mis Entregas</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="page-header">
+      <h1>Mis Entregas</h1>
+      <p>Seguimiento en tiempo real de tus domicilios</p>
+    </div>
+    <div id="cont-entregas"></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('cliente');
+  if (session) { initNavbar(); cargarEntregas(); }
+
+  async function cargarEntregas() {
+    const cont = document.getElementById('cont-entregas');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Cargando entregas...</div>`;
+
+    try {
+      // ✅ El Delivery Service no filtra por cliente.
+      // Estrategia: traemos todos los alquileres del cliente y buscamos
+      // cuáles tienen entrega asociada usando el rental_id como referencia.
+      const rentalsData = await RentalAPI.listarActivos();
+      const todosAlquileres = Array.isArray(rentalsData)
+        ? rentalsData : (rentalsData.data || []);
+
+      // Solo los del cliente logueado
+      const misAlquileres = todosAlquileres.filter(
+        a => String(a.idUsuarioCliente) === String(session.id)
+      );
+
+      // Para cada alquiler activo, intentamos buscar su entrega
+      // El Delivery Service guarda el rental_id internamente.
+      // Hacemos un GET /api/deliveries?rider_id= con el ID del cliente
+      // como aproximación — si no, mostramos datos del alquiler.
+      let todasEntregas = [];
+      try {
+        // Intentamos con rider_id=session.id como fallback (puede no retornar nada)
+        const delivData = await DeliveryAPI.listarPorRepartidor(session.id);
+        const raw = delivData?.deliveries || delivData?.data || [];
+        todasEntregas = Array.isArray(raw) ? raw : [];
+      } catch(_) {
+        // Si no hay entregas con ese rider_id, seguimos con array vacío
+        todasEntregas = [];
+      }
+
+      // Construimos la vista desde los alquileres que tienen domicilio
+      const conDomicilio = misAlquileres.filter(a => a.conDomicilio === true);
+
+      if (!todasEntregas.length && !conDomicilio.length) {
+        cont.innerHTML = emptyState('🚴', 'Sin entregas',
+          'Aún no has solicitado entregas a domicilio. Puedes pedirla desde la pantalla de Alquileres.');
+        return;
+      }
+
+      let html = '';
+
+      // ── Entregas reales del Delivery Service ─────────────────────────
+      if (todasEntregas.length) {
+        const activas   = todasEntregas.filter(e =>
+          e.status === 'PENDING' || e.status === 'Pendiente' || e.status === 'EN_CAMINO');
+        const historial = todasEntregas.filter(e =>
+          e.status !== 'PENDING' && e.status !== 'Pendiente' && e.status !== 'EN_CAMINO');
+
+        if (activas.length) {
+          html += `<h6 class="section-title mb-3">En curso (${activas.length})</h6>`;
+          html += activas.map(e => tarjetaEntrega(e, true)).join('');
+        }
+        if (historial.length) {
+          html += `<h6 class="section-title mt-4 mb-3">Historial</h6>`;
+          html += `<div class="bs-table-wrapper fade-in">
+            <table class="bs-table">
+              <thead>
+                <tr><th>#</th><th>Dirección</th><th>Repartidor</th><th>Actualizado</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                ${historial.map(e => `
+                  <tr>
+                    <td class="col-id">#${e.delivery_id || '—'}</td>
+                    <td>${e.destination?.address || '—'}</td>
+                    <td>${e.rider?.name || 'Por asignar'}</td>
+                    <td>${formatFechaHora(e.updated_at || e.created_at)}</td>
+                    <td>${badgeEstadoEntrega(e.status)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+        }
+      }
+
+      // ── Alquileres con domicilio (cuando no hay delivery aún creado) ──
+      if (!todasEntregas.length && conDomicilio.length) {
+        html += `<h6 class="section-title mb-3">Domicilios solicitados</h6>`;
+        html += `<div class="bs-table-wrapper fade-in">
+          <table class="bs-table">
+            <thead>
+              <tr><th>Alquiler</th><th>Bicicleta</th><th>Inicio</th><th>Estado alquiler</th></tr>
+            </thead>
+            <tbody>
+              ${conDomicilio.map(a => `
+                <tr>
+                  <td class="col-id">#${a.idServicio || '—'}</td>
+                  <td class="fw-500">Bici #${a.idBicicleta || '—'}</td>
+                  <td>${formatFechaHora(a.fechaInicio)}</td>
+                  <td>${badgeAlquiler(a.estado)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="bs-alert bs-alert-info mt-3">
+          <i class="bi bi-info-circle-fill"></i>
+          <span>Tu domicilio fue solicitado. Un repartidor será asignado pronto.</span>
+        </div>`;
+      }
+
+      cont.innerHTML = `<div class="fade-in">${html}</div>`;
+
+    } catch(e) {
+      cont.innerHTML = errorState(e.message || 'No se pudo cargar la información de entregas.');
+    }
+  }
+
+  // ── Tarjeta visual para entrega activa ────────────────────────────────
+  function tarjetaEntrega(e, activa) {
+    // ✅ Campos reales del Delivery Service:
+    // e.delivery_id, e.status, e.rider.name, e.rider.phone,
+    // e.client.id, e.destination.address, e.estimated_arrival, e.updated_at
+    const enCamino = e.status === 'EN_CAMINO';
+    const iconColor = enCamino ? '#d97706' : '#10b981';
+    const bgColor   = enCamino ? '#fffbeb' : '#ecfdf5';
+    const icono     = enCamino ? 'bi-truck' : 'bi-clock';
+    const borderColor = enCamino ? '#d97706' : '#10b981';
+
+    return `
+    <div class="bs-card mb-3 fade-in" style="border-left:4px solid ${borderColor};">
+      <div class="d-flex gap-3 align-items-start">
+        <div style="width:48px;height:48px;border-radius:12px;background:${bgColor};
+          color:${iconColor};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">
+          <i class="bi ${icono}"></i>
+        </div>
+        <div class="flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+            <div>
+              <p style="font-size:15px;font-weight:700;margin:0;font-family:'Space Grotesk',sans-serif;">
+                Entrega #${e.delivery_id || '—'}
+              </p>
+              <p style="font-size:13px;color:#6b7280;margin:2px 0;">
+                ${e.estimated_arrival ? 'Llegada estimada: ' + formatFechaHora(e.estimated_arrival) : 'Calculando tiempo...'}
+              </p>
+            </div>
+            ${badgeEstadoEntrega(e.status)}
+          </div>
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <p style="font-size:11px;color:#6b7280;margin:0;font-weight:600;
+                text-transform:uppercase;letter-spacing:0.05em;">Dirección de entrega</p>
+              <p style="font-size:14px;margin:2px 0;">
+                ${e.destination?.address || '—'}
+              </p>
+            </div>
+            <div class="col-sm-6">
+              <p style="font-size:11px;color:#6b7280;margin:0;font-weight:600;
+                text-transform:uppercase;letter-spacing:0.05em;">Repartidor</p>
+              <p style="font-size:14px;margin:2px 0;">
+                ${e.rider?.name || 'Por asignar'}
+                ${e.rider?.phone ? `<br><span style="font-size:12px;color:#6b7280;">📞 ${e.rider.phone}</span>` : ''}
+              </p>
+            </div>
+          </div>
+          ${enCamino ? `
+          <div class="mt-3">
+            <div style="background:#f3f4f6;border-radius:8px;height:6px;overflow:hidden;">
+              <div style="width:65%;height:100%;background:linear-gradient(90deg,#10b981,#059669);
+                border-radius:8px;animation:progressAnim 2s ease-in-out infinite alternate;"></div>
+            </div>
+            <p style="font-size:12px;color:#d97706;margin-top:5px;font-weight:600;">
+              🛵 En camino hacia ti...
+            </p>
+          </div>` : ''}
+        </div>
+      </div>
+    </div>
+    <style>@keyframes progressAnim{ from{width:45%} to{width:78%} }</style>`;
+  }
+
+  // ✅ Badge usando los estados reales del Delivery Service:
+  // PENDING, EN_CAMINO, DELIVERED, CANCELLED
+  function badgeEstadoEntrega(status) {
+    const map = {
+      'PENDING':   'bs-badge-pendiente',
+      'Pendiente': 'bs-badge-pendiente',
+      'EN_CAMINO': 'bs-badge-en-uso',
+      'DELIVERED': 'bs-badge-completada',
+      'Entregado': 'bs-badge-completada',
+      'CANCELLED': 'bs-badge-cancelada',
+      'Cancelado': 'bs-badge-cancelada'
+    };
+    const labels = {
+      'PENDING':'Pendiente','Pendiente':'Pendiente',
+      'EN_CAMINO':'En camino','DELIVERED':'Entregado',
+      'Entregado':'Entregado','CANCELLED':'Cancelado','Cancelado':'Cancelado'
+    };
+    const cls   = map[status]   || 'bs-badge-pendiente';
+    const label = labels[status] || status || '—';
+    return `<span class="bs-badge ${cls}">${label}</span>`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Repartidor Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🛵</div> BikeShare Distribución</a>
+  <div class="navbar-user">
+    <div class="user-chip rose"><i class="bi bi-scooter" style="color:#e11d48;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">RP</div>
+    <button class="btn-icon" onclick="logout()" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html" class="active"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="entregas.html"><i class="bi bi-truck"></i> Mis Despachos</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="page-header">
+      <h1>Panel de Reparto</h1>
+      <p>Control de despachos de bicicletas a domicilio, rutas asignadas y logística</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4 fade-in">
+      <div class="col-6 col-md-4">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Envíos Asignados Hoy</p>
+              <p class="stat-value" id="stat-assigned-deliveries">—</p>
+            </div>
+            <div class="stat-icon rose"><i class="bi bi-truck"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Despachos En Camino</p>
+              <p class="stat-value" id="stat-progress-deliveries">—</p>
+            </div>
+            <div class="stat-icon amber"><i class="bi bi-scooter"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Entregados Completados</p>
+              <p class="stat-value" id="stat-done-deliveries">—</p>
+            </div>
+            <div class="stat-icon emerald"><i class="bi bi-check-circle"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current lists -->
+    <div class="bs-card fade-in">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="section-title mb-0">Hojas de Ruta de Entregas Activas</h6>
+        <a href="entregas.html" class="btn-ghost" style="padding:6px 12px;font-size:13px;">Gestionar despachos <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div id="lista-despachos"><div class="text-center py-3 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Consultando entregas...</div></div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('repartidor');
+  if (session) { initNavbar(); cargarDashboard(); }
+
+  async function cargarDashboard() {
+    const rId = String(session.id);
+
+    // ── Entregas: GET /api/deliveries?rider_id={id}
+    // Respuesta: { rider_id, total, deliveries: [...] }  ← NO es array directo ni { data }
+    // Campos REALES de cada entrega: delivery_id, status, bike_id,
+    //   client: { id, name }, rider: { id, name }, destination: { address, lat, lng },
+    //   estimated_arrival, created_at, updated_at
+    // Status REALES: 'PENDIENTE' | 'EN_CAMINO' | 'ENTREGADO' (mayúsculas)
+    try {
+      const raw  = await DeliveryAPI.listarPorRepartidor(rId);
+      // El servlet devuelve Map.of("rider_id", ..., "total", ..., "deliveries", [...])
+      const list = Array.isArray(raw)
+        ? raw
+        : (raw.deliveries || raw.data || []);
+
+      const pendientes = list.filter(e => e.status === 'PENDIENTE');
+      const enCamino   = list.filter(e => e.status === 'EN_CAMINO');
+      const entregados = list.filter(e => e.status === 'ENTREGADO');
+
+      document.getElementById('stat-assigned-deliveries').textContent = pendientes.length;
+      document.getElementById('stat-progress-deliveries').textContent = enCamino.length;
+      document.getElementById('stat-done-deliveries').textContent     = entregados.length;
+
+      const dCont   = document.getElementById('lista-despachos');
+      const activas = [...pendientes, ...enCamino];
+
+      if (!activas.length) {
+        dCont.innerHTML = emptyState('🛵', 'Sin entregas pendientes',
+          'No tienes despachos asignados. ¡Todo al día!');
+      } else {
+        dCont.innerHTML = `
+          <table class="bs-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Dirección destino</th>
+                <th>Bicicleta</th><th>Estado</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${activas.slice(0,5).map(e => `
+                <tr>
+                  <td class="col-code">${e.delivery_id || '—'}</td>
+                  <td class="fw-500">${e.client?.name || 'Cliente'}</td>
+                  <td class="fs-13">${e.destination?.address || '—'}</td>
+                  <td>Bici #${e.bike_id || '—'}</td>
+                  <td>${badgeEntrega(e.status)}</td>
+                  <td>
+                    <a href="entregas.html" class="btn-ghost py-1 px-2 fs-12">
+                      Despachar →
+                    </a>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+    } catch(e) {
+      document.getElementById('lista-despachos').innerHTML = errorState(e.message);
+      ['stat-assigned-deliveries','stat-progress-deliveries','stat-done-deliveries']
+        .forEach(id => document.getElementById(id).textContent = '—');
+    }
+  }
+</script>
+</script>
+</body>
+</html>

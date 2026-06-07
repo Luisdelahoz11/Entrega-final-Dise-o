@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Mi Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare</a>
+  <div class="navbar-user">
+    <div class="user-chip emerald"><i class="bi bi-person-fill" style="color:#059669;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">CL</div>
+    <button class="btn-icon" onclick="logout()" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html" class="active"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="reservas.html"><i class="bi bi-calendar-check"></i> Mis Reservas</a></li>
+      <li><a href="alquileres.html"><i class="bi bi-clock-history"></i> Mis Alquileres</a></li>
+      <li><a href="entregas.html"><i class="bi bi-truck"></i> Mis Entregas</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+
+    <!-- Hero -->
+    <div class="hero-card mb-4 fade-in" id="hero-card">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:4px;">Bienvenido de nuevo 👋</p>
+          <h2 id="hero-nombre">Cargando...</h2>
+          <p>Listo para tu próximo viaje en bicicleta</p>
+        </div>
+        <a href="reservas.html" class="btn-primary-custom" style="background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:14px;transition:all 0.2s ease;"
+          onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+          <i class="bi bi-plus-circle me-2"></i>Nueva Reserva
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4 fade-in">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Reservas activas</p>
+              <p class="stat-value" id="stat-reservas">—</p>
+            </div>
+            <div class="stat-icon emerald"><i class="bi bi-calendar-check"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Alquileres activos</p>
+              <p class="stat-value" id="stat-alquileres">—</p>
+            </div>
+            <div class="stat-icon blue"><i class="bi bi-bicycle"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Entregas pendientes</p>
+              <p class="stat-value" id="stat-entregas">—</p>
+            </div>
+            <div class="stat-icon amber"><i class="bi bi-truck"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="stat-label">Total viajes</p>
+              <p class="stat-value" id="stat-total">—</p>
+            </div>
+            <div class="stat-icon purple"><i class="bi bi-bar-chart"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Reservas recientes -->
+      <div class="col-12 col-lg-6">
+        <div class="bs-card fade-in">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="section-title mb-0">Mis reservas recientes</h6>
+            <a href="reservas.html" class="btn-ghost" style="padding:6px 12px;font-size:13px;">Ver todas <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div id="resumen-reservas"><div class="text-center py-3 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando...</div></div>
+        </div>
+      </div>
+
+      <!-- Alquileres activos -->
+      <div class="col-12 col-lg-6">
+        <div class="bs-card fade-in">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="section-title mb-0">Alquileres en curso</h6>
+            <a href="alquileres.html" class="btn-ghost" style="padding:6px 12px;font-size:13px;">Ver todos <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div id="resumen-alquileres"><div class="text-center py-3 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="bs-card mt-4 fade-in">
+      <h6 class="section-title">Acciones rápidas</h6>
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <a href="reservas.html" style="text-decoration:none;">
+            <div style="padding:20px;border-radius:14px;border:1px solid #e5e7eb;text-align:center;transition:all 0.2s ease;cursor:pointer;"
+              onmouseover="this.style.background='#ecfdf5';this.style.borderColor='#a7f3d0'" onmouseout="this.style.background='';this.style.borderColor='#e5e7eb'">
+              <div style="width:44px;height:44px;border-radius:12px;background:#ecfdf5;color:#059669;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;"><i class="bi bi-calendar-plus"></i></div>
+              <p style="font-size:13px;font-weight:600;color:#1f2937;margin:0;">Reservar bici</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="alquileres.html" style="text-decoration:none;">
+            <div style="padding:20px;border-radius:14px;border:1px solid #e5e7eb;text-align:center;transition:all 0.2s ease;cursor:pointer;"
+              onmouseover="this.style.background='#eff6ff';this.style.borderColor='#bfdbfe'" onmouseout="this.style.background='';this.style.borderColor='#e5e7eb'">
+              <div style="width:44px;height:44px;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;"><i class="bi bi-bicycle"></i></div>
+              <p style="font-size:13px;font-weight:600;color:#1f2937;margin:0;">Ver alquileres</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="entregas.html" style="text-decoration:none;">
+            <div style="padding:20px;border-radius:14px;border:1px solid #e5e7eb;text-align:center;transition:all 0.2s ease;cursor:pointer;"
+              onmouseover="this.style.background='#fffbeb';this.style.borderColor='#fde68a'" onmouseout="this.style.background='';this.style.borderColor='#e5e7eb'">
+              <div style="width:44px;height:44px;border-radius:12px;background:#fffbeb;color:#d97706;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;"><i class="bi bi-truck"></i></div>
+              <p style="font-size:13px;font-weight:600;color:#1f2937;margin:0;">Mis entregas</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="#" onclick="logout()" style="text-decoration:none;">
+            <div style="padding:20px;border-radius:14px;border:1px solid #e5e7eb;text-align:center;transition:all 0.2s ease;cursor:pointer;"
+              onmouseover="this.style.background='#fef2f2';this.style.borderColor='#fecaca'" onmouseout="this.style.background='';this.style.borderColor='#e5e7eb'">
+              <div style="width:44px;height:44px;border-radius:12px;background:#fef2f2;color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;"><i class="bi bi-box-arrow-right"></i></div>
+              <p style="font-size:13px;font-weight:600;color:#1f2937;margin:0;">Cerrar sesión</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('cliente');
+  if (session) {
+    initNavbar();
+    document.getElementById('hero-nombre').textContent = session.nombre || session.email || 'Cliente';
+    cargarDashboard();
+  }
+
+  async function cargarDashboard() {
+    const cId = String(session.id);
+
+    // ── 1. RESERVAS: GET /ReservationService/api/reservations/client/{id}
+    // Campos reales: idReserva, idUsuarioCliente, idBicicleta, estado, fechaInicio, fechaFin
+    // Estado posibles: 'Activa', 'Cancelada', 'Completada', 'Convertida'
+    try {
+      const raw   = await ReservationAPI.listarPorCliente(cId);
+      const rList = Array.isArray(raw) ? raw : (raw.data || []);
+      // ✅ 'Activa' con A mayúscula — así lo devuelve el MS
+      const rActivas = rList.filter(r => r.estado === 'Activa');
+
+      document.getElementById('stat-reservas').textContent = rActivas.length;
+      document.getElementById('stat-total').textContent    = rList.length;
+
+      const rCont = document.getElementById('resumen-reservas');
+      if (!rActivas.length) {
+        rCont.innerHTML = `<div class="text-center py-3 text-muted fs-13">
+          Sin reservas activas · <a href="reservas.html" style="color:#10b981;">Crear una →</a>
+        </div>`;
+      } else {
+        rCont.innerHTML = rActivas.slice(0,3).map(r => `
+          <div style="display:flex;align-items:center;justify-content:space-between;
+                      padding:10px 0;border-bottom:1px solid #f3f4f6;">
+            <div>
+              <p style="font-size:14px;font-weight:600;margin:0;">Bici #${r.idBicicleta || '—'}</p>
+              <p style="font-size:12px;color:#6b7280;margin:0;">
+                ${formatFechaHora(r.fechaInicio)}
+              </p>
+            </div>
+            ${badgeReserva(r.estado)}
+          </div>`).join('');
+      }
+    } catch(e) {
+      document.getElementById('stat-reservas').textContent = '—';
+      document.getElementById('stat-total').textContent    = '—';
+      document.getElementById('resumen-reservas').innerHTML = errorState(e.message);
+    }
+
+    // ── 2. ALQUILERES: GET /RentalService/api/rentals/active → filtrar por idUsuarioCliente
+    // ⚠️ No hay endpoint /rentals?clienteId= — el servlet solo tiene /active y /{id}
+    // Campos reales: idServicio, idUsuarioCliente, idBicicleta, tipoServicio, estado, fechaInicio
+    // Estado posibles: 'Activo', 'Cancelado', 'Finalizado', 'Retrasado'
+    try {
+      const raw   = await RentalAPI.listarActivos();
+      const todos = Array.isArray(raw) ? raw : (raw.data || []);
+      // ✅ Filtrar en cliente porque el MS no tiene endpoint por cliente
+      const mios    = todos.filter(a => String(a.idUsuarioCliente) === cId);
+      // ✅ 'Activo' con A mayúscula
+      const aActivos = mios.filter(a => a.estado === 'Activo');
+
+      document.getElementById('stat-alquileres').textContent = aActivos.length;
+
+      const aCont = document.getElementById('resumen-alquileres');
+      if (!aActivos.length) {
+        aCont.innerHTML = `<div class="text-center py-3 text-muted fs-13">Sin alquileres activos</div>`;
+      } else {
+        aCont.innerHTML = aActivos.slice(0,3).map(a => `
+          <div style="display:flex;align-items:center;justify-content:space-between;
+                      padding:10px 0;border-bottom:1px solid #f3f4f6;">
+            <div>
+              <p style="font-size:14px;font-weight:600;margin:0;">
+                Bici #${a.idBicicleta} · ${a.tipoServicio || 'Estándar'}
+              </p>
+              <p style="font-size:12px;color:#6b7280;margin:0;">
+                Iniciado: ${formatFechaHora(a.fechaInicio)}
+                · <span style="color:#059669;font-weight:600;">${tiempoTranscurrido(a.fechaInicio)}</span>
+              </p>
+            </div>
+            ${badgeAlquiler(a.estado)}
+          </div>`).join('');
+      }
+    } catch(e) {
+      document.getElementById('stat-alquileres').textContent  = '—';
+      document.getElementById('resumen-alquileres').innerHTML = errorState(e.message);
+    }
+
+    // ── 3. ENTREGAS: delivery solo filtra por rider_id, no por client_id
+    // ⚠️ No hay endpoint /deliveries?client_id= en el DeliveryServlet
+    // Mostramos '—' honestamente en lugar de llamar un endpoint que no existe
+    document.getElementById('stat-entregas').textContent = '—';
+  }
+</script>
+</body>
+</html>

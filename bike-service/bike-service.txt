@@ -1,0 +1,2336 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   bike-service.txt
+│   nb-configuration.xml
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   ├───config
+│   │   │   │       DatabaseConfig.java
+│   │   │   │       
+│   │   │   ├───dto
+│   │   │   │       BicicletaResponse.java
+│   │   │   │       CambiarEstadoRequest.java
+│   │   │   │       RegistrarBicicletaRequest.java
+│   │   │   │       
+│   │   │   ├───exception
+│   │   │   │       ServiceException.java
+│   │   │   │       
+│   │   │   ├───model
+│   │   │   │       Bicicleta.java
+│   │   │   │       Estacion.java
+│   │   │   │       
+│   │   │   ├───presentation
+│   │   │   │       BicicletaServlet.java
+│   │   │   │       CorsFilter.java
+│   │   │   │       JsonUtil.java
+│   │   │   │       
+│   │   │   ├───repository
+│   │   │   │       BicicletaRepository.java
+│   │   │   │       
+│   │   │   ├───service
+│   │   │   │       BicicletaService.java
+│   │   │   │       
+│   │   │   └───util
+│   │   │           AuthServiceClient.java
+│   │   │           JwtUtil.java
+│   │   │           
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   bike-service.war
+    │   
+    ├───bike-service
+    │   │   index.html
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───config
+    │       │   │       DatabaseConfig.class
+    │       │   │       
+    │       │   ├───dto
+    │       │   │       BicicletaResponse.class
+    │       │   │       CambiarEstadoRequest.class
+    │       │   │       RegistrarBicicletaRequest.class
+    │       │   │       
+    │       │   ├───exception
+    │       │   │       ServiceException.class
+    │       │   │       
+    │       │   ├───META-INF
+    │       │   │       persistence.xml
+    │       │   │       
+    │       │   ├───model
+    │       │   │       Bicicleta.class
+    │       │   │       Estacion.class
+    │       │   │       
+    │       │   ├───presentation
+    │       │   │       BicicletaServlet.class
+    │       │   │       CorsFilter.class
+    │       │   │       JsonUtil.class
+    │       │   │       
+    │       │   ├───repository
+    │       │   │       BicicletaRepository.class
+    │       │   │       
+    │       │   ├───service
+    │       │   │       BicicletaService.class
+    │       │   │       
+    │       │   └───util
+    │       │           AuthServiceClient.class
+    │       │           JwtUtil.class
+    │       │           
+    │       └───lib
+    │               checker-qual-3.49.3.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               postgresql-42.7.7.jar
+    │               
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───config
+    │   │       DatabaseConfig.class
+    │   │       
+    │   ├───dto
+    │   │       BicicletaResponse.class
+    │   │       CambiarEstadoRequest.class
+    │   │       RegistrarBicicletaRequest.class
+    │   │       
+    │   ├───exception
+    │   │       ServiceException.class
+    │   │       
+    │   ├───META-INF
+    │   │       persistence.xml
+    │   │       
+    │   ├───model
+    │   │       Bicicleta.class
+    │   │       Estacion.class
+    │   │       
+    │   ├───presentation
+    │   │       BicicletaServlet.class
+    │   │       CorsFilter.class
+    │   │       JsonUtil.class
+    │   │       
+    │   ├───repository
+    │   │       BicicletaRepository.class
+    │   │       
+    │   ├───service
+    │   │       BicicletaService.class
+    │   │       
+    │   └───util
+    │           AuthServiceClient.class
+    │           JwtUtil.class
+    │           
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\config\DatabaseConfig.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package config;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+/**
+ * ============================================================
+ * DatabaseConfig.java - Bike Service
+ * ============================================================
+ * Esta clase se encarga de darnos una conexión a PostgreSQL.
+ *
+ * IMPORTANTE: Antes de correr el proyecto cambia:
+ *   - PASSWORD por tu contraseña de PostgreSQL
+ *   - Si usas otro nombre de base de datos, cámbialo en URL
+ *
+ * Funciona igual que el DatabaseConfig del prototipo del grupo,
+ * solo que aquí usamos DriverManager directamente con JDBC.
+ * ============================================================
+ */
+public class DatabaseConfig {
+
+    // ── Configuración de conexión ─────────────────────────────────────────────
+    // Cambia "tu_password_aqui" por la contraseña real de tu PostgreSQL
+    private static final String URL      = "jdbc:postgresql://localhost:5432/bike_service_db";
+    private static final String USUARIO  = "duban";
+    private static final String PASSWORD = "DubanPro123!";
+
+    // Este bloque static se ejecuta UNA sola vez cuando carga la clase.
+    // Registra el driver de PostgreSQL para que JDBC lo pueda usar.
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            // Si llega aquí, el .jar de PostgreSQL no está en el proyecto
+            throw new RuntimeException(
+                "ERROR: No se encontró el driver de PostgreSQL. " +
+                        "Agrega la dependencia en pom.xml:\n" +
+                    "  <artifactId>postgresql</artifactId>" +
+                    "Verifica que postgresql-xx.jar esté en las dependencias.", e
+            );
+        }
+    }
+
+    /**
+     * Retorna una conexión nueva a la base de datos.
+     *
+     * USO CORRECTO (siempre en try-with-resources para que se cierre sola):
+     *
+     *   try (Connection con = DatabaseConfig.getConnection()) {
+     *       // usa la conexión aquí
+     *   }
+     *
+     * @return Connection objeto de conexión activa
+     * @throws SQLException si no se puede conectar
+     */
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, PASSWORD);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\dto\BicicletaResponse.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dto;
+/**
+ * ================================================================
+ * BicicletaResponse.java  –  DTO
+ * ================================================================
+ * Es el objeto que se convierte a JSON y se devuelve al cliente
+ * en los endpoints GET de bicicletas.
+ *
+ * Incluye los datos de la estación gracias al JOIN que hace
+ * el Repository, así el cliente no necesita hacer una segunda
+ * llamada para saber en qué estación está la bici.
+ *
+ * Ejemplo del JSON que se devuelve:
+ * {
+ *   "idBicicleta": 1,
+ *   "color": "rojo",
+ *   "modelo": "GW MTB 29",
+ *   "tipo": "montana",
+ *   "estadoOperativo": "Disponible",
+ *   "estadoVinculativo": "Aceptada",
+ *   "direccionImagen": null,
+ *   "idEstacion": 1,
+ *   "direccionEstacion": "Calle 72 #45-12",
+ *   "estadoEstacion": "Activa",
+ *   "capacidadMaximaEstacion": 10
+ * }
+ * ================================================================
+ */
+public class BicicletaResponse {
+
+    private int     idBicicleta;
+    private String  color;
+    private String  modelo;
+    private String  tipo;
+    private String  estadoOperativo;
+    private String  estadoVinculativo;
+    private String  direccionImagen;
+
+    // Datos de la estación (del JOIN en el Repository)
+    private int     idEstacion;
+    private String  direccionEstacion;
+    private String  estadoEstacion;
+    private int     capacidadMaximaEstacion;
+
+    public BicicletaResponse() {}
+
+    // ── Getters y Setters ─────────────────────────────────────────
+
+    public int getIdBicicleta() { return idBicicleta; }
+    public void setIdBicicleta(int idBicicleta) { this.idBicicleta = idBicicleta; }
+
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
+
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
+
+    public String getEstadoOperativo() { return estadoOperativo; }
+    public void setEstadoOperativo(String estadoOperativo) {
+        this.estadoOperativo = estadoOperativo;
+    }
+
+    public String getEstadoVinculativo() { return estadoVinculativo; }
+    public void setEstadoVinculativo(String estadoVinculativo) {
+        this.estadoVinculativo = estadoVinculativo;
+    }
+
+    public String getDireccionImagen() { return direccionImagen; }
+    public void setDireccionImagen(String direccionImagen) {
+        this.direccionImagen = direccionImagen;
+    }
+
+    public int getIdEstacion() { return idEstacion; }
+    public void setIdEstacion(int idEstacion) { this.idEstacion = idEstacion; }
+
+    public String getDireccionEstacion() { return direccionEstacion; }
+    public void setDireccionEstacion(String direccionEstacion) {
+        this.direccionEstacion = direccionEstacion;
+    }
+
+    public String getEstadoEstacion() { return estadoEstacion; }
+    public void setEstadoEstacion(String estadoEstacion) {
+        this.estadoEstacion = estadoEstacion;
+    }
+
+    public int getCapacidadMaximaEstacion() { return capacidadMaximaEstacion; }
+    public void setCapacidadMaximaEstacion(int capacidadMaximaEstacion) {
+        this.capacidadMaximaEstacion = capacidadMaximaEstacion;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\dto\CambiarEstadoRequest.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dto;
+/**
+ * ============================================================
+ * CambiarEstadoRequest.java - DTO
+ * ============================================================
+ * JSON que llega en los endpoints PATCH para cambiar estados.
+ *
+ * Se usa para dos rutas:
+ *   PATCH /bikes/{id}/status     → cambia estado_operativo
+ *   PATCH /bikes/{id}/vinculativo → cambia estado_vinculativo
+ *
+ * Ejemplo de JSON para cambiar estado operativo:
+ * {
+ *   "nuevoEstado": "En mantenimiento",
+ *   "actualizadoPor": 3
+ * }
+ *
+ * Ejemplo para cambiar estado vinculativo:
+ * {
+ *   "nuevoEstado": "Aceptada",
+ *   "actualizadoPor": 1
+ * }
+ * ============================================================
+ */
+public class CambiarEstadoRequest {
+
+    private String  nuevoEstado;    // El nuevo valor del estado
+    private Integer actualizadoPor; // ID del usuario que hace el cambio (puede ser null)
+
+    public CambiarEstadoRequest() {}
+
+    public String getNuevoEstado() { return nuevoEstado; }
+    public void setNuevoEstado(String nuevoEstado) { this.nuevoEstado = nuevoEstado; }
+
+    public Integer getActualizadoPor() { return actualizadoPor; }
+    public void setActualizadoPor(Integer actualizadoPor) { this.actualizadoPor = actualizadoPor; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\dto\RegistrarBicicletaRequest.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dto;
+
+/**
+ * ============================================================
+ * RegistrarBicicletaRequest.java - DTO (Data Transfer Object)
+ * ============================================================
+ * Representa el JSON que nos llega cuando alguien hace
+ * POST /bikes para registrar una bicicleta nueva.
+ *
+ * Ejemplo de JSON que llega:
+ * {
+ *   "color": "Roja",
+ *   "modelo": "FX3",
+ *   "tipo": "urbana",
+ *   "idEstacion": 2,
+ *   "direccionImagen": "uploads/bici_001.jpg",
+ *   "creadoPor": 5
+ * }
+ * ============================================================
+ */
+public class RegistrarBicicletaRequest {
+
+    private String  color;
+    private String  modelo;
+    private String  tipo;           // debe ser: montana | electrica | urbana
+    private int     idEstacion;
+    private String  direccionImagen; // puede ser null si no suben imagen
+    private Integer creadoPor;       // id del usuario que hace el registro
+
+    // Constructor vacío requerido por Gson para leer el JSON
+    public RegistrarBicicletaRequest() {}
+
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
+
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
+
+    public int getIdEstacion() { return idEstacion; }
+    public void setIdEstacion(int idEstacion) { this.idEstacion = idEstacion; }
+
+    public String getDireccionImagen() { return direccionImagen; }
+    public void setDireccionImagen(String direccionImagen) { this.direccionImagen = direccionImagen; }
+
+    public Integer getCreadoPor() { return creadoPor; }
+    public void setCreadoPor(Integer creadoPor) { this.creadoPor = creadoPor; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\exception\ServiceException.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package exception;
+
+/**
+ * ============================================================
+ * ServiceException.java
+ * ============================================================
+ * Excepción personalizada para errores de lógica de negocio.
+ *
+ * Cuando una regla del sistema no se cumple, en lugar de dejar
+ * que el error se propague sin control, lanzamos esta excepción
+ * con un mensaje claro y el código HTTP que corresponde.
+ *
+ * * Códigos más usados:
+ *   400 → Bad Request  (datos mal enviados por el cliente)
+ *   404 → Not Found    (el recurso no existe)
+ *   409 → Conflict     (la operación viola una regla de negocio)
+ *   500 → Server Error (fallo interno inesperado)
+ * 
+ * Ejemplos de uso:
+ *   throw new ServiceException("El tipo de bicicleta no es válido", 400);
+ *   throw new ServiceException("Bicicleta no encontrada", 404);
+ *   throw new ServiceException("No se puede retirar una bici ocupada", 409);
+ *
+ * El Servlet la captura y devuelve el mensaje como JSON al cliente.
+ * ============================================================
+ */
+public class ServiceException extends Exception {
+
+    // El código HTTP que se va a devolver al cliente
+    // 400 = Bad Request (datos mal enviados)
+    // 404 = Not Found (no existe)
+    // 409 = Conflict (la operación viola una regla)
+    // 500 = Internal Server Error (algo falló internamente)
+    private final int codigoHttp;
+
+    public ServiceException(String mensaje, int codigoHttp) {
+        super(mensaje);
+        this.codigoHttp = codigoHttp;
+    }
+
+    public int getCodigoHttp() {
+        return codigoHttp;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Bicicleta.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package model;
+
+import java.sql.Timestamp;
+ 
+/**
+ * ============================================================
+ * Bicicleta.java - Model
+ * ============================================================
+ * Representa una fila de la tabla "bicicleta" en la base de datos.
+ * Cada atributo corresponde a una columna de esa tabla.
+ *
+ * Valores permitidos por los CHECK de la BD:
+ *
+ *   tipo:
+ *     'montana' | 'electrica' | 'urbana'
+ *
+ *   estado_operativo:
+ *     'Disponible' | 'Ocupada' | 'En mantenimiento' | 'Retirada'
+ *
+ *   estado_vinculativo:
+ *     'Pendiente' | 'Aceptada' | 'Rechazada' | 'no vinculado'
+ * ============================================================
+ */
+public class Bicicleta {
+ 
+    private int       idBicicleta;
+    private String    color;
+    private String    modelo;
+    private String    tipo;               // montana | electrica | urbana
+    private String    estadoVinculativo;  // Pendiente | Aceptada | Rechazada | no vinculado
+    private String    estadoOperativo;    // Disponible | Ocupada | En mantenimiento | Retirada
+    private int       idEstacion;
+    private String    direccionImagen;
+    private Timestamp fechaCreacion;
+    private Timestamp fechaActualizacion;
+    private Integer   creadoPor;
+    private Integer   actualizadoPor;
+ 
+    // Constructor vacío (necesario para Gson y para crear objetos en blanco)
+    public Bicicleta() {}
+ 
+    // Constructor completo (útil cuando queremos crear una bici con todos los datos)
+    public Bicicleta(int idBicicleta, String color, String modelo, String tipo,
+                     String estadoVinculativo, String estadoOperativo, int idEstacion,
+                     String direccionImagen, Timestamp fechaCreacion,
+                     Timestamp fechaActualizacion, Integer creadoPor, Integer actualizadoPor) {
+        this.idBicicleta        = idBicicleta;
+        this.color              = color;
+        this.modelo             = modelo;
+        this.tipo               = tipo;
+        this.estadoVinculativo  = estadoVinculativo;
+        this.estadoOperativo    = estadoOperativo;
+        this.idEstacion         = idEstacion;
+        this.direccionImagen    = direccionImagen;
+        this.fechaCreacion      = fechaCreacion;
+        this.fechaActualizacion = fechaActualizacion;
+        this.creadoPor          = creadoPor;
+        this.actualizadoPor     = actualizadoPor;
+    }
+ 
+    // ── Getters y Setters ─────────────────────────────────────────────────────
+ 
+    public int getIdBicicleta() { return idBicicleta; }
+    public void setIdBicicleta(int idBicicleta) { this.idBicicleta = idBicicleta; }
+ 
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+ 
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
+ 
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
+ 
+    public String getEstadoVinculativo() { return estadoVinculativo; }
+    public void setEstadoVinculativo(String estadoVinculativo) { this.estadoVinculativo = estadoVinculativo; }
+ 
+    public String getEstadoOperativo() { return estadoOperativo; }
+    public void setEstadoOperativo(String estadoOperativo) { this.estadoOperativo = estadoOperativo; }
+ 
+    public int getIdEstacion() { return idEstacion; }
+    public void setIdEstacion(int idEstacion) { this.idEstacion = idEstacion; }
+ 
+    public String getDireccionImagen() { return direccionImagen; }
+    public void setDireccionImagen(String direccionImagen) { this.direccionImagen = direccionImagen; }
+ 
+    public Timestamp getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(Timestamp fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+ 
+    public Timestamp getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(Timestamp fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+ 
+    public Integer getCreadoPor() { return creadoPor; }
+    public void setCreadoPor(Integer creadoPor) { this.creadoPor = creadoPor; }
+ 
+    public Integer getActualizadoPor() { return actualizadoPor; }
+    public void setActualizadoPor(Integer actualizadoPor) { this.actualizadoPor = actualizadoPor; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Estacion.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package model;
+
+import java.sql.Timestamp;
+
+/**
+ * ================================================================
+ * Estacion.java  –  Model
+ * ================================================================
+ * Representa una fila de la tabla "estacion".
+ * Las bicicletas están asignadas a una estación.
+ *
+ * Columnas de la tabla:
+ *   id_estacion, capacidadmaxima, direccion, estado,
+ *   fecha_creacion, fecha_actualizacion, creado_por, actualizado_por
+ *
+ * Nota: en la BD el campo es "capacidadmaxima" (sin mayúscula),
+ * por eso lo mapeamos así en el Repository.
+ * ================================================================
+ */
+public class Estacion {
+
+    private int       idEstacion;
+    private int       capacidadMaxima;
+    private String    direccion;
+    private String    estado;
+    private Timestamp fechaCreacion;
+    private Timestamp fechaActualizacion;
+    private Integer   creadoPor;
+    private Integer   actualizadoPor;
+
+    // Constructor vacío — requerido por Gson
+    public Estacion() {}
+
+    // ── Getters y Setters ─────────────────────────────────────────
+
+    public int getIdEstacion() { return idEstacion; }
+    public void setIdEstacion(int idEstacion) { this.idEstacion = idEstacion; }
+
+    public int getCapacidadMaxima() { return capacidadMaxima; }
+    public void setCapacidadMaxima(int capacidadMaxima) {
+        this.capacidadMaxima = capacidadMaxima;
+    }
+
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+
+    public Timestamp getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(Timestamp fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+
+    public Timestamp getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(Timestamp fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
+    }
+
+    public Integer getCreadoPor() { return creadoPor; }
+    public void setCreadoPor(Integer creadoPor) { this.creadoPor = creadoPor; }
+
+    public Integer getActualizadoPor() { return actualizadoPor; }
+    public void setActualizadoPor(Integer actualizadoPor) {
+        this.actualizadoPor = actualizadoPor;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\BicicletaServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import dto.BicicletaResponse;
+import dto.CambiarEstadoRequest;
+import dto.RegistrarBicicletaRequest;
+import exception.ServiceException;
+import model.Bicicleta;
+import service.BicicletaService;
+import com.google.gson.JsonObject;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+/**
+ * ============================================================
+ * BicicletaServlet.java - Capa de Presentación (Bike Service)
+ * ============================================================
+ * Este Servlet es el punto de entrada de TODAS las peticiones
+ * HTTP del Bike Service. Funciona igual que los Servlets del
+ * prototipo, pero en lugar de redirigir a una página JSP,
+ * devuelve JSON.
+ *
+ * RUTAS DISPONIBLES:
+ * ──────────────────────────────────────────────────────────
+ *  GET    /bike-service/bikes
+ *         → Lista todas las bicicletas
+ *         → Filtros opcionales en la URL:
+ *           ?tipo=montana
+ *           ?estadoOperativo=Disponible
+ *           ?estadoVinculativo=Aceptada
+ *           (se pueden combinar: ?tipo=urbana&estadoOperativo=Disponible)
+ *
+ *  GET    /bike-service/bikes/disponibles
+ *         → Lista solo las bicis disponibles para alquilar
+ *         → Filtro opcional: ?tipo=electrica
+ *
+ *  GET    /bike-service/bikes/inspeccion
+ *         → Lista bicis pendientes de revisión técnico-mecánica
+ *         → La usan los mecánicos en su panel
+ *
+ *  GET    /bike-service/bikes/{id}
+ *         → Detalle de una bicicleta específica
+ *
+ *  GET    /bike-service/bikes/{id}/ubicacion
+ *         → Ubicación de la bici (para el Delivery Service)
+ *
+ *  POST   /bike-service/bikes
+ *         → Registrar una bicicleta nueva
+ *         → Body JSON: { color, modelo, tipo, idEstacion, direccionImagen, creadoPor }
+ *
+ *  PATCH  /bike-service/bikes/{id}/status
+ *         → Cambiar estado operativo
+ *         → Body JSON: { "nuevoEstado": "En mantenimiento", "actualizadoPor": 3 }
+ *
+ *  PATCH  /bike-service/bikes/{id}/vinculativo
+ *         → Cambiar estado vinculativo (aceptar/rechazar bici de arrendador)
+ *         → Body JSON: { "nuevoEstado": "Aceptada", "actualizadoPor": 1 }
+ *
+ *  DELETE /bike-service/bikes/{id}?actualizadoPor=1
+ *         → Dar de baja una bicicleta (cambia estado a 'Retirada')
+ * ──────────────────────────────────────────────────────────
+ *
+ * NOTA PARA EL EQUIPO:
+ *   Aquí iría el filtro JWT del Auth Service cuando esté listo.
+ *   Por ahora los endpoints son abiertos.
+ * ============================================================
+ */
+@WebServlet("/bikes/*")
+public class BicicletaServlet extends HttpServlet {
+
+    private final BicicletaService service = new BicicletaService();
+
+    // ════════════════════════════════════════════════════════════════════════
+    //  GET — Listar, buscar o consultar ubicación
+    // ════════════════════════════════════════════════════════════════════════
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+
+        // pathInfo contiene lo que viene después de /bikes
+        // Ejemplos:
+        //   GET /bikes            → pathInfo = null o "/"
+        //   GET /bikes/disponibles → pathInfo = "/disponibles"
+        //   GET /bikes/5          → pathInfo = "/5"
+        //   GET /bikes/5/ubicacion → pathInfo = "/5/ubicacion"
+        String path = req.getPathInfo();
+
+        try {
+            // GET /bikes o GET /bikes/
+            if (path == null || path.equals("/")) {
+                String tipo              = req.getParameter("tipo");
+                String estadoOperativo   = req.getParameter("estadoOperativo");
+                String estadoVinculativo = req.getParameter("estadoVinculativo");
+
+                List<BicicletaResponse> lista = service.listar(tipo, estadoOperativo, estadoVinculativo);
+
+                JsonObject envelope = new JsonObject();
+                envelope.add("data",  JsonUtil.GSON.toJsonTree(lista));
+                envelope.addProperty("total", lista.size());
+                JsonUtil.writeResponse(resp, 200, envelope);
+                return;
+            }
+
+            // GET /bikes/disponibles
+            if (path.equalsIgnoreCase("/disponibles")) {
+                String tipo = req.getParameter("tipo");
+                List<BicicletaResponse> lista = service.listarDisponibles(tipo);
+
+                JsonObject envelope = new JsonObject();
+                envelope.add("data",  JsonUtil.GSON.toJsonTree(lista));
+                envelope.addProperty("total", lista.size());
+                JsonUtil.writeResponse(resp, 200, envelope);
+                return;
+            }
+
+            // GET /bikes/inspeccion
+            if (path.equalsIgnoreCase("/inspeccion")) {
+                List<BicicletaResponse> lista = service.listarPendientesInspeccion();
+
+                JsonObject envelope = new JsonObject();
+                envelope.add("data",  JsonUtil.GSON.toJsonTree(lista));
+                envelope.addProperty("total", lista.size());
+                JsonUtil.writeResponse(resp, 200, envelope);
+                return;
+            }
+
+            // GET /bikes/{id} o GET /bikes/{id}/ubicacion
+            String[] partes = path.split("/");
+
+            if (partes.length < 2 || partes[1].isBlank()) {
+                JsonUtil.writeError(resp, 400, "Ruta inválida");
+                return;
+            }
+
+            int id;
+            try {
+                id = Integer.parseInt(partes[1]);
+            } catch (NumberFormatException e) {
+                JsonUtil.writeError(resp, 400, "El id debe ser un número entero. Recibido: '" + partes[1] + "'");
+                return;
+            }
+
+            if (partes.length == 3 && partes[2].equalsIgnoreCase("ubicacion")) {
+                BicicletaResponse bici = service.obtenerUbicacion(id);
+                JsonUtil.writeResponse(resp, 200, bici);
+            } else {
+                BicicletaResponse bici = service.buscarPorId(id);
+                JsonUtil.writeResponse(resp, 200, bici);
+            }
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("[BicicletaServlet GET] Error SQL: " + e.getMessage());
+            JsonUtil.writeError(resp, 500, "Error interno del servidor.");
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // POST — registrar bicicleta nueva
+    // creado_por viene del token JWT (puesto en el request por CorsFilter)
+    // ════════════════════════════════════════════════════════════════════════
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+        try {
+            RegistrarBicicletaRequest body = JsonUtil.readBody(req, RegistrarBicicletaRequest.class);
+
+            if (body == null) {
+                JsonUtil.writeError(resp, 400,
+                    "El cuerpo está vacío. Envía: { \"color\":\"...\", \"modelo\":\"...\", \"tipo\":\"...\", \"idEstacion\":N }");
+                return;
+            }
+
+            // Tomamos creado_por del token (más seguro que recibirlo del cliente)
+            Integer creadoPor = extraerUsuarioId(req);
+            body.setCreadoPor(creadoPor);
+
+            Bicicleta nueva = service.registrar(body);
+            JsonUtil.writeResponse(resp, 201, nueva);
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("[BicicletaServlet POST] Error SQL: " + e.getMessage());
+            JsonUtil.writeError(resp, 500, "Error interno del servidor.");
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // PATCH — cambiar estado operativo o vinculativo
+    // actualizado_por viene del token JWT
+    // ════════════════════════════════════════════════════════════════════════
+    @Override
+    protected void service(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        if ("PATCH".equalsIgnoreCase(req.getMethod())) {
+            doPatch(req, resp);
+        } else {
+            super.service(req, resp);
+        }
+    }
+
+    protected void doPatch(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+
+        String path = req.getPathInfo();
+
+        if (path == null || path.equals("/")) {
+            JsonUtil.writeError(resp, 400, "Ruta PATCH inválida. Usa: PATCH /bikes/{id}/status o /bikes/{id}/vinculativo");
+            return;
+        }
+
+        try {
+            String[] partes = path.split("/");
+
+            if (partes.length < 3) {
+                JsonUtil.writeError(resp, 400, "Ruta incompleta. Usa: /bikes/{id}/status o /bikes/{id}/vinculativo");
+                return;
+            }
+
+            int id;
+            try {
+                id = Integer.parseInt(partes[1]);
+            } catch (NumberFormatException e) {
+                JsonUtil.writeError(resp, 400, "El id debe ser un número entero");
+                return;
+            }
+
+            CambiarEstadoRequest body = JsonUtil.readBody(req, CambiarEstadoRequest.class);
+
+            if (body == null) {
+                JsonUtil.writeError(resp, 400, "El cuerpo está vacío. Envía: { \"nuevoEstado\": \"...\" }");
+                return;
+            }
+
+            // actualizado_por viene del token, no del cliente
+            Integer actualizadoPor = extraerUsuarioId(req);
+            body.setActualizadoPor(actualizadoPor);
+
+            String accion = partes[2].toLowerCase();
+
+            switch (accion) {
+                case "status":
+                    service.cambiarEstadoOperativo(id, body);
+                    JsonUtil.writeResponse(resp, 200, respuestaOk("Estado operativo actualizado correctamente"));
+                    break;
+
+                case "vinculativo":
+                    service.cambiarEstadoVinculativo(id, body);
+                    JsonUtil.writeResponse(resp, 200, respuestaOk("Estado vinculativo actualizado correctamente"));
+                    break;
+
+                default:
+                    JsonUtil.writeError(resp, 400,
+                        "Acción '" + partes[2] + "' desconocida. Usa 'status' o 'vinculativo'");
+            }
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("[BicicletaServlet PATCH] Error SQL: " + e.getMessage());
+            JsonUtil.writeError(resp, 500, "Error interno del servidor.");
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // DELETE — dar de baja una bicicleta
+    // actualizado_por viene del token JWT
+    // ════════════════════════════════════════════════════════════════════════
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+
+        String path = req.getPathInfo();
+
+        if (path == null || path.equals("/")) {
+            JsonUtil.writeError(resp, 400, "Falta el id. Usa: DELETE /bikes/{id}");
+            return;
+        }
+
+        try {
+            String idStr = path.replace("/", "").trim();
+            int id;
+            try {
+                id = Integer.parseInt(idStr);
+            } catch (NumberFormatException e) {
+                JsonUtil.writeError(resp, 400, "El id debe ser un número entero");
+                return;
+            }
+
+            // actualizado_por viene del token
+            Integer actualizadoPor = extraerUsuarioId(req);
+
+            service.darDeBaja(id, actualizadoPor);
+            JsonUtil.writeResponse(resp, 200,
+                respuestaOk("Bicicleta " + id + " dada de baja correctamente"));
+
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("[BicicletaServlet DELETE] Error SQL: " + e.getMessage());
+            JsonUtil.writeError(resp, 500, "Error interno del servidor.");
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // Helper: extrae el ID del usuario desde el atributo puesto por CorsFilter
+    // Retorna null si no está disponible (GETs públicos no lo tendrán)
+    // ════════════════════════════════════════════════════════════════════════
+    private Integer extraerUsuarioId(HttpServletRequest req) {
+        try {
+            Object attr = req.getAttribute("usuarioId");
+            if (attr == null) return null;
+            return ((Long) attr).intValue();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private JsonObject respuestaOk(String mensaje) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("ok",      true);
+        obj.addProperty("mensaje", mensaje);
+        return obj;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\CorsFilter.java
+==================================================
+
+package presentation;
+
+import com.google.gson.JsonObject;
+import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import util.JwtUtil; // Cambiado para usar el nuevo JwtUtil local
+import java.io.IOException;
+import java.io.PrintWriter;
+
+@WebFilter("/*")
+public class CorsFilter implements Filter {
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response,
+                         FilterChain chain) throws IOException, ServletException {
+
+        HttpServletRequest  httpReq  = (HttpServletRequest) request;
+        HttpServletResponse httpResp = (HttpServletResponse) response;
+
+        // 1. Headers CORS
+        httpResp.setHeader("Access-Control-Allow-Origin",  "*");
+        httpResp.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
+        httpResp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+        if ("OPTIONS".equalsIgnoreCase(httpReq.getMethod())) {
+            httpResp.setStatus(HttpServletResponse.SC_OK);
+            return;
+        }
+
+        String method = httpReq.getMethod().toUpperCase();
+
+        // 2. Rutas públicas (GET)
+        if ("GET".equals(method)) {
+            chain.doFilter(request, response);
+            return;
+        }
+
+        // 3. Validación de Token para POST, PATCH, DELETE
+        String authHeader = httpReq.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            escribirError(httpResp, 401, "Token de autorizacion requerido.");
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        JsonObject userInfo = JwtUtil.decodeToken(token); // Validación local rápida
+
+        if (userInfo == null) {
+            escribirError(httpResp, 401, "Token invalido o expirado.");
+            return;
+        }
+
+        // 4. Extraer Rol e ID (Tu lógica original)
+        String rol = userInfo.has("role") ? userInfo.get("role").getAsString() : null;
+        
+        try {
+            // Intentamos sacar el ID (en JWT suele venir como 'id' o 'sub')
+            if (userInfo.has("id")) {
+                httpReq.setAttribute("usuarioId", userInfo.get("id").getAsLong());
+            }
+            httpReq.setAttribute("usuarioRol", rol);
+        } catch (Exception e) {
+            httpReq.setAttribute("usuarioRol", rol);
+        }
+
+        // 5. Reglas de Autorización (Tu lógica original intacta)
+        if ("POST".equals(method)) {
+            if (!esAdminOArrendador(rol)) {
+                escribirError(httpResp, 403, "Solo un ADMIN o ARRENDADOR puede registrar bicicletas.");
+                return;
+            }
+        }
+
+        if ("PATCH".equals(method)) {
+            if (!esAdminOMecanico(rol)) {
+                escribirError(httpResp, 403, "Solo un ADMIN o MECANICO puede cambiar el estado.");
+                return;
+            }
+        }
+
+        if ("DELETE".equals(method)) {
+            if (!esAdmin(rol)) {
+                escribirError(httpResp, 403, "Solo un ADMIN puede dar de baja una bicicleta.");
+                return;
+            }
+        }
+
+        chain.doFilter(request, response);
+    }
+
+    // --- Tus helpers originales ---
+    private boolean esAdmin(String rol) {
+        return rol != null && rol.equalsIgnoreCase("ADMIN");
+    }
+
+    private boolean esAdminOMecanico(String rol) {
+        return rol != null && (rol.equalsIgnoreCase("ADMIN") || rol.equalsIgnoreCase("MECANICO"));
+    }
+
+    private boolean esAdminOArrendador(String rol) {
+        return rol != null && (rol.equalsIgnoreCase("ADMIN") || rol.equalsIgnoreCase("ARRENDADOR"));
+    }
+
+    private void escribirError(HttpServletResponse resp, int codigo, String mensaje) throws IOException {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setStatus(codigo);
+        resp.getWriter().print("{\"error\":true,\"mensaje\":\"" + mensaje + "\",\"codigo\":" + codigo + "}");
+    }
+
+    @Override public void init(FilterConfig filterConfig) {}
+    @Override public void destroy() {}
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\JsonUtil.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+/**
+ * ============================================================
+ * JsonUtil.java - Utilidad para manejar JSON en los Servlets
+ * ============================================================
+ * Centraliza tres operaciones que necesitan TODOS los Servlets:
+ *
+ *   1. readBody()     → leer el JSON que llega en la petición
+ *   2. writeResponse() → escribir un JSON de respuesta exitosa
+ *   3. writeError()    → escribir un JSON de error estándar
+ *
+ * Formato de error estándar (siempre el mismo):
+ * {
+ *   "error": true,
+ *   "mensaje": "La bicicleta no fue encontrada",
+ *   "codigo": 404
+ * }
+ *
+ * Así el front siempre sabe cómo manejar los errores.
+ * ============================================================
+ */
+public class JsonUtil {
+
+    /**
+     * Objeto Gson que convierte Java ↔ JSON.
+     * Lo hacemos público para que los Servlets también puedan usarlo.
+     * setDateFormat: define cómo se verán las fechas en el JSON.
+     */
+    public static final Gson GSON = new GsonBuilder()
+            .setDateFormat("yyyy-MM-dd'T'HH:mm:ss")
+            .serializeNulls() // Incluye campos null en el JSON (ej: direccionImagen: null)
+            .create();
+
+    /**
+     * Lee el cuerpo JSON de una petición y lo convierte al tipo indicado.
+     *
+     * Ejemplo de uso:
+     *   RegistrarBicicletaRequest body = JsonUtil.readBody(request, RegistrarBicicletaRequest.class);
+     */
+    public static <T> T readBody(HttpServletRequest request, Class<T> clazz) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = request.getReader()) {
+            String linea;
+            while ((linea = reader.readLine()) != null) {
+                sb.append(linea);
+            }
+        }
+        String json = sb.toString().trim();
+
+        // Si el body está vacío, Gson lanzaría error → mejor devolvemos null
+        if (json.isEmpty()) {
+            return null;
+        }
+        return GSON.fromJson(json, clazz);
+    }
+
+    /**
+     * Escribe cualquier objeto Java como JSON en la respuesta HTTP.
+     *
+     * Ejemplo:
+     *   JsonUtil.writeResponse(response, 200, listaDeBicicletas);
+     *   JsonUtil.writeResponse(response, 201, bicicletaNueva);
+     */
+    public static void writeResponse(HttpServletResponse response,
+                                     int statusCode,
+                                     Object data) throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setStatus(statusCode);
+
+        try (PrintWriter out = response.getWriter()) {
+            out.print(GSON.toJson(data));
+            out.flush();
+        }
+    }
+
+    /**
+     * Escribe un JSON de error con formato estándar.
+     *
+     * Ejemplo de uso:
+     *   JsonUtil.writeError(response, 404, "Bicicleta no encontrada");
+     *
+     * JSON resultante:
+     * { "error": true, "mensaje": "Bicicleta no encontrada", "codigo": 404 }
+     */
+    public static void writeError(HttpServletResponse response,
+                                  int statusCode,
+                                  String mensaje) throws IOException {
+        JsonObject errorJson = new JsonObject();
+        errorJson.addProperty("error",   true);
+        errorJson.addProperty("mensaje", mensaje);
+        errorJson.addProperty("codigo",  statusCode);
+        writeResponse(response, statusCode, errorJson);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\repository\BicicletaRepository.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package repository;
+
+import config.DatabaseConfig;
+import dto.BicicletaResponse;
+import model.Bicicleta;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * ============================================================
+ * BicicletaRepository.java - Capa de Persistencia
+ * ============================================================
+ * Esta clase contiene TODAS las consultas SQL del Bike Service.
+ * Es como el BicicletaRepository del prototipo del grupo,
+ * pero adaptado para responder JSON en lugar de mandar JSPs.
+ *
+ * Cada método abre su propia conexión y la cierra automáticamente
+ * usando try-with-resources (así no quedan conexiones abiertas).
+ * ============================================================
+ */
+/**
+ * ================================================================
+ * BicicletaRepository.java  –  Capa de Persistencia
+ * ================================================================
+ * Contiene TODAS las consultas SQL del Bike Service.
+ * Esta capa solo sabe hablar con la base de datos, nada más.
+ *
+ * Reglas importantes:
+ *  - Cada método abre y cierra su propia conexión (try-with-resources)
+ *  - Si algo falla en SQL, lanza SQLException y el Service la maneja
+ *  - Retorna null cuando no encuentra un registro (el Service lanza 404)
+ * ================================================================
+ */
+public class BicicletaRepository {
+
+    /**
+     * SELECT base con JOIN a estacion.
+     * Lo ponemos aquí para no repetir el mismo SQL en cada método.
+     *
+     * Nota: la columna en la BD es "capacidadmaxima" (sin mayúscula)
+     */
+    private static final String SELECT_BASE =
+        "SELECT b.id_bicicleta, b.color, b.modelo, b.tipo, " +
+        "       b.estado_operativo, b.estado_vinculativo, b.direccion_imagen, " +
+        "       b.id_estacion, " +
+        "       e.direccion     AS direccion_estacion, " +
+        "       e.estado        AS estado_estacion, " +
+        "       e.capacidadmaxima AS capacidad_maxima_estacion " +
+        "FROM   public.bicicleta b " +
+        "INNER JOIN public.estacion e ON b.id_estacion = e.id_estacion ";
+
+    // ────────────────────────────────────────────────────────────────
+    // Método privado: convierte una fila ResultSet → BicicletaResponse
+    // Evita repetir el mismo código de mapeo en cada SELECT
+    // ────────────────────────────────────────────────────────────────
+    private BicicletaResponse mapearResponse(ResultSet rs) throws SQLException {
+        BicicletaResponse r = new BicicletaResponse();
+        r.setIdBicicleta(rs.getInt("id_bicicleta"));
+        r.setColor(rs.getString("color"));
+        r.setModelo(rs.getString("modelo"));
+        r.setTipo(rs.getString("tipo"));
+        r.setEstadoOperativo(rs.getString("estado_operativo"));
+        r.setEstadoVinculativo(rs.getString("estado_vinculativo"));
+        r.setDireccionImagen(rs.getString("direccion_imagen")); // puede ser null
+        r.setIdEstacion(rs.getInt("id_estacion"));
+        r.setDireccionEstacion(rs.getString("direccion_estacion"));
+        r.setEstadoEstacion(rs.getString("estado_estacion"));
+        r.setCapacidadMaximaEstacion(rs.getInt("capacidad_maxima_estacion"));
+        return r;
+    }
+
+    // Convierte fila ResultSet → Bicicleta (modelo puro, para el INSERT)
+    private Bicicleta mapearBicicleta(ResultSet rs) throws SQLException {
+        Bicicleta b = new Bicicleta();
+        b.setIdBicicleta(rs.getInt("id_bicicleta"));
+        b.setColor(rs.getString("color"));
+        b.setModelo(rs.getString("modelo"));
+        b.setTipo(rs.getString("tipo"));
+        b.setEstadoOperativo(rs.getString("estado_operativo"));
+        b.setEstadoVinculativo(rs.getString("estado_vinculativo"));
+        b.setIdEstacion(rs.getInt("id_estacion"));
+        b.setDireccionImagen(rs.getString("direccion_imagen"));
+        b.setFechaCreacion(rs.getTimestamp("fecha_creacion"));
+        b.setFechaActualizacion(rs.getTimestamp("fecha_actualizacion"));
+        b.setCreadoPor((Integer) rs.getObject("creado_por"));
+        b.setActualizadoPor((Integer) rs.getObject("actualizado_por"));
+        return b;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // REGISTRAR bicicleta nueva
+    //
+    // Estado inicial siempre:
+    //   estado_vinculativo = 'Pendiente'      (espera aprobación del admin)
+    //   estado_operativo   = 'En mantenimiento' (pasa por revisión del mecánico)
+    //
+    // RETURNING * hace que PostgreSQL devuelva la fila recién insertada
+    // ════════════════════════════════════════════════════════════════
+    public Bicicleta registrar(String color, String modelo, String tipo,
+                               int idEstacion, String direccionImagen,
+                               Integer creadoPor) throws SQLException {
+        String sql =
+            "INSERT INTO public.bicicleta " +
+            "  (color, modelo, tipo, estado_vinculativo, estado_operativo, " +
+            "   id_estacion, direccion_imagen, fecha_creacion, creado_por) " +
+            "VALUES (?, ?, ?, 'Pendiente', 'En mantenimiento', ?, ?, NOW(), ?) " +
+            "RETURNING *";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, color);
+            ps.setString(2, modelo);
+            ps.setString(3, tipo);
+            ps.setInt(4, idEstacion);
+            ps.setString(5, direccionImagen);   // puede ser null, setString maneja eso
+
+            if (creadoPor != null) {
+                ps.setInt(6, creadoPor);
+            } else {
+                ps.setNull(6, Types.INTEGER);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapearBicicleta(rs);
+            }
+        }
+        return null;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // LISTAR todas con filtros opcionales
+    //
+    // Si el parámetro viene null o vacío → no se aplica ese filtro
+    // WHERE 1=1 es un truco para poder agregar AND fácilmente después
+    // ════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listar(String tipo, String estadoOperativo,
+                                          String estadoVinculativo) throws SQLException {
+        List<BicicletaResponse> lista = new ArrayList<>();
+
+        // Construimos el SQL según los filtros que lleguen
+        StringBuilder sql = new StringBuilder(SELECT_BASE).append("WHERE 1=1 ");
+
+        if (tipo != null && !tipo.isBlank()) {
+            sql.append("AND b.tipo = ? ");
+        }
+        if (estadoOperativo != null && !estadoOperativo.isBlank()) {
+            sql.append("AND b.estado_operativo = ? ");
+        }
+        if (estadoVinculativo != null && !estadoVinculativo.isBlank()) {
+            sql.append("AND b.estado_vinculativo = ? ");
+        }
+        sql.append("ORDER BY b.id_bicicleta ASC");
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql.toString())) {
+
+            // Asignamos parámetros en el mismo orden que los agregamos
+            int i = 1;
+            if (tipo != null && !tipo.isBlank())                       ps.setString(i++, tipo);
+            if (estadoOperativo != null && !estadoOperativo.isBlank()) ps.setString(i++, estadoOperativo);
+            if (estadoVinculativo != null && !estadoVinculativo.isBlank()) ps.setString(i, estadoVinculativo);
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearResponse(rs));
+            }
+        }
+        return lista;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // BUSCAR por ID  →  null si no existe
+    // ════════════════════════════════════════════════════════════════
+    public BicicletaResponse buscarPorId(int id) throws SQLException {
+        String sql = SELECT_BASE + "WHERE b.id_bicicleta = ?";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapearResponse(rs);
+            }
+        }
+        return null; // El Service convierte esto en un 404
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // LISTAR DISPONIBLES
+    // Solo bicis con estado_operativo='Disponible' Y estado_vinculativo='Aceptada'
+    // Filtro opcional: tipo de bicicleta
+    // ════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listarDisponibles(String tipo) throws SQLException {
+        List<BicicletaResponse> lista = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(SELECT_BASE)
+            .append("WHERE b.estado_operativo   = 'Disponible' ")
+            .append("AND   b.estado_vinculativo  = 'Aceptada' ");
+
+        if (tipo != null && !tipo.isBlank()) {
+            sql.append("AND b.tipo = ? ");
+        }
+        sql.append("ORDER BY b.id_bicicleta ASC");
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql.toString())) {
+
+            if (tipo != null && !tipo.isBlank()) {
+                ps.setString(1, tipo);
+            }
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearResponse(rs));
+            }
+        }
+        return lista;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // LISTAR PENDIENTES DE INSPECCIÓN
+    // Bicis registradas por arrendadores que esperan revisión del mecánico
+    // estado_vinculativo = 'Pendiente'
+    // ════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listarPendientesInspeccion() throws SQLException {
+        List<BicicletaResponse> lista = new ArrayList<>();
+
+        String sql = SELECT_BASE +
+            "WHERE b.estado_vinculativo = 'Pendiente' " +
+            "ORDER BY b.fecha_creacion ASC"; // las más antiguas primero
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearResponse(rs));
+            }
+        }
+        return lista;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // CAMBIAR ESTADO OPERATIVO
+    // Lo llaman: Admin, y Maintenance Service al terminar un mantenimiento
+    // Retorna true si actualizó, false si el id no existe
+    // ════════════════════════════════════════════════════════════════
+    public boolean cambiarEstadoOperativo(int id, String nuevoEstado,
+                                          Integer actualizadoPor) throws SQLException {
+        String sql =
+            "UPDATE public.bicicleta " +
+            "SET estado_operativo     = ?, " +
+            "    fecha_actualizacion  = NOW(), " +
+            "    actualizado_por      = ? " +
+            "WHERE id_bicicleta = ?";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nuevoEstado);
+            if (actualizadoPor != null) {
+                ps.setInt(2, actualizadoPor);
+            } else {
+                ps.setNull(2, Types.INTEGER);
+            }
+            ps.setInt(3, id);
+
+            return ps.executeUpdate() > 0; // > 0 significa que sí actualizó
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // CAMBIAR ESTADO VINCULATIVO
+    // Admin acepta o rechaza bicis de arrendadores
+    // ════════════════════════════════════════════════════════════════
+    public boolean cambiarEstadoVinculativo(int id, String nuevoEstado,
+                                            Integer actualizadoPor) throws SQLException {
+        String sql =
+            "UPDATE public.bicicleta " +
+            "SET estado_vinculativo   = ?, " +
+            "    fecha_actualizacion  = NOW(), " +
+            "    actualizado_por      = ? " +
+            "WHERE id_bicicleta = ?";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nuevoEstado);
+            if (actualizadoPor != null) {
+                ps.setInt(2, actualizadoPor);
+            } else {
+                ps.setNull(2, Types.INTEGER);
+            }
+            ps.setInt(3, id);
+
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // VERIFICAR SI EXISTE UNA BICICLETA por ID
+    // Más eficiente que buscarPorId cuando solo necesitas saber si existe
+    // ════════════════════════════════════════════════════════════════
+    public boolean existeBicicleta(int id) throws SQLException {
+        String sql = "SELECT 1 FROM public.bicicleta WHERE id_bicicleta = ?";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            return rs.next(); // true si encontró al menos una fila
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // VERIFICAR SI EXISTE UNA ESTACIÓN
+    // Se usa al registrar una bici para validar que la estación existe
+    // ════════════════════════════════════════════════════════════════
+    public boolean existeEstacion(int idEstacion) throws SQLException {
+        String sql = "SELECT 1 FROM public.estacion WHERE id_estacion = ?";
+
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idEstacion);
+            ResultSet rs = ps.executeQuery();
+            return rs.next();
+        }
+    }
+}
+
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\BicicletaService.java
+==================================================
+
+package service;
+
+import dto.BicicletaResponse;
+import dto.CambiarEstadoRequest;
+import dto.RegistrarBicicletaRequest;
+import exception.ServiceException;
+import model.Bicicleta;
+import repository.BicicletaRepository;
+
+import java.sql.SQLException;
+import java.util.Arrays;
+import java.util.List;
+
+public class BicicletaService {
+
+    private final BicicletaRepository repo = new BicicletaRepository();
+
+    private static final List<String> TIPOS_VALIDOS =
+        Arrays.asList("montana", "electrica", "urbana");
+
+    private static final List<String> ESTADOS_OPERATIVOS_VALIDOS =
+        Arrays.asList("Disponible", "Ocupada", "En mantenimiento", "Retirada");
+
+    private static final List<String> ESTADOS_VINCULATIVOS_VALIDOS =
+        Arrays.asList("Pendiente", "Aceptada", "Rechazada", "no vinculado");
+
+    // ════════════════════════════════════════════════════════════════════════
+    // REGISTRAR bicicleta nueva
+    // ════════════════════════════════════════════════════════════════════════
+    public Bicicleta registrar(RegistrarBicicletaRequest req)
+            throws ServiceException, SQLException {
+
+        if (req == null)
+            throw new ServiceException("El cuerpo no puede estar vacío", 400);
+        if (req.getColor() == null || req.getColor().isBlank())
+            throw new ServiceException("El campo 'color' es obligatorio", 400);
+        if (req.getModelo() == null || req.getModelo().isBlank())
+            throw new ServiceException("El campo 'modelo' es obligatorio", 400);
+        if (req.getTipo() == null || req.getTipo().isBlank())
+            throw new ServiceException("El campo 'tipo' es obligatorio", 400);
+        if (!TIPOS_VALIDOS.contains(req.getTipo()))
+            throw new ServiceException(
+                "Tipo '" + req.getTipo() + "' no válido. Permitidos: " + TIPOS_VALIDOS, 400);
+        if (req.getIdEstacion() <= 0)
+            throw new ServiceException("'idEstacion' es obligatorio y debe ser mayor a 0", 400);
+        if (!repo.existeEstacion(req.getIdEstacion()))
+            throw new ServiceException("La estación con id " + req.getIdEstacion() + " no existe", 404);
+
+        Bicicleta nueva = repo.registrar(
+            req.getColor(), req.getModelo(), req.getTipo(),
+            req.getIdEstacion(), req.getDireccionImagen(), req.getCreadoPor()
+        );
+
+        if (nueva == null)
+            throw new ServiceException("No se pudo registrar la bicicleta", 500);
+
+        return nueva;
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // LISTAR con filtros
+    // ════════════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listar(String tipo, String estadoOperativo,
+                                          String estadoVinculativo)
+            throws ServiceException, SQLException {
+
+        if (tipo != null && !tipo.isBlank() && !TIPOS_VALIDOS.contains(tipo))
+            throw new ServiceException("Filtro 'tipo' inválido. Permitidos: " + TIPOS_VALIDOS, 400);
+        if (estadoOperativo != null && !estadoOperativo.isBlank()
+                && !ESTADOS_OPERATIVOS_VALIDOS.contains(estadoOperativo))
+            throw new ServiceException("Filtro 'estadoOperativo' inválido. Permitidos: " + ESTADOS_OPERATIVOS_VALIDOS, 400);
+        if (estadoVinculativo != null && !estadoVinculativo.isBlank()
+                && !ESTADOS_VINCULATIVOS_VALIDOS.contains(estadoVinculativo))
+            throw new ServiceException("Filtro 'estadoVinculativo' inválido. Permitidos: " + ESTADOS_VINCULATIVOS_VALIDOS, 400);
+
+        return repo.listar(tipo, estadoOperativo, estadoVinculativo);
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // BUSCAR por ID
+    // ════════════════════════════════════════════════════════════════════════
+    public BicicletaResponse buscarPorId(int id) throws ServiceException, SQLException {
+        if (id <= 0)
+            throw new ServiceException("El id debe ser mayor a 0", 400);
+
+        BicicletaResponse bici = repo.buscarPorId(id);
+        if (bici == null)
+            throw new ServiceException("Bicicleta con id " + id + " no encontrada", 404);
+        return bici;
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // LISTAR DISPONIBLES
+    // ════════════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listarDisponibles(String tipo)
+            throws ServiceException, SQLException {
+
+        if (tipo != null && !tipo.isBlank() && !TIPOS_VALIDOS.contains(tipo))
+            throw new ServiceException("Tipo inválido. Permitidos: " + TIPOS_VALIDOS, 400);
+
+        return repo.listarDisponibles(tipo);
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // CAMBIAR ESTADO OPERATIVO
+    // Lo puede hacer: ADMIN, MECANICO, y Maintenance Service internamente
+    //
+    // Reglas:
+    //   - Bici Ocupada → no se puede poner en mantenimiento ni retirar
+    //   - Bici Retirada → no cambia de estado
+    //   - MECÁNICO puede poner: Disponible o En mantenimiento
+    //     (no puede poner Retirada ni Ocupada, eso es del sistema)
+    // ════════════════════════════════════════════════════════════════════════
+    public void cambiarEstadoOperativo(int id, CambiarEstadoRequest req)
+            throws ServiceException, SQLException {
+
+        if (req == null || req.getNuevoEstado() == null || req.getNuevoEstado().isBlank())
+            throw new ServiceException("El campo 'nuevoEstado' es obligatorio", 400);
+        if (!ESTADOS_OPERATIVOS_VALIDOS.contains(req.getNuevoEstado()))
+            throw new ServiceException(
+                "Estado '" + req.getNuevoEstado() + "' no válido. Permitidos: " + ESTADOS_OPERATIVOS_VALIDOS, 400);
+
+        BicicletaResponse actual = repo.buscarPorId(id);
+        if (actual == null)
+            throw new ServiceException("Bicicleta con id " + id + " no encontrada", 404);
+
+        // Regla: bici Ocupada no se puede tocar
+        if ("Ocupada".equals(actual.getEstadoOperativo())) {
+            if ("Retirada".equals(req.getNuevoEstado()))
+                throw new ServiceException(
+                    "No se puede retirar una bicicleta Ocupada. Espera a que el cliente la devuelva.", 409);
+            if ("En mantenimiento".equals(req.getNuevoEstado()))
+                throw new ServiceException(
+                    "No se puede poner en mantenimiento una bicicleta Ocupada.", 409);
+        }
+
+        // Regla: bici Retirada no cambia
+        if ("Retirada".equals(actual.getEstadoOperativo()))
+            throw new ServiceException(
+                "La bicicleta está dada de baja (Retirada). No se puede cambiar su estado.", 409);
+
+        // Regla: para que el mecánico la apruebe, debe estar en 'En mantenimiento'
+        // y la puede pasar a 'Disponible' (aprobación) o dejarla en 'En mantenimiento'
+        // Solo ADMIN puede ponerla en 'Ocupada' o 'Retirada' directamente
+        if ("Ocupada".equals(req.getNuevoEstado())) {
+            // Ocupada solo la pone el sistema (rental-service), no manualmente
+            throw new ServiceException(
+                "El estado 'Ocupada' lo gestiona el sistema automáticamente al crear un alquiler.", 409);
+        }
+
+        boolean actualizado = repo.cambiarEstadoOperativo(id, req.getNuevoEstado(), req.getActualizadoPor());
+        if (!actualizado)
+            throw new ServiceException("No se pudo actualizar el estado operativo", 500);
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // CAMBIAR ESTADO VINCULATIVO
+    // Solo el ADMIN acepta o rechaza bicis de arrendadores.
+    //
+    // Reglas:
+    //   - Solo se puede aceptar/rechazar si está en 'Pendiente'
+    //   - Si se RECHAZA → automáticamente se pone operativo en 'Retirada'
+    //   - Si se ACEPTA  → operativo queda como está (el mecánico ya lo revisó
+    //                     o lo revisará)
+    // ════════════════════════════════════════════════════════════════════════
+    public void cambiarEstadoVinculativo(int id, CambiarEstadoRequest req)
+            throws ServiceException, SQLException {
+
+        if (req == null || req.getNuevoEstado() == null || req.getNuevoEstado().isBlank())
+            throw new ServiceException("El campo 'nuevoEstado' es obligatorio", 400);
+        if (!ESTADOS_VINCULATIVOS_VALIDOS.contains(req.getNuevoEstado()))
+            throw new ServiceException(
+                "Estado '" + req.getNuevoEstado() + "' no válido. Permitidos: " + ESTADOS_VINCULATIVOS_VALIDOS, 400);
+
+        BicicletaResponse actual = repo.buscarPorId(id);
+        if (actual == null)
+            throw new ServiceException("Bicicleta con id " + id + " no encontrada", 404);
+
+        // Solo se puede cambiar el vinculativo si está Pendiente
+        if (!"Pendiente".equals(actual.getEstadoVinculativo()))
+            throw new ServiceException(
+                "Solo se puede aceptar o rechazar una bicicleta que esté en estado 'Pendiente'. " +
+                "Estado actual: " + actual.getEstadoVinculativo(), 409);
+
+        boolean actualizado = repo.cambiarEstadoVinculativo(id, req.getNuevoEstado(), req.getActualizadoPor());
+        if (!actualizado)
+            throw new ServiceException("No se pudo actualizar el estado vinculativo", 500);
+
+        // Si el admin RECHAZA → retirar la bicicleta automáticamente
+        if ("Rechazada".equals(req.getNuevoEstado())) {
+            repo.cambiarEstadoOperativo(id, "Retirada", req.getActualizadoPor());
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // DAR DE BAJA
+    // ════════════════════════════════════════════════════════════════════════
+    public void darDeBaja(int id, Integer actualizadoPor)
+            throws ServiceException, SQLException {
+
+        BicicletaResponse actual = repo.buscarPorId(id);
+        if (actual == null)
+            throw new ServiceException("Bicicleta con id " + id + " no encontrada", 404);
+        if ("Ocupada".equals(actual.getEstadoOperativo()))
+            throw new ServiceException(
+                "No se puede dar de baja una bicicleta Ocupada. Espera a que el cliente la devuelva.", 409);
+        if ("Retirada".equals(actual.getEstadoOperativo()))
+            throw new ServiceException("La bicicleta ya está dada de baja.", 409);
+
+        boolean ok = repo.cambiarEstadoOperativo(id, "Retirada", actualizadoPor);
+        if (!ok)
+            throw new ServiceException("No se pudo dar de baja la bicicleta", 500);
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // OBTENER UBICACIÓN (para Delivery Service)
+    // ════════════════════════════════════════════════════════════════════════
+    public BicicletaResponse obtenerUbicacion(int id) throws ServiceException, SQLException {
+        if (id <= 0)
+            throw new ServiceException("El id debe ser mayor a 0", 400);
+
+        BicicletaResponse bici = repo.buscarPorId(id);
+        if (bici == null)
+            throw new ServiceException("Bicicleta con id " + id + " no encontrada", 404);
+        return bici;
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // LISTAR PENDIENTES DE INSPECCIÓN (para Maintenance Service)
+    // ════════════════════════════════════════════════════════════════════════
+    public List<BicicletaResponse> listarPendientesInspeccion() throws SQLException {
+        return repo.listarPendientesInspeccion();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\AuthServiceClient.java
+==================================================
+
+package util;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.io.InputStreamReader;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+
+/**
+ * Cliente HTTP que valida tokens JWT contra el Auth Service.
+ * El bike-service llama a este cliente antes de procesar
+ * cualquier endpoint protegido.
+ */
+public class AuthServiceClient {
+
+    private static final String AUTH_VALIDATE_URL =
+        "http://localhost:8080/auth/api/auth/validate";
+    private static final Gson GSON = new Gson();
+
+    /**
+     * Valida el token JWT contra el auth-service.
+     * Retorna el UserResponseDto como JsonObject si el token es válido,
+     * o null si es inválido/expirado.
+     */
+    public static JsonObject validarToken(String token) {
+        try {
+            URL url = new URL(AUTH_VALIDATE_URL);
+            HttpURLConnection con = (HttpURLConnection) url.openConnection();
+            con.setRequestMethod("GET");
+            con.setRequestProperty("Authorization", "Bearer " + token);
+            con.setConnectTimeout(3000);
+            con.setReadTimeout(3000);
+
+            if (con.getResponseCode() == 200) {
+                return GSON.fromJson(
+                    new InputStreamReader(con.getInputStream()),
+                    JsonObject.class
+                );
+            }
+        } catch (Exception e) {
+            System.err.println("[AuthServiceClient] No se pudo contactar auth-service: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Extrae el rol del JsonObject retornado por validarToken().
+     */
+    public static String extraerRol(JsonObject userInfo) {
+        try {
+            return userInfo.get("role").getAsString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\JwtUtil.java
+==================================================
+
+package util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/bike-service"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\bike-service\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/bike-service"/>
+
+
+==================================================
+ ARCHIVO: .\target\bike-service\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\bike-service\WEB-INF\classes\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\bike-service\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\bike-service\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=bike-service
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>bike-service</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>bike-service</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+
+        <finalName>bike-service</finalName>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

@@ -1,0 +1,18 @@
+{
+  "_id": ObjectId("..."),       // Creado automáticamente por Mongo
+  "user_id": 1,                 // ID numérico del usuario
+  "type": "TEST",               // Tipo de elemento calificado (ej. PRODUCTO/SERVICIO)
+  "rating": 5,                  // Puntuación de la reseña
+  "comment": "Colección...",    // Comentario de texto
+  "created_at": ISODate("...")  // Fecha exacta de registro
+}
+
+{
+  "_id": ObjectId("..."),       // Creado automáticamente por Mongo
+  "user_id": 1,                 // ID del usuario que reporta
+  "role": "ADMIN",              // Rol asignado al reporte
+  "title": "Colección...",      // Título corto del problema
+  "description": "Estructura...",// Explicación detallada de la novedad
+  "status": "ACTIVE",           // Estado inicial ("ACTIVE" o "RESOLVED")
+  "created_at": ISODate("...")  // Fecha exacta de registro
+}

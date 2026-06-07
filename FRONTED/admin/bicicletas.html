@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Bicicletas Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Admin</a>
+  <div class="navbar-user">
+    <div class="user-chip blue"><i class="bi bi-person-gear" style="color:#2563eb;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">AD</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a href="bicicletas.html" class="active"><i class="bi bi-bicycle"></i> Bicicletas</a></li>
+      <li><a href="reservas.html"><i class="bi bi-calendar-check"></i> Reservas</a></li>
+      <li><a href="alquileres.html"><i class="bi bi-clock-history"></i> Alquileres</a></li>
+      <li><a href="reportes.html"><i class="bi bi-bar-chart"></i> Reportes</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="page-header mb-0">
+        <h1>Bicicletas</h1>
+        <p>Inventario completo y gestión de estado</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <select id="filtro-estado" class="bs-input" style="width:160px;" onchange="cargarBicicletas()">
+          <option value="">Todos los estados</option>
+          <option value="Disponible">Disponible</option>
+          <option value="Ocupada">En uso</option>
+          <option value="En mantenimiento">Mantenimiento</option>
+          <option value="Retirada">Retirada</option>
+        </select>
+        <button class="btn-primary-custom" onclick="abrirModalRegistrar()">
+          <i class="bi bi-plus-circle me-2"></i>Registrar bici
+        </button>
+      </div>
+    </div>
+    <div id="tabla-bicicletas"></div>
+  </div>
+</div>
+
+<!-- Modal cambiar estado -->
+<div class="modal fade" id="modalEstado" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-600">Cambiar estado de bicicleta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="est-bici-id">
+        <p class="fs-13 text-muted mb-3">Bicicleta: <strong id="est-bici-label"></strong></p>
+        <label class="bs-label">Nuevo estado operativo</label>
+        <select id="est-nuevo" class="bs-input">
+          <option value="Disponible">Disponible</option>
+          <option value="En mantenimiento">En mantenimiento</option>
+          <option value="Retirada">Retirada (Baja)</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-est" onclick="cambiarEstado()">Confirmar cambio</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal registrar bicicleta -->
+<div class="modal fade" id="modalRegistrar" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-600">Registrar nueva bicicleta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="bs-label">Modelo</label>
+      <input type="text" id="reg-modelo" class="bs-input" placeholder="FX3, Talon 3, MTB 29...">
+    </div>
+    <div class="col-md-6">
+      <label class="bs-label">Tipo</label>
+      <select id="reg-tipo" class="bs-input">
+        <option value="urbana">Urbana</option>
+        <option value="montana">Montaña</option>
+        <option value="electrica">Eléctrica</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="bs-label">Color</label>
+      <input type="text" id="reg-color" class="bs-input" placeholder="Rojo, Azul, Negro...">
+    </div>
+    <div class="col-md-6">
+      <label class="bs-label">ID Estación</label>
+      <input type="number" id="reg-owner" class="bs-input" placeholder="ID de la estación donde estará">
+    </div>
+    <div class="col-12">
+      <label class="bs-label">Descripción (opcional)</label>
+      <textarea id="reg-desc" class="bs-input" rows="2" placeholder="Condición, accesorios incluidos..."></textarea>
+    </div>
+  </div>
+</div>>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-registrar" onclick="registrarBici()"><i class="bi bi-plus-circle me-2"></i>Registrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal asignar mantenimiento -->
+<div class="modal fade" id="modalMantenimiento" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title fw-600">Asignar Mantenimiento</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="mant-bici-id">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="bs-label">Tipo de mantenimiento</label>
+            <select id="mant-tipo" class="bs-input">
+              <option value="Preventivo">Preventivo</option>
+              <option value="Correctivo">Correctivo</option>
+              <option value="Inspeccion">Inspección inicial</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="bs-label">ID Mecánico</label>
+            <input type="number" id="mant-mec-id" class="bs-input" placeholder="ID del mecánico asignado">
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Descripción</label>
+            <textarea id="mant-desc" class="bs-input" rows="2" placeholder="Describe el trabajo a realizar..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-mant" onclick="crearMantenimiento()"><i class="bi bi-wrench me-2"></i>Asignar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('admin');
+  if (session) { initNavbar(); cargarBicicletas(); }
+
+  async function cargarBicicletas() {
+    const cont   = document.getElementById('tabla-bicicletas');
+    const filtro = document.getElementById('filtro-estado').value;
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando bicicletas...</div>`;
+    try {
+      // ✅ el filtro correcto es "estadoOperativo", no "estado"
+      const data = await BikeAPI.listarTodas(filtro ? { estadoOperativo: filtro } : {});
+      const list = Array.isArray(data) ? data : (data.data || []);
+      if (!list.length) {
+        cont.innerHTML = emptyState('🚲', 'Sin bicicletas', 'No se encontraron bicicletas con ese filtro');
+        return;
+      }
+      cont.innerHTML = `
+        <div class="bs-table-wrapper fade-in">
+          <table class="bs-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Modelo</th>
+                <th>Tipo</th>
+                <th>Color</th>
+                <th>Estación</th>
+                <th>Estado Op.</th>
+                <th>Estado Vinc.</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(b => `
+                <tr>
+                  <td class="col-id">#${b.idBicicleta || '—'}</td>
+                  <td><span class="fw-600">${b.modelo || '—'}</span></td>
+                  <td>${b.tipo || '—'}</td>
+                  <td>${b.color || '—'}</td>
+                  <td>
+                    <span class="fs-13">${b.direccionEstacion || '—'}</span>
+                    <br><span class="fs-13 text-muted">#${b.idEstacion || '—'}</span>
+                  </td>
+                  <td>${badgeBici(b.estadoOperativo)}</td>
+                  <td><span class="bs-badge ${b.estadoVinculativo === 'Aceptada' ? 'bs-badge-activo' : 'bs-badge-pendiente'}">${b.estadoVinculativo || '—'}</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn-icon" title="Cambiar estado operativo"
+                        onclick="abrirEstado(${b.idBicicleta}, '${(b.modelo||'').replace(/'/g,'')}')">
+                        <i class="bi bi-arrow-repeat"></i>
+                      </button>
+                      <button class="btn-icon" title="Asignar mantenimiento"
+                        onclick="abrirMantenimiento(${b.idBicicleta})">
+                        <i class="bi bi-wrench" style="color:#d97706;"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    } catch(e) {
+      cont.innerHTML = errorState(e.message);
+    }
+  }
+
+  // ── Modal cambiar estado ──────────────────────────────────
+  function abrirEstado(id, label) {
+    document.getElementById('est-bici-id').value = id;
+    document.getElementById('est-bici-label').textContent = label + ' (#' + id + ')';
+    new bootstrap.Modal(document.getElementById('modalEstado')).show();
+  }
+
+  async function cambiarEstado() {
+    const id          = document.getElementById('est-bici-id').value;
+    const nuevoEstado = getVal('est-nuevo');
+    setLoading('btn-est', true);
+    try {
+      // ✅ BikeAPI.actualizarEstado ya manda { nuevoEstado } correctamente
+      await BikeAPI.actualizarEstado(id, nuevoEstado);
+      toast('Estado actualizado correctamente');
+      bootstrap.Modal.getInstance(document.getElementById('modalEstado')).hide();
+      await cargarBicicletas();
+    } catch(e) {
+      toast(e.message || 'Error al cambiar estado', 'error');
+    } finally {
+      setLoading('btn-est', false);
+    }
+  }
+
+  // ── Modal registrar bicicleta ─────────────────────────────
+  function abrirModalRegistrar() {
+    new bootstrap.Modal(document.getElementById('modalRegistrar')).show();
+  }
+
+  async function registrarBici() {
+    const color     = getVal('reg-color');
+    const modelo    = getVal('reg-modelo');
+    const tipo      = getVal('reg-tipo');
+    const idEstacion = parseInt(getVal('reg-owner')) || 0;
+    // ⚠️ el servlet solo acepta: color, modelo, tipo, idEstacion, direccionImagen
+    // Los campos marca, año, serial, precio NO existen en RegistrarBicicletaRequest
+    if (!color)  { toast('Ingresa el color', 'warning'); return; }
+    if (!modelo) { toast('Ingresa el modelo', 'warning'); return; }
+    if (!tipo)   { toast('Selecciona el tipo', 'warning'); return; }
+    if (!idEstacion) { toast('Ingresa el ID de la estación', 'warning'); return; }
+
+    const body = {
+      color,
+      modelo,
+      // ✅ tipo debe ser en minúsculas: montana | electrica | urbana
+      tipo: tipo.toLowerCase()
+        .replace('ñ', 'n')
+        .replace('é', 'e')
+        .replace('á', 'a'),
+      idEstacion,
+      descripcion: getVal('reg-desc') || null
+    };
+
+    setLoading('btn-registrar', true);
+    try {
+      await BikeAPI.registrar(body);
+      toast('Bicicleta registrada exitosamente');
+      bootstrap.Modal.getInstance(document.getElementById('modalRegistrar')).hide();
+      await cargarBicicletas();
+    } catch(e) {
+      toast(e.message || 'Error al registrar', 'error');
+    } finally {
+      setLoading('btn-registrar', false);
+    }
+  }
+
+  // ── Modal asignar mantenimiento ───────────────────────────
+  function abrirMantenimiento(biciId) {
+    document.getElementById('mant-bici-id').value = biciId;
+    new bootstrap.Modal(document.getElementById('modalMantenimiento')).show();
+  }
+
+  async function crearMantenimiento() {
+    const idBicicleta = parseInt(document.getElementById('mant-bici-id').value);
+    // ✅ el servlet espera: idBicicleta, idEmpleado, observaciones
+    // NO acepta "tipo" ni "idMecanico" — el campo es idEmpleado
+    const idEmpleado   = parseInt(getVal('mant-mec-id')) || 0;
+    const observaciones = getVal('mant-desc');
+
+    if (!idEmpleado) { toast('Ingresa el ID del mecánico', 'warning'); return; }
+
+    setLoading('btn-mant', true);
+    try {
+      await MaintenanceAPI.crear({
+        idBicicleta,
+        idEmpleado,
+        observaciones
+      });
+      toast('Mantenimiento asignado correctamente');
+      bootstrap.Modal.getInstance(document.getElementById('modalMantenimiento')).hide();
+      await cargarBicicletas();
+    } catch(e) {
+      toast(e.message || 'Error al crear mantenimiento', 'error');
+    } finally {
+      setLoading('btn-mant', false);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Gestión de Despachos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🛵</div> BikeShare Distribución</a>
+  <div class="navbar-user">
+    <div class="user-chip rose"><i class="bi bi-scooter" style="color:#e11d48;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">RP</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Panel</a></li>
+      <li><a href="entregas.html" class="active"><i class="bi bi-truck"></i> Mis Despachos</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="page-header">
+      <h1>Hojas de Ruta de Entregas</h1>
+      <p>Supervisión de despachos activos, histórico de entregas a domicilio y confirmaciones</p>
+    </div>
+
+    <!-- Active Deliveries list -->
+    <div id="cont-entregas"></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('repartidor');
+  if (session) { initNavbar(); cargarEntregas(); }
+
+  async function cargarEntregas() {
+    const cont = document.getElementById('cont-entregas');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Solicitando hoja de ruta...</div>`;
+    try {
+      // ✅ GET /api/deliveries?rider_id={id}
+      // Devuelve: { rider_id, total, deliveries: [...] }
+      // Cada entrega tiene: delivery_id, status, rider{}, client{}, destination{}, bike_id, estimated_arrival
+      const data = await DeliveryAPI.listarPorRepartidor(session.id);
+
+      // ✅ La respuesta viene envuelta: { rider_id, total, deliveries: [...] }
+      const list = data?.deliveries
+        || (Array.isArray(data) ? data : (data?.data || []));
+
+      if (!list.length) {
+        cont.innerHTML = emptyState('🛵', 'Sin entregas asignadas',
+          'No tienes domicilios activos ni histórico registrado en tu cuenta.');
+        return;
+      }
+
+      // ✅ Separar activas (PENDING, EN_CAMINO) del historial
+      const activas   = list.filter(e => e.status === 'PENDING' || e.status === 'EN_CAMINO');
+      const historial = list.filter(e => e.status !== 'PENDING' && e.status !== 'EN_CAMINO');
+
+      let html = '';
+
+      // ── Entregas activas (tarjetas visuales) ─────────────────────────────
+      if (activas.length) {
+        html += `<h6 class="section-title mb-3">Mis entregas activas (${activas.length})</h6>`;
+        html += activas.map(e => tarjetaActiva(e)).join('');
+      }
+
+      // ── Historial (tabla) ─────────────────────────────────────────────────
+      if (historial.length) {
+        html += `
+          <h6 class="section-title mt-4 mb-3">Historial de entregas</h6>
+          <div class="bs-table-wrapper fade-in">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th>Código Envío</th>
+                  <th>Dirección</th>
+                  <th>Cliente</th>
+                  <th>Bicicleta</th>
+                  <th>Actualizado</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${historial.map(e => `
+                  <tr>
+                    <td class="col-id font-mono">#${e.delivery_id || '—'}</td>
+                    <td class="fw-500">${e.destination?.address || '—'}</td>
+                    <td>${e.client?.name || 'Cliente #' + (e.client?.id || '—')}</td>
+                    <td class="col-id">${e.bike_id || '—'}</td>
+                    <td class="fs-13">${formatFechaHora(e.updated_at || e.created_at)}</td>
+                    <td>${badgeStatusEntrega(e.status)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      cont.innerHTML = `<div class="fade-in">${html}</div>`;
+
+    } catch(e) {
+      cont.innerHTML = errorState(e.message || 'No se pudo cargar la hoja de ruta.');
+    }
+  }
+
+  // ── Tarjeta de entrega activa ─────────────────────────────────────────────
+  function tarjetaActiva(e) {
+    // ✅ Campos reales: delivery_id, status, destination.address, client.name, bike_id
+    const isPending = e.status === 'PENDING';
+    const isWay     = e.status === 'EN_CAMINO';
+    const borderCol = isWay ? '#d97706' : '#10b981';
+    const bgIcon    = isWay ? '#fffbeb' : '#f0fdf4';
+    const colorIcon = isWay ? '#d97706' : '#059669';
+
+    return `
+    <div class="bs-card mb-3 fade-in" style="border-left:4px solid ${borderCol};">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div class="d-flex gap-3 align-items-start">
+          <div style="width:46px;height:46px;border-radius:12px;background:${bgIcon};
+            color:${colorIcon};display:flex;align-items:center;justify-content:center;
+            font-size:22px;flex-shrink:0;">
+            <i class="bi bi-${isWay ? 'truck' : 'clock'}"></i>
+          </div>
+          <div>
+            <p style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;margin:0;">
+              Entrega #${e.delivery_id || '—'}
+            </p>
+            <p style="font-size:13px;color:#6b7280;margin:2px 0;">
+              Bicicleta: <span class="font-mono">${e.bike_id || '—'}</span>
+            </p>
+            <p style="font-size:14px;margin:4px 0;">
+              <i class="bi bi-geo-alt" style="color:#10b981;"></i>
+              <strong>${e.destination?.address || 'Sin dirección'}</strong>
+            </p>
+            <p style="font-size:13px;color:#6b7280;margin:0;">
+              Cliente: ${e.client?.name || 'Cliente #' + (e.client?.id || '—')}
+            </p>
+            ${e.estimated_arrival ? `
+              <p style="font-size:12px;color:#6b7280;margin:4px 0;">
+                <i class="bi bi-clock"></i> Llegada estimada: ${formatFechaHora(e.estimated_arrival)}
+              </p>` : ''}
+          </div>
+        </div>
+        <div class="d-flex flex-column align-items-end gap-2">
+          ${badgeStatusEntrega(e.status)}
+          <div class="d-flex gap-2 mt-1">
+            ${isPending ? `
+              <button class="btn btn-warning btn-sm fw-600"
+                onclick="cambiarEstado('${e.delivery_id}', 'EN_CAMINO', this)">
+                <i class="bi bi-scooter me-1"></i> Iniciar ruta
+              </button>` : ''}
+            ${isWay ? `
+              <button class="btn btn-success btn-sm fw-600"
+                onclick="cambiarEstado('${e.delivery_id}', 'DELIVERED', this)">
+                <i class="bi bi-check-lg me-1"></i> Entregado
+              </button>` : ''}
+            ${isPending || isWay ? `
+              <button class="btn btn-outline-danger btn-sm"
+                onclick="cambiarEstado('${e.delivery_id}', 'CANCELLED', this)">
+                <i class="bi bi-x"></i>
+              </button>` : ''}
+          </div>
+        </div>
+      </div>
+      ${isWay ? `
+        <div class="mt-3">
+          <div style="background:#f3f4f6;border-radius:8px;height:6px;overflow:hidden;">
+            <div style="width:55%;height:100%;background:linear-gradient(90deg,#d97706,#f59e0b);
+              border-radius:8px;animation:progressAnim 2s ease-in-out infinite alternate;"></div>
+          </div>
+          <p style="font-size:12px;color:#d97706;margin-top:5px;font-weight:600;">
+            🛵 En camino al destino...
+          </p>
+        </div>` : ''}
+    </div>
+    <style>@keyframes progressAnim{from{width:40%}to{width:72%}}</style>`;
+  }
+
+  // ── Cambiar estado ────────────────────────────────────────────────────────
+  async function cambiarEstado(deliveryId, nuevoEstado, btnEl) {
+    const mensajes = {
+      'EN_CAMINO': '¿Confirmas que ya saliste hacia el destino?',
+      'DELIVERED': '¿Confirmas que la bicicleta fue entregada al cliente?',
+      'CANCELLED': '¿Seguro que deseas cancelar este domicilio?'
+    };
+    if (!confirm(mensajes[nuevoEstado] || '¿Confirmar cambio de estado?')) return;
+
+    // Deshabilitar botón mientras carga
+    if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '<span class="bs-spinner"></span>'; }
+
+    try {
+      // ✅ PUT /api/deliveries/{id}/status — body: { status: "EN_CAMINO" }
+      // El servidor hace .toUpperCase() — mandamos ya en mayúsculas
+      await DeliveryAPI.actualizarEstado(deliveryId, nuevoEstado);
+
+      const labels = { 'EN_CAMINO':'En camino', 'DELIVERED':'Entregado', 'CANCELLED':'Cancelado' };
+      toast(`Entrega actualizada: ${labels[nuevoEstado] || nuevoEstado}`);
+      await cargarEntregas(); // recargar toda la lista
+    } catch(e) {
+      toast(e.message || 'Error al actualizar estado', 'error');
+      if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = btnEl.dataset.orig || 'Acción'; }
+    }
+  }
+
+  // ── Badge de estados reales del Delivery Service ──────────────────────────
+  // ✅ Estados válidos en el servidor: PENDING, EN_CAMINO, DELIVERED, CANCELLED
+  function badgeStatusEntrega(status) {
+    const map = {
+      'PENDING':   { cls: 'bs-badge-pendiente',  label: '⏳ Pendiente' },
+      'EN_CAMINO': { cls: 'bs-badge-en-uso',     label: '🛵 En camino' },
+      'DELIVERED': { cls: 'bs-badge-completada', label: '✅ Entregado' },
+      'CANCELLED': { cls: 'bs-badge-cancelada',  label: '❌ Cancelado' }
+    };
+    const s = map[status] || { cls: 'bs-badge-pendiente', label: status || '—' };
+    return `<span class="bs-badge ${s.cls}">${s.label}</span>`;
+  }
+</script>
+</body>
+</html>

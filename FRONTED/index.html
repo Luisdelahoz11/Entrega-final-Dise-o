@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Movilidad Sostenible</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; --primary-dark: #059669;
+      --border: #e5e7eb; --muted-fg: #6b7280;
+      --gray-800: #1f2937; --gray-900: #111827;
+      --radius: 0.75rem; --radius-xl: 1.25rem; --radius-2xl: 1.5rem;
+      --shadow: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-xl: 0 25px 50px rgba(0,0,0,0.12);
+      --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    .landing-header { text-align: center; padding: 72px 24px 52px; }
+    .landing-logo {
+      width: 84px; height: 84px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px; margin: 0 auto 24px;
+      box-shadow: 0 8px 28px rgba(16,185,129,0.35);
+      animation: logoIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes logoIn { from { transform:scale(0.6); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .landing-title {
+      font-family: var(--font-display);
+      font-size: 54px; font-weight: 700; line-height: 1.1;
+      background: linear-gradient(135deg, #10b981, #047857);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .landing-sub  { font-size: 18px; color: #6b7280; margin-bottom: 6px; }
+    .landing-hint {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; color: #9ca3af;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #e5e7eb; border-radius: 20px;
+      padding: 6px 16px; margin-top: 8px;
+    }
+
+    /* ── Grid de roles ── */
+    .roles-section { padding: 0 24px 80px; }
+    .roles-label {
+      text-align: center;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #9ca3af;
+      margin-bottom: 28px;
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px; max-width: 900px; margin: 0 auto;
+    }
+    @media (max-width: 992px) { .roles-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 576px)  { .roles-grid { grid-template-columns: 1fr; } .landing-title { font-size: 38px; } }
+
+    /* ── Role card ── */
+    .role-card {
+      display: block; text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+      animation: cardIn 0.4s ease both;
+    }
+    .role-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(16,185,129,0.04));
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .role-card:hover {
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border-color: #a7f3d0;
+      transform: translateY(-5px);
+      text-decoration: none;
+    }
+    .role-card:hover::before { opacity: 1; }
+    .role-card:nth-child(1) { animation-delay: 0.05s; }
+    .role-card:nth-child(2) { animation-delay: 0.10s; }
+    .role-card:nth-child(3) { animation-delay: 0.15s; }
+    .role-card:nth-child(4) { animation-delay: 0.20s; }
+    .role-card:nth-child(5) { animation-delay: 0.25s; }
+    .role-card:nth-child(6) { animation-delay: 0.30s; }
+    @keyframes cardIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    .role-icon {
+      width: 68px; height: 68px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; margin: 0 auto 18px;
+      transition: transform var(--transition);
+    }
+    .role-card:hover .role-icon { transform: scale(1.1) rotate(-3deg); }
+
+    .role-icon.blue    { background: linear-gradient(135deg, #dbeafe, #eff6ff); color: #2563eb; }
+    .role-icon.emerald { background: linear-gradient(135deg, #d1fae5, #ecfdf5); color: #059669; }
+    .role-icon.purple  { background: linear-gradient(135deg, #ede9fe, #faf5ff); color: #7c3aed; }
+    .role-icon.amber   { background: linear-gradient(135deg, #fef3c7, #fffbeb); color: #d97706; }
+    .role-icon.orange  { background: linear-gradient(135deg, #ffedd5, #fff7ed); color: #ea580c; }
+    .role-icon.rose    { background: linear-gradient(135deg, #ffe4e6, #fff1f2); color: #e11d48; }
+
+    .role-name {
+      font-family: var(--font-display);
+      font-size: 19px; font-weight: 700;
+      color: #1f2937; margin-bottom: 6px;
+    }
+    .role-desc { font-size: 13px; color: #6b7280; margin: 0; line-height: 1.5; }
+
+    .role-arrow {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+      background: #f3f4f6; border-radius: 50%;
+      color: #9ca3af; font-size: 13px;
+      margin-top: 14px;
+      transition: all var(--transition);
+    }
+    .role-card:hover .role-arrow {
+      background: #d1fae5; color: #059669;
+      transform: translateX(3px);
+    }
+
+    /* ── Footer ── */
+    .landing-footer {
+      text-align: center; padding: 0 24px 40px;
+      font-size: 13px; color: #9ca3af;
+    }
+    .landing-footer a { color: #10b981; text-decoration: none; }
+
+    /* ── Banner de sesión activa ── */
+    .session-banner {
+      display: none; margin: 0 auto 28px; max-width: 900px;
+      padding: 14px 20px;
+      background: #ecfdf5; border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      font-size: 14px; color: #047857;
+      align-items: center; gap: 12px;
+    }
+    .session-banner.visible { display: flex; }
+    .session-banner a { color: #059669; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────────────────────── -->
+<div class="landing-header">
+  <div class="landing-logo">🚲</div>
+  <h1 class="landing-title">BikeShare</h1>
+  <p class="landing-sub">Movilidad sostenible al alcance de todos</p>
+  <span class="landing-hint">
+    <i class="bi bi-cursor-fill" style="color:#10b981;font-size:13px;"></i>
+    Selecciona tu tipo de usuario para continuar
+  </span>
+</div>
+
+<!-- ── Roles ─────────────────────────────────────────────────────── -->
+<div class="roles-section">
+
+  <!-- Banner sesión activa -->
+  <div class="session-banner" id="session-banner">
+    <i class="bi bi-check-circle-fill" style="font-size:18px;flex-shrink:0;"></i>
+    <span>Tienes una sesión activa. <a href="#" id="session-link">Ir a tu panel →</a>
+      &nbsp;·&nbsp; <a href="#" onclick="clearSession();location.reload();" style="color:#ef4444;">Cerrar sesión</a>
+    </span>
+  </div>
+
+  <p class="roles-label">¿Quién eres?</p>
+
+  <div class="roles-grid">
+
+    <!-- Administrador -->
+    <a href="auth/login.html?rol=admin" class="role-card">
+      <div class="role-icon blue"><i class="bi bi-person-gear"></i></div>
+      <p class="role-name">Administrador</p>
+      <p class="role-desc">Gestión de operaciones, bicicletas, reportes y usuarios del sistema</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+    <!-- Cliente -->
+    <a href="auth/login.html?rol=cliente" class="role-card">
+      <div class="role-icon emerald"><i class="bi bi-person"></i></div>
+      <p class="role-name">Cliente</p>
+      <p class="role-desc">Alquila y reserva bicicletas, solicita domicilios y gestiona tus viajes</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+    <!-- Arrendador -->
+    <a href="auth/login.html?rol=arrendador" class="role-card">
+      <div class="role-icon purple"><i class="bi bi-people"></i></div>
+      <p class="role-name">Arrendador</p>
+      <p class="role-desc">Administra tu flota de bicicletas y gestiona tus registros</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+    <!-- Mecánico -->
+    <a href="auth/login.html?rol=mecanico" class="role-card">
+      <div class="role-icon amber"><i class="bi bi-wrench-adjustable"></i></div>
+      <p class="role-name">Mecánico</p>
+      <p class="role-desc">Órdenes de mantenimiento, inspección y taller de bicicletas</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+    <!-- Almacén -->
+    <a href="auth/login.html?rol=almacen" class="role-card">
+      <div class="role-icon orange"><i class="bi bi-box-seam"></i></div>
+      <p class="role-name">Almacén</p>
+      <p class="role-desc">Inventario de repuestos, control de stock y alertas de escasez</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+    <!-- Repartidor -->
+    <a href="auth/login.html?rol=repartidor" class="role-card">
+      <div class="role-icon rose"><i class="bi bi-scooter"></i></div>
+      <p class="role-name">Repartidor</p>
+      <p class="role-desc">Gestión de entregas a domicilio y seguimiento de despachos</p>
+      <span class="role-arrow"><i class="bi bi-arrow-right"></i></span>
+    </a>
+
+  </div>
+</div>
+
+<!-- ── Perfiles de prueba ─────────────────────────────────────── -->
+<div style="padding: 0 24px 60px;">
+  <div style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:28px 32px;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <span style="font-size:18px;">🧪</span>
+      <h6 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#1f2937;margin:0;">Acceso Rápido — Perfiles de Prueba</h6>
+      <span style="font-size:11px;font-weight:600;background:#fef3c7;color:#d97706;padding:2px 10px;border-radius:20px;letter-spacing:0.05em;">SANDBOX</span>
+    </div>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:20px;">Simula cualquier rol con un clic. No requiere credenciales — solo para demostración y pruebas del sistema.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+
+      <button onclick="simular('1','Administrador General','admin')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #bfdbfe;background:#eff6ff;color:#2563eb;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#dbeafe';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#eff6ff';this.style.transform=''">
+        <i class="bi bi-person-gear"></i> Administrador
+      </button>
+
+      <button onclick="simular('101','Juan Pérez','cliente')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #a7f3d0;background:#ecfdf5;color:#059669;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#d1fae5';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#ecfdf5';this.style.transform=''">
+        <i class="bi bi-person"></i> Juan Pérez (Cliente)
+      </button>
+
+      <button onclick="simular('201','Socio Alquileres S.A.','arrendador')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #ddd6fe;background:#faf5ff;color:#7c3aed;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#ede9fe';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#faf5ff';this.style.transform=''">
+        <i class="bi bi-people"></i> Socio Alquileres (Arrendador)
+      </button>
+
+      <button onclick="simular('301','Gómez Taller','mecanico')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #fde68a;background:#fffbeb;color:#d97706;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#fef3c7';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#fffbeb';this.style.transform=''">
+        <i class="bi bi-wrench-adjustable"></i> Gómez Taller (Mecánico)
+      </button>
+
+      <button onclick="simular('401','Bodega Principal','almacen')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #fed7aa;background:#fff7ed;color:#ea580c;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#ffedd5';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#fff7ed';this.style.transform=''">
+        <i class="bi bi-box-seam"></i> Bodega Principal (Almacén)
+      </button>
+
+      <button onclick="simular('501','Carlos Courier','repartidor')"
+        style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1.5px solid #fecdd3;background:#fff1f2;color:#e11d48;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;font-family:'Inter',sans-serif;"
+        onmouseover="this.style.background='#ffe4e6';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#fff1f2';this.style.transform=''">
+        <i class="bi bi-scooter"></i> Carlos Courier (Repartidor)
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────────── -->
+<div class="landing-footer">
+  BikeShare © 2026 · <a href="#">Universidad Autónoma del Caribe</a> · Proyecto de Microservicios
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Sesión (sin depender de utils.js en la raíz aún)
+  function getSession() {
+    return {
+      id:     localStorage.getItem('userId'),
+      nombre: localStorage.getItem('userName'),
+      rol:    localStorage.getItem('userRol'),
+      token:  localStorage.getItem('authToken')
+    };
+  }
+  function clearSession() {
+    ['userId','userName','userEmail','userRol','authToken'].forEach(k => localStorage.removeItem(k));
+  }
+
+  const RUTAS = {
+    admin:      'admin/dashboard.html',
+    cliente:    'cliente/dashboard.html',
+    arrendador: 'arrendador/dashboard.html',
+    mecanico:   'mecanico/dashboard.html',
+    almacen:    'almacen/dashboard.html',
+    repartidor: 'repartidor/dashboard.html'
+  };
+
+  // Si ya hay sesión activa, mostrar banner (NO redirigir automático — el usuario eligió venir aquí)
+  const s = getSession();
+  if (s.rol && RUTAS[s.rol]) {
+    const banner = document.getElementById('session-banner');
+    const link   = document.getElementById('session-link');
+    banner.classList.add('visible');
+    link.href = RUTAS[s.rol];
+    link.textContent = `Ir a tu panel (${s.nombre || s.rol}) →`;
+  }
+
+  function setSession(id, nombre, email, rol, token) {
+  localStorage.setItem('userId',    id);
+  localStorage.setItem('userName',  nombre);
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userRol',   rol);
+  localStorage.setItem('authToken', token);
+}
+
+function simular(id, nombre, rol) {
+  setSession(id, nombre, `${rol}@bikeshare.com`, rol, `TEST-TOKEN-${id}`);
+  window.location.href = RUTAS[rol];
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   auth.txt
+│   nb-configuration.xml
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───auth
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       UserLoginRequestDto.java
+│   │   │       │       UserRegisterRequestDto.java
+│   │   │       │       UserResponseDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       User.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       AuthServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       UserDao.java
+│   │   │       │       UserDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       AuthService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               JwtUtil.java
+│   │   │               UserServiceClient.java
+│   │   │               
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   auth-1.0-SNAPSHOT.war
+    │   
+    ├───auth-1.0-SNAPSHOT
+    │   │   index.html
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───auth
+    │       │   │   ├───config
+    │       │   │   │       DatabaseConfig.class
+    │       │   │   │       
+    │       │   │   ├───dto
+    │       │   │   │       UserLoginRequestDto.class
+    │       │   │   │       UserRegisterRequestDto.class
+    │       │   │   │       UserResponseDto.class
+    │       │   │   │       
+    │       │   │   ├───exception
+    │       │   │   │       ApiException.class
+    │       │   │   │       
+    │       │   │   ├───factory
+    │       │   │   │       DaoFactory.class
+    │       │   │   │       
+    │       │   │   ├───model
+    │       │   │   │       User.class
+    │       │   │   │       
+    │       │   │   ├───presentation
+    │       │   │   │       AuthServlet.class
+    │       │   │   │       
+    │       │   │   ├───repository
+    │       │   │   │       UserDao.class
+    │       │   │   │       UserDaoImpl.class
+    │       │   │   │       
+    │       │   │   ├───service
+    │       │   │   │       AuthService.class
+    │       │   │   │       
+    │       │   │   └───util
+    │       │   │           JsonUtil.class
+    │       │   │           JwtUtil.class
+    │       │   │           UserServiceClient$UserProfilePayload.class
+    │       │   │           UserServiceClient.class
+    │       │   │           
+    │       │   └───META-INF
+    │       │           persistence.xml
+    │       │           
+    │       └───lib
+    │               checker-qual-3.49.3.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               jackson-annotations-2.12.7.jar
+    │               jackson-core-2.12.7.jar
+    │               jackson-databind-2.12.7.1.jar
+    │               jjwt-api-0.12.6.jar
+    │               jjwt-impl-0.12.6.jar
+    │               jjwt-jackson-0.12.6.jar
+    │               postgresql-42.7.7.jar
+    │               
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───auth
+    │   │   ├───config
+    │   │   │       DatabaseConfig.class
+    │   │   │       
+    │   │   ├───dto
+    │   │   │       UserLoginRequestDto.class
+    │   │   │       UserRegisterRequestDto.class
+    │   │   │       UserResponseDto.class
+    │   │   │       
+    │   │   ├───exception
+    │   │   │       ApiException.class
+    │   │   │       
+    │   │   ├───factory
+    │   │   │       DaoFactory.class
+    │   │   │       
+    │   │   ├───model
+    │   │   │       User.class
+    │   │   │       
+    │   │   ├───presentation
+    │   │   │       AuthServlet.class
+    │   │   │       
+    │   │   ├───repository
+    │   │   │       UserDao.class
+    │   │   │       UserDaoImpl.class
+    │   │   │       
+    │   │   ├───service
+    │   │   │       AuthService.class
+    │   │   │       
+    │   │   └───util
+    │   │           JsonUtil.class
+    │   │           JwtUtil.class
+    │   │           UserServiceClient$UserProfilePayload.class
+    │   │           UserServiceClient.class
+    │   │           
+    │   └───META-INF
+    │           persistence.xml
+    │           
+    ├───endorsed
+    │       jakarta.jakartaee-api-10.0.0.jar
+    │       
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    └───test-classes

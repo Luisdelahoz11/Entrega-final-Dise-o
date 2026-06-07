@@ -1,0 +1,1669 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   conectar_mongo.sh
+│   nb-configuration.xml
+│   notification.txt
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   ├───model
+│   │   │   │       Alert.java
+│   │   │   │       Notification.java
+│   │   │   │       
+│   │   │   ├───repository
+│   │   │   │       AlertRepository.java
+│   │   │   │       NotificationRepository.java
+│   │   │   │       
+│   │   │   ├───service
+│   │   │   │       AlertService.java
+│   │   │   │       NotificationService.java
+│   │   │   │       
+│   │   │   ├───servlet
+│   │   │   │       AlertServlet.java
+│   │   │   │       NotificationServlet.java
+│   │   │   │       
+│   │   │   └───util
+│   │   │           DatabaseConnection.java
+│   │   │           HttpUtil.java
+│   │   │           JsonUtil.java
+│   │   │           JwtUtil.java
+│   │   │           
+│   │   ├───resources
+│   │   │       config.properties
+│   │   │       
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   notification-servicew-1.0-SNAPSHOT.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───model
+    │   │       Alert.class
+    │   │       Notification.class
+    │   │       
+    │   ├───repository
+    │   │       AlertRepository.class
+    │   │       NotificationRepository.class
+    │   │       
+    │   ├───service
+    │   │       AlertService.class
+    │   │       NotificationService.class
+    │   │       
+    │   ├───servlet
+    │   │       AlertServlet.class
+    │   │       NotificationServlet.class
+    │   │       
+    │   └───util
+    │           DatabaseConnection.class
+    │           HttpUtil.class
+    │           JsonUtil.class
+    │           JwtUtil.class
+    │           
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    ├───notification-servicew-1.0-SNAPSHOT
+    │   │   index.html
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───model
+    │       │   │       Alert.class
+    │       │   │       Notification.class
+    │       │   │       
+    │       │   ├───repository
+    │       │   │       AlertRepository.class
+    │       │   │       NotificationRepository.class
+    │       │   │       
+    │       │   ├───service
+    │       │   │       AlertService.class
+    │       │   │       NotificationService.class
+    │       │   │       
+    │       │   ├───servlet
+    │       │   │       AlertServlet.class
+    │       │   │       NotificationServlet.class
+    │       │   │       
+    │       │   └───util
+    │       │           DatabaseConnection.class
+    │       │           HttpUtil.class
+    │       │           JsonUtil.class
+    │       │           JwtUtil.class
+    │       │           
+    │       └───lib
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               postgresql-42.7.11.jar
+    │               
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Alert.java
+==================================================
+
+package model;
+
+public class Alert {
+
+    private long id;
+    private String title;
+    private String message;
+    private String type;
+    private String status;
+    private String createdAt;
+
+    public Alert(){}
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Notification.java
+==================================================
+
+package model;
+
+public class Notification {
+
+    private long id;
+    private String event;
+    private String recipient;
+    private String channel;
+    private String message;
+    private String status;
+    private String createdAt;
+
+    public Notification(){}
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getEvent() {
+        return event;
+    }
+
+    public void setEvent(String event) {
+        this.event = event;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
+
+    public void setRecipient(String recipient) {
+        this.recipient = recipient;
+    }
+
+    public String getChannel() {
+        return channel;
+    }
+
+    public void setChannel(String channel) {
+        this.channel = channel;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\repository\AlertRepository.java
+==================================================
+
+package repository;
+
+import model.Alert;
+import util.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AlertRepository {
+
+    public long save(
+            String title,
+            String message,
+            String type,
+            String status
+    ) throws Exception {
+
+        String sql =
+                "INSERT INTO alerts(title,message,type,status,created_at) " +
+                "VALUES(?,?,?,?,NOW())";
+
+        try(
+                Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(
+                        sql,
+                        Statement.RETURN_GENERATED_KEYS
+                )
+        ){
+
+            ps.setString(1,title);
+            ps.setString(2,message);
+            ps.setString(3,type);
+            ps.setString(4,status);
+
+            ps.executeUpdate();
+
+            ResultSet rs = ps.getGeneratedKeys();
+
+            if(rs.next()){
+                return rs.getLong(1);
+            }
+
+            return -1;
+        }
+    }
+
+    public List<Alert> findAll() throws Exception{
+
+        List<Alert> list = new ArrayList<>();
+
+        String sql =
+                "SELECT * FROM alerts ORDER BY created_at DESC";
+
+        try(
+                Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)
+        ){
+
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+                list.add(mapRow(rs));
+            }
+        }
+
+        return list;
+    }
+
+    private Alert mapRow(ResultSet rs)
+            throws SQLException {
+
+        Alert a = new Alert();
+
+        a.setId(rs.getLong("id"));
+        a.setTitle(rs.getString("title"));
+        a.setMessage(rs.getString("message"));
+        a.setType(rs.getString("type"));
+        a.setStatus(rs.getString("status"));
+        a.setCreatedAt(rs.getString("created_at"));
+
+        return a;
+    }
+    
+    public boolean resolveAlert(long id)
+        throws Exception {
+
+    String sql =
+            "UPDATE alerts " +
+            "SET status='RESOLVED' " +
+            "WHERE id=?";
+
+    try(
+            Connection conn =
+                    DatabaseConnection.getConnection();
+
+            PreparedStatement ps =
+                    conn.prepareStatement(sql)
+    ){
+
+        ps.setLong(1,id);
+
+        return ps.executeUpdate() > 0;
+    }
+}
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\repository\NotificationRepository.java
+==================================================
+
+package repository;
+
+import model.Notification;
+import util.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class NotificationRepository {
+
+    public long save(
+        String event,
+        String recipient,
+        String channel,
+        String message,
+        String status
+) throws Exception {
+
+    String sql =
+            "INSERT INTO notifications " +
+            "(event,recipient,channel,message,status,created_at) " +
+            "VALUES(?,?,?,?,?,NOW())";
+
+    try(
+            Connection conn =
+                    DatabaseConnection.getConnection();
+
+            PreparedStatement ps =
+                    conn.prepareStatement(
+                            sql,
+                            Statement.RETURN_GENERATED_KEYS
+                    )
+    ){
+
+        ps.setString(1,event);
+        ps.setString(2,recipient);
+        ps.setString(3,channel);
+        ps.setString(4,message);
+        ps.setString(5,status);
+
+        ps.executeUpdate();
+
+        ResultSet rs =
+                ps.getGeneratedKeys();
+
+        if(rs.next()){
+
+            return rs.getLong(1);
+        }
+
+        return -1;
+    }
+}
+
+    public List<Notification> findAll() throws Exception{
+
+        List<Notification> list = new ArrayList<>();
+
+        String sql =
+        "SELECT * FROM notifications ORDER BY created_at DESC";
+
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)){
+
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+                list.add(mapRow(rs));
+            }
+        }
+
+        return list;
+    }
+
+    private Notification mapRow(ResultSet rs)throws SQLException{
+
+        Notification n = new Notification();
+
+        n.setId(rs.getLong("id"));
+        n.setEvent(rs.getString("event"));
+        n.setRecipient(rs.getString("recipient"));
+        n.setChannel(rs.getString("channel"));
+        n.setMessage(rs.getString("message"));
+        n.setStatus(rs.getString("status"));
+        n.setCreatedAt(rs.getString("created_at"));
+
+        return n;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\AlertService.java
+==================================================
+
+package service;
+
+import model.Alert;
+import repository.AlertRepository;
+
+import java.util.List;
+
+public class AlertService {
+
+    private final AlertRepository repo =
+            new AlertRepository();
+
+    public long createAlert(
+            String title,
+            String message,
+            String type
+    ) throws Exception {
+
+        return repo.save(
+                title,
+                message,
+                type,
+                "ACTIVE"
+        );
+    }
+
+    public List<Alert> getAll()
+            throws Exception {
+
+        return repo.findAll();
+    }
+    
+    public boolean resolveAlert(long id)
+        throws Exception {
+
+    return repo.resolveAlert(id);
+}
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\NotificationService.java
+==================================================
+
+package service;
+
+import repository.NotificationRepository;
+import java.util.List;
+import model.Notification;
+
+public class NotificationService {
+
+    private final NotificationRepository repo =
+            new NotificationRepository();
+    
+    public long sendNotification(
+            String event,
+            String recipient,
+            String channel,
+            String message
+    ) throws Exception {
+
+        return repo.save(
+                event,
+                recipient,
+                channel,
+                message,
+                "SENT"
+        );
+    }
+    public List<Notification> getAll()
+        throws Exception {
+
+    return repo.findAll();
+}
+              
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\servlet\AlertServlet.java
+==================================================
+
+package servlet;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import service.AlertService;
+import util.JsonUtil;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+@WebServlet("/api/alerts/*")
+public class AlertServlet extends HttpServlet {
+
+    private final AlertService service =
+            new AlertService();
+
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+
+            String json =
+                    JsonUtil.listAlertsToJson(
+                            service.getAll()
+                    );
+
+            response.setStatus(200);
+
+            PrintWriter out =
+                    response.getWriter();
+
+            out.print(json);
+
+        } catch (Exception e) {
+
+            response.setStatus(500);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Error interno"
+                    )
+            );
+        }
+    }
+
+    @Override
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+	response.setHeader("Access-Control-Allow-Origin", "*");
+        String path =
+                request.getPathInfo();
+
+        if (path == null ||
+            !path.equals("/create")) {
+
+            response.setStatus(404);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Ruta no encontrada"
+                    )
+            );
+
+            return;
+        }
+
+        try {
+
+            String body =
+                    request.getReader()
+                           .lines()
+                           .reduce(
+                                   "",
+                                   String::concat
+                           );
+
+            String title =
+                    JsonUtil.extractString(
+                            body,
+                            "title"
+                    );
+
+            String message =
+                    JsonUtil.extractString(
+                            body,
+                            "message"
+                    );
+
+            String type =
+                    JsonUtil.extractString(
+                            body,
+                            "type"
+                    );
+
+            if (
+                    title == null ||
+                    type == null
+            ) {
+
+                response.setStatus(400);
+
+                response.getWriter().print(
+                        JsonUtil.errorJson(
+                                "title y type son obligatorios"
+                        )
+                );
+
+                return;
+            }
+
+            service.createAlert(
+                    title,
+                    message,
+                    type
+            );
+
+            response.setStatus(201);
+
+            response.getWriter().print(
+                    JsonUtil.successJson(
+                            "Alerta creada"
+                    )
+            );
+
+        } catch (Exception e) {
+
+            response.setStatus(500);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Error interno"
+                    )
+            );
+        }
+    }
+
+    @Override
+    protected void doPut(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+ 	response.setHeader("Access-Control-Allow-Origin", "*");
+
+        try {
+
+            String path =
+                    request.getPathInfo();
+
+            if (
+                    path != null &&
+                    path.startsWith("/resolve/")
+            ) {
+
+                String[] parts =
+                        path.split("/");
+
+                long id =
+                        Long.parseLong(
+                                parts[2]
+                        );
+
+                boolean updated =
+                        service.resolveAlert(id);
+
+                if (updated) {
+
+                    response.setStatus(200);
+
+                    response.getWriter().print(
+                            JsonUtil.successJson(
+                                    "Alerta resuelta"
+                            )
+                    );
+
+                } else {
+
+                    response.setStatus(404);
+
+                    response.getWriter().print(
+                            JsonUtil.errorJson(
+                                    "Alerta no encontrada"
+                            )
+                    );
+                }
+
+                return;
+            }
+
+            response.setStatus(404);
+
+        } catch (Exception e) {
+
+            response.setStatus(500);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Error interno"
+                    )
+            );
+        }
+    }
+    @Override
+    protected void doOptions(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setHeader("Access-Control-Allow-Origin",  "*");
+        response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        response.setStatus(204);
+    }
+
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\servlet\NotificationServlet.java
+==================================================
+
+package servlet;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import service.NotificationService;
+import util.JsonUtil;
+
+import java.io.IOException;
+
+@WebServlet("/api/notifications/*")
+public class NotificationServlet extends HttpServlet {
+
+    private final NotificationService service =
+            new NotificationService();
+
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws IOException {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+
+            response.setStatus(200);
+
+            response.getWriter().print(
+                    JsonUtil.listNotificationsToJson(
+                            service.getAll()
+                    )
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            response.setStatus(500);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Error interno del servidor"
+                    )
+            );
+        }
+    }
+
+    @Override
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws IOException {
+
+        try {
+
+            String path =
+                    request.getPathInfo();
+
+            if (
+                    path == null ||
+                    !path.equals("/send")
+            ) {
+
+                response.setStatus(404);
+
+                response.getWriter().print(
+                        JsonUtil.errorJson(
+                                "Ruta no encontrada"
+                        )
+                );
+
+                return;
+            }
+
+            String body =
+                    request.getReader()
+                           .lines()
+                           .reduce(
+                                   "",
+                                   String::concat
+                           );
+
+            String event =
+                    JsonUtil.extractString(
+                            body,
+                            "event"
+                    );
+
+            String recipient =
+                    JsonUtil.extractString(
+                            body,
+                            "recipient"
+                    );
+
+            if (
+                    event == null ||
+                    event.isBlank() ||
+                    recipient == null ||
+                    recipient.isBlank()
+            ) {
+
+                response.setStatus(400);
+
+                response.getWriter().print(
+                        JsonUtil.errorJson(
+                                "event y recipient son obligatorios"
+                        )
+                );
+
+                return;
+            }
+
+            String message =
+                    JsonUtil.extractString(
+                            body,
+                            "message"
+                    );
+
+            if (message == null) {
+                message = "";
+            }
+
+            String channel =
+                    JsonUtil.extractString(
+                            body,
+                            "channel"
+                    );
+
+            if (channel == null) {
+                channel = "EMAIL";
+            }
+
+            service.sendNotification(
+                    event,
+                    recipient,
+                    channel,
+                    message
+            );
+
+            response.setStatus(201);
+
+            response.getWriter().print(
+                    JsonUtil.successJson(
+                            "Notificación enviada"
+                    )
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            response.setStatus(500);
+
+            response.getWriter().print(
+                    JsonUtil.errorJson(
+                            "Error interno del servidor"
+                    )
+            );
+        }
+    }
+
+    @Override
+    protected void doOptions(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws IOException {
+
+        response.setHeader(
+                "Access-Control-Allow-Origin",
+                "*"
+        );
+
+        response.setHeader(
+                "Access-Control-Allow-Headers",
+                "Authorization, Content-Type"
+        );
+
+        response.setHeader(
+                "Access-Control-Allow-Methods",
+                "GET,POST,PUT,DELETE,OPTIONS"
+        );
+
+        response.setStatus(
+                HttpServletResponse.SC_NO_CONTENT
+        );
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\DatabaseConnection.java
+==================================================
+
+package util;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+public class DatabaseConnection {
+
+    private static final Properties props = new Properties();
+
+    static {
+
+    try {
+
+        InputStream input =
+                DatabaseConnection.class
+                        .getClassLoader()
+                        .getResourceAsStream(
+                                "config.properties"
+                        );
+
+        if(input == null){
+
+            throw new RuntimeException(
+                    "No se encontró config.properties"
+            );
+        }
+
+        props.load(input);
+
+        Class.forName("org.postgresql.Driver");
+
+
+    }catch(Exception e){
+
+        throw new RuntimeException(
+                "Error cargando configuración",
+                e
+        );
+    }
+}
+
+    public static Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password")
+        );
+    }
+
+    public static String getProperty(String key, String defaultValue) {
+        return props.getProperty(key, defaultValue);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\HttpUtil.java
+==================================================
+
+package util;
+
+import com.sun.net.httpserver.HttpExchange;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+
+public class HttpUtil {
+
+    public static String readBody(HttpExchange exchange) throws IOException {
+        return new String(
+            exchange.getRequestBody().readAllBytes(),
+            StandardCharsets.UTF_8
+        );
+    }
+
+    public static String extractPathId(HttpExchange exchange) {
+        String[] parts = exchange.getRequestURI().getPath().split("/");
+        return parts[parts.length - 1];
+    }
+
+    public static String getQueryParam(HttpExchange exchange, String param) {
+        String query = exchange.getRequestURI().getQuery();
+        if (query == null) return null;
+        for (String pair : query.split("&")) {
+            String[] kv = pair.split("=");
+            if (kv.length == 2 && kv[0].equals(param)) return kv[1];
+        }
+        return null;
+    }
+
+    public static void sendResponse(
+        HttpExchange exchange, int status, String json
+    ) throws IOException {
+        byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "application/json;charset=UTF-8");
+        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    public static void sendEmpty(HttpExchange exchange, int status) throws IOException {
+        exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+        exchange.sendResponseHeaders(status, -1);
+        exchange.getResponseBody().close();
+    }
+
+    public static boolean isAuthorized(HttpExchange exchange) {
+        String auth = exchange.getRequestHeaders().getFirst("Authorization");
+        if (auth == null || !auth.startsWith("Bearer ")) return false;
+        return JwtUtil.isValid(auth.substring(7));
+    }
+
+    public static String extractRole(HttpExchange exchange) {
+        String auth = exchange.getRequestHeaders().getFirst("Authorization");
+        if (auth == null || !auth.startsWith("Bearer ")) return null;
+        return JwtUtil.extractRole(auth.substring(7));
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\JsonUtil.java
+==================================================
+
+package util;
+
+import java.util.List;
+import model.Notification;
+import model.Alert;
+
+public class JsonUtil {
+
+    // ==========================
+    // SERIALIZAR NOTIFICATION
+    // ==========================
+
+    public static String toJson(Notification n) {
+
+        return "{"
+                + "\"id\":" + n.getId() + ","
+                + "\"event\":\"" + n.getEvent() + "\","
+                + "\"recipient\":\"" + n.getRecipient() + "\","
+                + "\"channel\":\"" + n.getChannel() + "\","
+                + "\"message\":\"" + n.getMessage() + "\","
+                + "\"status\":\"" + n.getStatus() + "\","
+                + "\"createdAt\":\"" + n.getCreatedAt() + "\""
+                + "}";
+    }
+
+    // ==========================
+    // SERIALIZAR ALERT
+    // ==========================
+
+    public static String toJson(Alert a) {
+
+        return "{"
+                + "\"id\":" + a.getId() + ","
+                + "\"title\":\"" + a.getTitle() + "\","
+                + "\"message\":\"" + a.getMessage() + "\","
+                + "\"type\":\"" + a.getType() + "\","
+                + "\"status\":\"" + a.getStatus() + "\","
+                + "\"createdAt\":\"" + a.getCreatedAt() + "\""
+                + "}";
+    }
+
+    // ==========================
+    // LISTA DE NOTIFICACIONES
+    // ==========================
+
+    public static String listNotificationsToJson(
+            List<Notification> list) {
+
+        StringBuilder sb = new StringBuilder("[");
+
+        for (int i = 0; i < list.size(); i++) {
+
+            sb.append(toJson(list.get(i)));
+
+            if (i < list.size() - 1) {
+                sb.append(",");
+            }
+        }
+
+        sb.append("]");
+
+        return sb.toString();
+    }
+
+    // ==========================
+    // LISTA DE ALERTAS
+    // ==========================
+
+    public static String listAlertsToJson(
+            List<Alert> list) {
+
+        StringBuilder sb = new StringBuilder("[");
+
+        for (int i = 0; i < list.size(); i++) {
+
+            sb.append(toJson(list.get(i)));
+
+            if (i < list.size() - 1) {
+                sb.append(",");
+            }
+        }
+
+        sb.append("]");
+
+        return sb.toString();
+    }
+
+    // ==========================
+    // EXTRACT STRING
+    // ==========================
+
+    public static String extractString(String json, String key) {
+    // Antes: busca solo "key":"
+    String search = "\"" + key + "\":\"";
+        // Después: busca "key" : " tolerando espacios opcionales
+
+    
+    // Y usar regex en vez de indexOf:
+    java.util.regex.Pattern p = java.util.regex.Pattern.compile(
+        "\"" + key + "\"\\s*:\\s*\"(.*?)\"");
+    java.util.regex.Matcher m = p.matcher(json);
+    if (!m.find()) return null;
+    return m.group(1);
+}
+
+    // ==========================
+    // EXTRACT LONG
+    // ==========================
+
+    public static Long extractLong(
+            String json,
+            String key) {
+
+        String search = "\"" + key + "\":";
+
+        int start = json.indexOf(search);
+
+        if (start == -1) {
+            return null;
+        }
+
+        start += search.length();
+
+        int end = start;
+
+        while (end < json.length()
+                && Character.isDigit(json.charAt(end))) {
+
+            end++;
+        }
+
+        return Long.parseLong(
+                json.substring(start, end)
+        );
+    }
+
+    // ==========================
+    // RESPUESTAS
+    // ==========================
+
+    public static String errorJson(
+            String message) {
+
+        return "{\"error\":\""
+                + message
+                + "\"}";
+    }
+
+    public static String successJson(
+            String message) {
+
+        return "{\"message\":\""
+                + message
+                + "\"}";
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\util\JwtUtil.java
+==================================================
+
+package util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/notification_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/notification-servicew"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/notification_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=notification-servicew
+groupId=com.mycompany
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\notification-servicew-1.0-SNAPSHOT\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/notification-servicew"/>
+
+
+==================================================
+ ARCHIVO: .\target\notification-servicew-1.0-SNAPSHOT\WEB-INF\classes\config.properties
+==================================================
+
+db.url=jdbc:postgresql://localhost:5432/notification_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\notification-servicew-1.0-SNAPSHOT\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\notification-servicew-1.0-SNAPSHOT\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.mycompany</groupId>
+    <artifactId>notification-servicew</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <packaging>war</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jakartaee>10.0.0</jakartaee>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>${jakartaee}</version>
+            <scope>provided</scope>
+        </dependency>
+        
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+
+       
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.11</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

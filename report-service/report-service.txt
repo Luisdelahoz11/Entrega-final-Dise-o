@@ -1,0 +1,1258 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   nb-configuration.xml
+│   pom.xml
+│   report-service.txt
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───report
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       ReportResponseDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       DateRangeParams.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       ReportServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       ReportDao.java
+│   │   │       │       ReportDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       ReportService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               JwtUtil.java
+│   │   │               ServiceClient.java
+│   │   │               
+│   │   ├───resources
+│   │   │       config.properties
+│   │   │       schema.sql
+│   │   │       
+│   │   └───webapp
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   report-service.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   schema.sql
+    │   │   
+    │   └───report
+    │       ├───config
+    │       │       DatabaseConfig.class
+    │       │       
+    │       ├───dto
+    │       │       ReportResponseDto.class
+    │       │       
+    │       ├───exception
+    │       │       ApiException.class
+    │       │       
+    │       ├───factory
+    │       │       DaoFactory.class
+    │       │       
+    │       ├───model
+    │       │       DateRangeParams.class
+    │       │       
+    │       ├───presentation
+    │       │       ReportServlet.class
+    │       │       
+    │       ├───repository
+    │       │       ReportDao.class
+    │       │       ReportDaoImpl.class
+    │       │       
+    │       ├───service
+    │       │       ReportService$ReportSupplier.class
+    │       │       ReportService.class
+    │       │       
+    │       └───util
+    │               JsonUtil.class
+    │               JwtUtil.class
+    │               ServiceClient$1.class
+    │               ServiceClient$2.class
+    │               ServiceClient$3.class
+    │               ServiceClient.class
+    │               
+    ├───generated-sources
+    │   └───annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   inputFiles.lst
+    │                   
+    ├───report-service
+    │   │   Tomcat.dpf
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   schema.sql
+    │       │   │   
+    │       │   └───report
+    │       │       ├───config
+    │       │       │       DatabaseConfig.class
+    │       │       │       
+    │       │       ├───dto
+    │       │       │       ReportResponseDto.class
+    │       │       │       
+    │       │       ├───exception
+    │       │       │       ApiException.class
+    │       │       │       
+    │       │       ├───factory
+    │       │       │       DaoFactory.class
+    │       │       │       
+    │       │       ├───model
+    │       │       │       DateRangeParams.class
+    │       │       │       
+    │       │       ├───presentation
+    │       │       │       ReportServlet.class
+    │       │       │       
+    │       │       ├───repository
+    │       │       │       ReportDao.class
+    │       │       │       ReportDaoImpl.class
+    │       │       │       
+    │       │       ├───service
+    │       │       │       ReportService$ReportSupplier.class
+    │       │       │       ReportService.class
+    │       │       │       
+    │       │       └───util
+    │       │               JsonUtil.class
+    │       │               JwtUtil.class
+    │       │               ServiceClient$1.class
+    │       │               ServiceClient$2.class
+    │       │               ServiceClient$3.class
+    │       │               ServiceClient.class
+    │       │               
+    │       └───lib
+    │               checker-qual-3.42.0.jar
+    │               gson-2.10.1.jar
+    │               postgresql-42.7.3.jar
+    │               
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\config\DatabaseConfig.java
+==================================================
+
+package report.config;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+public class DatabaseConfig {
+
+    private static DatabaseConfig instance;
+    private Properties props;
+
+    private DatabaseConfig() {
+        props = new Properties();
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if (input == null) {
+                props.setProperty("db.url", "jdbc:postgresql://localhost:5432/report_db");
+                props.setProperty("db.user", "duban");
+                props.setProperty("db.password", "DubanPro123!");
+            } else {
+                props.load(input);
+            }
+            Class.forName("org.postgresql.Driver");
+        } catch (Exception e) {
+            throw new RuntimeException("Error cargando configuración de reportes", e);
+        }
+    }
+
+    public static synchronized DatabaseConfig getInstance() {
+        if (instance == null) instance = new DatabaseConfig();
+        return instance;
+    }
+
+    public Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password"));
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\dto\ReportResponseDto.java
+==================================================
+
+package report.dto;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * DTO de respuesta estándar para todos los reportes.
+ * Garantiza un sobre (envelope) JSON uniforme en toda la API.
+ */
+public class ReportResponseDto {
+    private final String report;
+    private final Map<String, String> period;
+    private final Object data;
+    private final String generated_at;
+
+    public ReportResponseDto(String reportName, String from, String to, Object data) {
+        this.report = reportName;
+        this.period = Map.of("from", from, "to", to);
+        this.data = data;
+        this.generated_at = Instant.now().toString();
+    }
+
+    /** Convierte a Map para serialización JSON compatible con la capa de presentación. */
+    public Map<String, Object> toMap() {
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("report", report);
+        map.put("period", period);
+        map.put("data", data);
+        map.put("generated_at", generated_at);
+        return map;
+    }
+
+    public String getReport() { return report; }
+    public Map<String, String> getPeriod() { return period; }
+    public Object getData() { return data; }
+    public String getGenerated_at() { return generated_at; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\exception\ApiException.java
+==================================================
+
+package report.exception;
+
+public class ApiException extends RuntimeException {
+    private final int httpStatus;
+
+    public ApiException(int httpStatus, String message) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() { return httpStatus; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\factory\DaoFactory.java
+==================================================
+
+package report.factory;
+
+import report.repository.ReportDao;
+import report.repository.ReportDaoImpl;
+
+/**
+ * Patrón Factory: centraliza la creación de DAOs desacoplando la capa de servicio
+ * de las implementaciones concretas de persistencia.
+ */
+public class DaoFactory {
+    private static final ReportDao reportDao = new ReportDaoImpl();
+
+    public static ReportDao getReportDao() {
+        return reportDao;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\model\DateRangeParams.java
+==================================================
+
+package report.model;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
+/**
+ * Encapsula el rango de fechas recibido via query params ?from=&to=
+ */
+public class DateRangeParams {
+
+    public final String from;
+    public final String to;
+
+    private DateRangeParams(String from, String to) {
+        this.from = from;
+        this.to = to;
+    }
+
+    public static DateRangeParams parse(String fromParam, String toParam) {
+        String from, to;
+        try {
+            from = (fromParam != null && !fromParam.isBlank())
+                    ? LocalDate.parse(fromParam).toString()
+                    : LocalDate.now().minusMonths(1).toString();
+            to = (toParam != null && !toParam.isBlank())
+                    ? LocalDate.parse(toParam).toString()
+                    : LocalDate.now().toString();
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Formato de fecha inválido. Use YYYY-MM-DD");
+        }
+        if (LocalDate.parse(from).isAfter(LocalDate.parse(to))) {
+            throw new IllegalArgumentException("'from' no puede ser posterior a 'to'");
+        }
+        return new DateRangeParams(from, to);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\presentation\ReportServlet.java
+==================================================
+
+package report.presentation;
+
+import report.exception.ApiException;
+import report.model.DateRangeParams;
+import report.service.ReportService;
+import report.util.JsonUtil;
+import report.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.util.Map;
+
+@WebServlet(name = "ReportServlet", urlPatterns = "/api/reports/*")
+public class ReportServlet extends HttpServlet {
+
+    private ReportService reportService;
+
+    @Override
+    public void init() throws ServletException {
+        this.reportService = new ReportService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        // CORRECCIÓN 1: Usar setupHeaders
+        setupHeaders(resp);
+
+        // Validar Token
+        if (!isAuthorized(req, resp)) return;
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            JsonUtil.writeError(resp, 400, "Especifique un reporte: bike-demand, active-owners, etc.");
+            return;
+        }
+
+        // Obtener rango de fechas de la URL (?from=YYYY-MM-DD&to=YYYY-MM-DD)
+        DateRangeParams range;
+        try {
+            range = DateRangeParams.parse(req.getParameter("from"), req.getParameter("to"));
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 400, "Error en fechas: " + e.getMessage());
+            return;
+        }
+
+        String reportType = pathInfo.substring(1);
+
+        try {
+            // CORRECCIÓN 2: Usar reportService y los métodos correctos
+            Map<String, Object> result = switch (reportType) {
+                case "bike-demand"           -> reportService.getBikeDemandReport(range);
+                case "active-owners"         -> reportService.getActiveOwnersReport(range);
+                case "mechanic-productivity" -> reportService.getMechanicProductivityReport(range);
+                case "active-clients"        -> reportService.getActiveClientsReport(range);
+                case "inventory"             -> reportService.getInventoryReport(range);
+                case "reviews"               -> reportService.getReviewsReport(range);
+                default -> null;
+            };
+
+            if (result == null) {
+                JsonUtil.writeError(resp, 404, "Tipo de reporte no encontrado.");
+            } else {
+                JsonUtil.writeJson(resp, 200, result);
+            }
+
+        } catch (ApiException e) {
+            JsonUtil.writeError(resp, e.getHttpStatus(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 500, "Error interno: " + e.getMessage());
+        }
+    }
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+        resp.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+        resp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            JsonUtil.writeError(resp, 401, "Token ausente.");
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            JsonUtil.writeError(resp, 401, "Token invalido o expirado.");
+            return false;
+        }
+        return true;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\repository\ReportDao.java
+==================================================
+
+package report.repository;
+ 
+import java.util.List;
+import java.util.Map;
+ 
+/**
+ * DAO del Report Service — ya NO hace queries locales sobre datos de otros MS.
+ * Solo persiste y consulta la tabla report_cache.
+ */
+public interface ReportDao {
+ 
+    /** Busca un reporte cacheado vigente. Devuelve null si no existe o expiró. */
+    String getCachedReport(String reportType, String paramsHash) throws Exception;
+ 
+    /** Guarda (insert o update) un reporte en caché. ttlHours = tiempo de vida. */
+    void saveCache(String reportType, String paramsHash, String payload, int ttlHours) throws Exception;
+ 
+    /** Limpia entradas expiradas. Llamar periódicamente. */
+    void deleteExpiredCache() throws Exception;
+}
+ 
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\repository\ReportDaoImpl.java
+==================================================
+
+
+package report.repository;
+ 
+import report.config.DatabaseConfig;
+ 
+import java.sql.*;
+ 
+/**
+ * Implementación JDBC del ReportDao.
+ * Solo opera sobre la tabla report_cache — sin queries a datos de otros MS.
+ */
+public class ReportDaoImpl implements ReportDao {
+ 
+    @Override
+    public String getCachedReport(String reportType, String paramsHash) throws Exception {
+        String sql = """
+            SELECT payload FROM report_cache
+            WHERE report_type = ? AND params_hash = ? AND expires_at > NOW()
+            """;
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, reportType);
+            ps.setString(2, paramsHash);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString("payload") : null;
+            }
+        }
+    }
+ 
+    @Override
+    public void saveCache(String reportType, String paramsHash,
+                          String payload, int ttlHours) throws Exception {
+        // UPSERT: si ya existe el par (report_type, params_hash) lo actualiza
+        String sql = """
+            INSERT INTO report_cache (report_type, params_hash, payload, generated_at, expires_at)
+            VALUES (?, ?, ?, NOW(), NOW() + ?::interval)
+            ON CONFLICT (report_type, params_hash)
+            DO UPDATE SET payload = EXCLUDED.payload,
+                          generated_at = NOW(),
+                          expires_at = EXCLUDED.expires_at
+            """;
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, reportType);
+            ps.setString(2, paramsHash);
+            ps.setString(3, payload);
+            ps.setString(4, ttlHours + " hours");
+            ps.executeUpdate();
+        }
+    }
+ 
+    @Override
+    public void deleteExpiredCache() throws Exception {
+        String sql = "DELETE FROM report_cache WHERE expires_at <= NOW()";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.executeUpdate();
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\service\ReportService.java
+==================================================
+
+package report.service;
+
+import report.dto.ReportResponseDto;
+import report.exception.ApiException;
+import report.factory.DaoFactory;
+import report.model.DateRangeParams;
+import report.repository.ReportDao;
+import report.util.ServiceClient;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+/**
+ * Capa de negocio del Report Service (rediseñado).
+ *
+ * Ya NO hace queries SQL sobre datos de otros MS.
+ * Cada método:
+ *   1. Calcula el hash de los parámetros → busca en report_cache
+ *   2. Si hay caché vigente lo devuelve directamente
+ *   3. Si no, llama a los MS correspondientes por HTTP, agrega los datos
+ *      y guarda el resultado en caché antes de responder
+ */
+public class ReportService {
+
+    private final ReportDao reportDao;
+    private final int cacheTtlHours;
+
+    public ReportService() {
+        this.reportDao    = DaoFactory.getReportDao();
+        this.cacheTtlHours = loadTtl();
+    }
+
+    // Constructor para tests
+    public ReportService(ReportDao reportDao) {
+        this.reportDao    = reportDao;
+        this.cacheTtlHours = 4;
+    }
+
+    // ── 1. Demanda de bicicletas ───────────────────────────────
+
+    public Map<String, Object> getBikeDemandReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("demanda_bicicletas", range.from + range.to, () -> {
+            String url = ServiceClient.RENTAL_SERVICE + "/api/rentals/demand"
+                + ServiceClient.buildQuery("from", range.from, "to", range.to);
+            List<Map<String, Object>> data = ServiceClient.getList(url);
+            return new ReportResponseDto("demanda_bicicletas", range.from, range.to, data).toMap();
+        });
+    }
+
+    // ── 2. Arrendadores activos ────────────────────────────────
+
+    public Map<String, Object> getActiveOwnersReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("arrendadores_activos", range.from + range.to, () -> {
+            String url = ServiceClient.USER_SERVICE + "/api/users"
+                + ServiceClient.buildQuery("role", "ARRENDADOR",
+                                           "active_from", range.from,
+                                           "active_to",   range.to);
+            List<Map<String, Object>> data = ServiceClient.getList(url);
+            return new ReportResponseDto("arrendadores_activos", range.from, range.to, data).toMap();
+        });
+    }
+
+    // ── 3. Productividad de mecánicos ─────────────────────────
+
+    public Map<String, Object> getMechanicProductivityReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("productividad_mecanicos", range.from + range.to, () -> {
+            String url = ServiceClient.MAINTENANCE_SERVICE + "/api/maintenances/productivity"
+                + ServiceClient.buildQuery("from", range.from, "to", range.to);
+            List<Map<String, Object>> data = ServiceClient.getList(url);
+            return new ReportResponseDto("productividad_mecanicos", range.from, range.to, data).toMap();
+        });
+    }
+
+    // ── 4. Clientes más activos ───────────────────────────────
+
+    public Map<String, Object> getActiveClientsReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("clientes_activos", range.from + range.to, () -> {
+            String url = ServiceClient.RENTAL_SERVICE + "/api/rentals/top-clients"
+                + ServiceClient.buildQuery("from", range.from, "to", range.to, "limit", "50");
+            List<Map<String, Object>> data = ServiceClient.getList(url);
+            return new ReportResponseDto("clientes_activos", range.from, range.to, data).toMap();
+        });
+    }
+
+    // ── 5. Entregas por repartidor ────────────────────────────
+
+    public Map<String, Object> getDeliveriesByRiderReport(DateRangeParams range, String riderId)
+            throws IOException, InterruptedException {
+        if (riderId == null || riderId.isBlank())
+            throw new ApiException(400, "El parámetro rider_id es obligatorio");
+
+        return cached("entregas_repartidor", range.from + range.to + riderId, () -> {
+            String url = ServiceClient.DELIVERY_SERVICE + "/api/deliveries/history"
+                + ServiceClient.buildQuery("rider_id", riderId,
+                                           "from",     range.from,
+                                           "to",       range.to);
+            List<Map<String, Object>> deliveries = ServiceClient.getList(url);
+            Map<String, Object> report = new ReportResponseDto(
+                "entregas_por_repartidor", range.from, range.to, deliveries).toMap();
+            Map<String, Object> enriched = new LinkedHashMap<>(report);
+            enriched.put("rider_id", riderId);
+            return enriched;
+        });
+    }
+
+    // ── 6. Inventario de repuestos ────────────────────────────
+
+    public Map<String, Object> getInventoryReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("inventario_repuestos", range.from + range.to, () -> {
+            // Demanda del período → viene del warehouse-service
+            String demandUrl = ServiceClient.WAREHOUSE_SERVICE + "/api/spare-parts/demand"
+                + ServiceClient.buildQuery("from", range.from, "to", range.to);
+            List<Map<String, Object>> demand = ServiceClient.getList(demandUrl);
+
+            // Stock actual
+            String stockUrl = ServiceClient.WAREHOUSE_SERVICE + "/api/spare-parts?size=500";
+            List<Map<String, Object>> stock = ServiceClient.getList(stockUrl);
+
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("most_demanded",  demand.stream().limit(10).toList());
+            payload.put("least_demanded", demand.stream()
+                    .sorted(Comparator.comparingLong(r -> ((Number) r.getOrDefault("total_used", 0)).longValue()))
+                    .limit(10).toList());
+            payload.put("current_stock",  stock);
+            return new ReportResponseDto("inventario_repuestos", range.from, range.to, payload).toMap();
+        });
+    }
+
+    // ── 7. Reseñas y calificaciones ───────────────────────────
+
+    public Map<String, Object> getReviewsReport(DateRangeParams range)
+            throws IOException, InterruptedException {
+        return cached("resenas_calificaciones", range.from + range.to, () -> {
+            String url = ServiceClient.REVIEW_SERVICE + "/api/reviews/avg-by-bike"
+                + ServiceClient.buildQuery("from", range.from, "to", range.to);
+            List<Map<String, Object>> data = ServiceClient.getList(url);
+            return new ReportResponseDto("resenas_calificaciones", range.from, range.to, data).toMap();
+        });
+    }
+
+    // ── Caché helper ──────────────────────────────────────────
+
+    @FunctionalInterface
+    private interface ReportSupplier {
+        Map<String, Object> get() throws IOException, InterruptedException;
+    }
+
+    private Map<String, Object> cached(String reportType, String rawKey,
+                                        ReportSupplier supplier)
+            throws IOException, InterruptedException {
+        String hash = sha256(reportType + ":" + rawKey);
+        try {
+            String cachedJson = reportDao.getCachedReport(reportType, hash);
+            if (cachedJson != null) {
+                // Deserializar y marcar como caché
+                @SuppressWarnings("unchecked")
+                Map<String, Object> result = report.util.JsonUtil.GSON.fromJson(
+                    cachedJson, LinkedHashMap.class);
+                result.put("from_cache", true);
+                return result;
+            }
+        } catch (Exception e) {
+            // Si falla la BD de caché, continuamos sin caché
+        }
+
+        Map<String, Object> result = supplier.get();
+
+        try {
+            String json = report.util.JsonUtil.GSON.toJson(result);
+            reportDao.saveCache(reportType, hash, json, cacheTtlHours);
+        } catch (Exception e) {
+            // Error de caché no debe interrumpir la respuesta
+        }
+
+        return result;
+    }
+
+    // ── Utils ──────────────────────────────────────────────────
+
+    private static String sha256(String input) {
+        try {
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec("report-cache-key".getBytes(StandardCharsets.UTF_8),
+                "HmacSHA256"));
+            byte[] hash = hmac.doFinal(input.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            return Integer.toHexString(input.hashCode()); // fallback
+        }
+    }
+
+    private static int loadTtl() {
+        try (InputStream in = ReportService.class
+                .getClassLoader().getResourceAsStream("config.properties")) {
+            if (in == null) return 4;
+            Properties p = new Properties();
+            p.load(in);
+            return Integer.parseInt(p.getProperty("cache.ttl.hours", "4"));
+        } catch (Exception e) {
+            return 4;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\util\JsonUtil.java
+==================================================
+
+package report.util;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Map;
+
+public class JsonUtil {
+
+    public static final Gson GSON = new GsonBuilder()
+            .setPrettyPrinting()
+            .serializeNulls()
+            .create();
+
+    private JsonUtil() {}
+
+    public static void writeJson(HttpServletResponse resp, int status, Object data) throws IOException {
+        resp.setStatus(status);
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        try (PrintWriter out = resp.getWriter()) {
+            out.print(GSON.toJson(data));
+        }
+    }
+
+    public static void writeError(HttpServletResponse resp, int status, String message) throws IOException {
+        writeJson(resp, status, Map.of("error", message, "status", status));
+    }
+
+    public static String toJson(Object obj) { return GSON.toJson(obj); }
+
+    public static String extractString(String json, String key) {
+        try {
+            return GSON.fromJson(json, com.google.gson.JsonObject.class).get(key).getAsString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static Long extractLong(String json, String key) {
+        try {
+            return GSON.fromJson(json, com.google.gson.JsonObject.class).get(key).getAsLong();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\util\JwtUtil.java
+==================================================
+
+package report.util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\report\util\ServiceClient.java
+==================================================
+
+package report.util;
+
+import com.google.gson.reflect.TypeToken;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Type;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.*;
+
+/**
+ * Cliente HTTP genérico para consumir los otros microservicios.
+ * Reemplaza al antiguo DeliveryClient — ahora cubre todos los MS.
+ *
+ * Las URLs base se leen de config.properties en el classpath.
+ */
+public class ServiceClient {
+
+    // ── URLs base leídas de config.properties ─────────────────
+    private static final Properties PROPS = loadProps();
+
+    public static final String BIKE_SERVICE        = PROPS.getProperty("bike.service.url",        "http://localhost:8081/bike-service");
+    public static final String RENTAL_SERVICE      = PROPS.getProperty("rental.service.url",      "http://localhost:8082/rental-service");
+    public static final String MAINTENANCE_SERVICE = PROPS.getProperty("maintenance.service.url", "http://localhost:8083/maintenance-service");
+    public static final String WAREHOUSE_SERVICE   = PROPS.getProperty("warehouse.service.url",   "http://localhost:8084/warehouse-service");
+    public static final String REVIEW_SERVICE      = PROPS.getProperty("review.service.url",      "http://localhost:8085/review-service");
+    public static final String DELIVERY_SERVICE    = PROPS.getProperty("delivery.service.url",    "http://localhost:8089/delivery-service");
+    public static final String USER_SERVICE        = PROPS.getProperty("user.service.url",        "http://localhost:8087/user-service");
+
+    private static final HttpClient HTTP = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .build();
+
+    private ServiceClient() {}
+
+    // ── GET que devuelve la lista dentro de la clave "data" ────
+
+    public static List<Map<String, Object>> getList(String url)
+            throws IOException, InterruptedException {
+        String body = getRaw(url);
+        Type mapType = new TypeToken<Map<String, Object>>() {}.getType();
+        Map<String, Object> root = JsonUtil.GSON.fromJson(body, mapType);
+        Object data = root.get("data");
+        if (data == null) return List.of();
+        Type listType = new TypeToken<List<Map<String, Object>>>() {}.getType();
+        return JsonUtil.GSON.fromJson(JsonUtil.GSON.toJson(data), listType);
+    }
+
+    // ── GET que devuelve el Map raíz completo ──────────────────
+
+    public static Map<String, Object> getMap(String url)
+            throws IOException, InterruptedException {
+        String body = getRaw(url);
+        Type mapType = new TypeToken<Map<String, Object>>() {}.getType();
+        return JsonUtil.GSON.fromJson(body, mapType);
+    }
+
+    // ── HTTP GET base ──────────────────────────────────────────
+
+    private static String getRaw(String url) throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .GET()
+                .header("Accept", "application/json")
+                .timeout(Duration.ofSeconds(10))
+                .build();
+        HttpResponse<String> resp = HTTP.send(req, HttpResponse.BodyHandlers.ofString());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IOException("El servicio en " + url +
+                " respondió con código " + resp.statusCode());
+        }
+        return resp.body();
+    }
+
+    // ── Helpers de URL ─────────────────────────────────────────
+
+    /** Construye query string: buildQuery("from","2026-01-01","to","2026-05-01") */
+    public static String buildQuery(String... kvPairs) {
+        StringBuilder sb = new StringBuilder("?");
+        for (int i = 0; i < kvPairs.length - 1; i += 2) {
+            if (kvPairs[i + 1] != null && !kvPairs[i + 1].isBlank()) {
+                if (sb.length() > 1) sb.append("&");
+                sb.append(kvPairs[i]).append("=").append(kvPairs[i + 1]);
+            }
+        }
+        return sb.toString();
+    }
+
+    // ── Config loader ──────────────────────────────────────────
+
+    private static Properties loadProps() {
+        Properties p = new Properties();
+        try (InputStream in = ServiceClient.class
+                .getClassLoader().getResourceAsStream("config.properties")) {
+            if (in != null) p.load(in);
+        } catch (Exception ignored) {}
+        return p;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# \u2500\u2500 Base de datos propia (solo report_cache) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+db.url=jdbc:postgresql://localhost:5432/report_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/report-service"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+    <display-name>Report Service</display-name>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# \u2500\u2500 Base de datos propia (solo report_cache) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+db.url=jdbc:postgresql://localhost:5432/report_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=report-service
+groupId=report
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\report-service\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/report-service"/>
+
+
+==================================================
+ ARCHIVO: .\target\report-service\WEB-INF\classes\config.properties
+==================================================
+
+# \u2500\u2500 Base de datos propia (solo report_cache) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+db.url=jdbc:postgresql://localhost:5432/report_db
+db.user=duban
+db.password=DubanPro123!
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\report-service\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+    <display-name>Report Service</display-name>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>report</groupId>
+    <artifactId>report-service</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>Report Service - Bike Rental</name>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>report-service</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

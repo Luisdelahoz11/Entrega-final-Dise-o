@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Mis Reservas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare</a>
+  <div class="navbar-user">
+    <div class="user-chip emerald"><i class="bi bi-person-fill" style="color:#059669;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">CL</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="reservas.html" class="active"><i class="bi bi-calendar-check"></i> Mis Reservas</a></li>
+      <li><a href="alquileres.html"><i class="bi bi-clock-history"></i> Mis Alquileres</a></li>
+      <li><a href="entregas.html"><i class="bi bi-truck"></i> Mis Entregas</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="page-header mb-0">
+        <h1>Mis Reservas</h1>
+        <p>Gestiona tus reservas activas e historial</p>
+      </div>
+      <button class="btn-primary-custom" onclick="abrirModalCrear()">
+        <i class="bi bi-plus-circle me-2"></i>Nueva Reserva
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4" id="tabsReservas">
+      <li class="nav-item"><a class="nav-link active" href="#" onclick="filtrar('Activa',this)">Activas</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="filtrar('Completada',this)">Completadas</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="filtrar('Cancelada',this)">Canceladas</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="filtrar('',this)">Todas</a></li>
+    </ul>
+
+    <div id="cont-reservas"></div>
+  </div>
+</div>
+
+<!-- Modal nueva reserva -->
+<div class="modal fade" id="modalCrear" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Nueva Reserva Anticipada</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="bs-label">Tipo de bicicleta</label>
+            <select id="res-tipo" class="bs-input">
+              <option value="">— Selecciona tipo —</option>
+              <option value="Urbana">Urbana</option>
+              <option value="Montaña">Montaña</option>
+              <option value="Eléctrica">Eléctrica</option>
+              <option value="Cargo">Cargo</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="bs-label">ID Bicicleta (opcional)</label>
+            <input type="number" id="res-bici-id" class="bs-input" placeholder="Ej: 12 (déjalo vacío para asignación automática)">
+          </div>
+          <div class="col-md-6">
+            <label class="bs-label">Fecha de inicio</label>
+            <input type="datetime-local" id="res-fecha-inicio" class="bs-input">
+          </div>
+          <div class="col-md-6">
+            <label class="bs-label">Fecha fin estimada</label>
+            <input type="datetime-local" id="res-fecha-fin" class="bs-input">
+          </div>
+          <div class="col-md-6">
+            <label class="bs-label">Tipo de servicio</label>
+            <select id="res-servicio" class="bs-input">
+              <option value="Alquiler">Alquiler por horas</option>
+              <option value="Turno">Turno (día completo)</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="bs-label">¿Con domicilio?</label>
+            <select id="res-domicilio" class="bs-input">
+              <option value="false">No, lo retiro en punto</option>
+              <option value="true">Sí, envío a domicilio</option>
+            </select>
+          </div>
+          <div class="col-12" id="wrap-direccion" style="display:none;">
+            <label class="bs-label">Dirección de entrega</label>
+            <input type="text" id="res-direccion" class="bs-input" placeholder="Calle 123 #45-67, Barranquilla">
+          </div>
+          <div class="col-12">
+            <div class="bs-alert bs-alert-info">
+              <i class="bi bi-info-circle-fill"></i>
+              <span>Se realiza un cobro anticipado del depósito al confirmar. El estado pasará a <strong>Activa</strong> una vez procesado.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-crear-res" onclick="crearReserva()">
+          <i class="bi bi-check-circle me-2"></i>Confirmar Reserva
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal cancelar -->
+<div class="modal fade" id="modalCancelar" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Cancelar Reserva</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="cancel-id">
+        <div class="bs-alert bs-alert-warning mb-3">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>¿Seguro que deseas cancelar esta reserva? Esta acción no se puede deshacer.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">No, mantener</button>
+        <button class="btn btn-danger" id="btn-confirmar-cancel" onclick="confirmarCancelar()" style="border-radius:12px;">Sí, cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('cliente');
+  let todasReservas = [];
+  let filtroActual = 'Activa';
+
+  if (session) { initNavbar(); cargarReservas(); }
+
+  // Mostrar/ocultar dirección
+  document.getElementById('res-domicilio')?.addEventListener('change', function() {
+    document.getElementById('wrap-direccion').style.display = this.value === 'true' ? 'block' : 'none';
+  });
+
+  async function cargarReservas() {
+    const cont = document.getElementById('cont-reservas');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13"><span class="bs-spinner bs-spinner-muted"></span> Cargando reservas...</div>`;
+    try {
+      const data = await ReservationAPI.listarPorCliente(session.id);
+      todasReservas = Array.isArray(data) ? data : (data.data || []);
+      renderReservas();
+    } catch(e) { cont.innerHTML = errorState('No se pudieron cargar las reservas. ' + (e.message||'')); }
+  }
+
+  function filtrar(estado, el) {
+    filtroActual = estado;
+    document.querySelectorAll('#tabsReservas .nav-link').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    renderReservas();
+  }
+
+  function renderReservas() {
+    const lista = filtroActual ? todasReservas.filter(r => r.estado === filtroActual) : todasReservas;
+    const cont = document.getElementById('cont-reservas');
+    if (!lista.length) {
+      cont.innerHTML = emptyState('📅', 'Sin reservas', filtroActual ? `No tienes reservas con estado "${filtroActual}"` : 'No tienes reservas registradas');
+      return;
+    }
+    cont.innerHTML = `
+      <div class="bs-table-wrapper fade-in">
+        <table class="bs-table">
+          <thead><tr><th>#</th><th>Bicicleta</th><th>Fecha inicio</th><th>Fecha fin</th><th>Servicio</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${lista.map(r => `
+              <tr>
+                <td class="col-id">#${r.idReserva||r.id||'—'}</td>
+                <td class="fw-500">Bici #${r.idBicicleta||'—'}</td>
+                <td>${formatFechaHora(r.fechaInicio||r.fechaReserva)}</td>
+                <td>${formatFechaHora(r.fechaFin)||'—'}</td>
+                <td>${r.tipoServicio||'—'}</td>
+                <td>${badgeReserva(r.estado)}</td>
+                <td>
+                  ${r.estado === 'Activa' ? `<button class="btn-icon" title="Cancelar" onclick="abrirCancelar(${r.idReserva||r.id})"><i class="bi bi-x-circle" style="color:#ef4444;"></i></button>` : ''}
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function abrirModalCrear() {
+    // Prellenar fecha mínima = ahora
+    const now = new Date();
+    const local = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    document.getElementById('res-fecha-inicio').min = local;
+    document.getElementById('res-fecha-inicio').value = local;
+    new bootstrap.Modal(document.getElementById('modalCrear')).show();
+  }
+
+  async function crearReserva() {
+    const tipo      = getVal('res-tipo');
+    const biciId    = getVal('res-bici-id');
+    const inicio    = getVal('res-fecha-inicio');
+    const fin       = getVal('res-fecha-fin');
+    const servicio  = getVal('res-servicio');
+    const domicilio = getVal('res-domicilio') === 'true';
+    const dir       = getVal('res-direccion');
+
+    if (!biciId) { toast('Ingresa el ID de la bicicleta que deseas reservar', 'warning'); return; }
+    if (!inicio) { toast('Selecciona la fecha de inicio', 'warning'); return; }
+    if (!fin)    { toast('Selecciona la fecha fin', 'warning'); return; }
+    if (inicio >= fin) { toast('La fecha fin debe ser posterior al inicio', 'warning'); return; }
+
+    const body = {
+      idCliente:   parseInt(session.id),   // ✅ el servlet lee "idCliente"
+      idBicicleta: parseInt(biciId),        // ✅ obligatorio según el servlet
+      fechaInicio: inicio,                  // ✅ formato ISO: "2026-06-10T09:00"
+      fechaFin:    fin,                     // ✅ formato ISO
+      creadoPor:   parseInt(session.id)     // ✅ campo opcional que acepta el servlet
+    };
+
+    setLoading('btn-crear-res', true);
+    try {
+      await ReservationAPI.crear(body);
+      toast('¡Reserva creada exitosamente!');
+      bootstrap.Modal.getInstance(document.getElementById('modalCrear')).hide();
+      await cargarReservas();
+    } catch(e) { toast(e.message || 'Error al crear la reserva', 'error');
+    } finally   { setLoading('btn-crear-res', false); }
+  }
+
+  function abrirCancelar(id) {
+    document.getElementById('cancel-id').value = id;
+    new bootstrap.Modal(document.getElementById('modalCancelar')).show();
+  }
+
+  async function confirmarCancelar() {
+    const id = document.getElementById('cancel-id').value;
+    setLoading('btn-confirmar-cancel', true);
+    try {
+      await ReservationAPI.cancelarCliente(id);
+      toast('Reserva cancelada');
+      bootstrap.Modal.getInstance(document.getElementById('modalCancelar')).hide();
+      await cargarReservas();
+    } catch(e) { toast(e.message || 'Error al cancelar', 'error');
+    } finally   { setLoading('btn-confirmar-cancel', false); }
+  }
+</script>
+</body>
+</html>

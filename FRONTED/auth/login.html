@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Iniciar sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 50%, #f0fdf4 100%); }
+
+    /* Tarjeta de login */
+    .auth-card { animation: fadeIn 0.35s ease; }
+
+    /* Separador de rol */
+    .rol-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .rol-chip.admin     { background:#dbeafe; color:#2563eb; }
+    .rol-chip.cliente   { background:#d1fae5; color:#059669; }
+    .rol-chip.arrendador{ background:#ede9fe; color:#7c3aed; }
+    .rol-chip.mecanico  { background:#fef3c7; color:#d97706; }
+    .rol-chip.almacen   { background:#ffedd5; color:#ea580c; }
+    .rol-chip.repartidor{ background:#ffe4e6; color:#e11d48; }
+
+    /* Campo con ícono */
+    .field-wrap { position: relative; }
+    .field-wrap .field-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: #9ca3af; font-size: 16px; pointer-events: none;
+    }
+    .field-wrap .bs-input { padding-left: 42px; }
+    .field-wrap .eye-btn  {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #9ca3af; cursor: pointer; padding: 4px;
+    }
+    .field-wrap .eye-btn:hover { color: #6b7280; }
+
+    /* Botón submit grande */
+    .btn-submit {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white; border: none;
+      border-radius: var(--radius-xl);
+      font-size: 15px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      cursor: pointer; transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(16,185,129,0.3);
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(16,185,129,0.4);
+    }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Volver link */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #6b7280; font-size: 14px; font-weight: 500;
+      margin-bottom: 24px; transition: color 0.15s;
+    }
+    .back-link:hover { color: #10b981; }
+  </style>
+</head>
+<body>
+<div class="auth-wrapper">
+  <div style="width:100%;max-width:440px;">
+
+    <!-- Volver -->
+    <a href="../index.html" class="back-link">
+      <i class="bi bi-arrow-left"></i> Volver al inicio
+    </a>
+
+    <div class="auth-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:24px;padding:40px;box-shadow:0 25px 50px rgba(0,0,0,0.1);">
+
+      <!-- Logo + título -->
+      <div style="text-align:center;margin-bottom:8px;">
+        <div class="auth-logo" id="login-icon">🚲</div>
+        <h1 class="auth-title" id="login-title">BikeShare</h1>
+        <p class="auth-sub" id="login-sub">Inicia sesión para continuar</p>
+        <!-- Chip de rol -->
+        <div class="rol-chip" id="rol-chip" style="display:none;margin:0 auto 8px;"></div>
+      </div>
+
+      <!-- Error -->
+      <div id="login-error" class="bs-alert bs-alert-danger" style="display:none;margin-bottom:16px;">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span id="login-error-msg">Credenciales incorrectas. Verifica tu correo y contraseña.</span>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="bs-label" for="email">Correo electrónico</label>
+        <div class="field-wrap">
+          <i class="bi bi-envelope field-icon"></i>
+          <input type="email" id="email" class="bs-input"
+            placeholder="tu@correo.com" autocomplete="email">
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4">
+        <label class="bs-label" for="password">Contraseña</label>
+        <div class="field-wrap">
+          <i class="bi bi-lock field-icon"></i>
+          <input type="password" id="password" class="bs-input"
+            placeholder="••••••••" autocomplete="current-password">
+          <button class="eye-btn" type="button" onclick="togglePass()">
+            <i class="bi bi-eye" id="eye-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rol (solo si no viene por query param) -->
+      <div class="mb-4" id="rol-selector-wrap">
+        <label class="bs-label">Tu rol en el sistema</label>
+        <div class="field-wrap">
+          <i class="bi bi-person-badge field-icon"></i>
+          <select id="rol" class="bs-input">
+            <option value="">— Selecciona tu rol —</option>
+            <option value="admin">Administrador</option>
+            <option value="cliente">Cliente</option>
+            <option value="arrendador">Arrendador</option>
+            <option value="mecanico">Mecánico</option>
+            <option value="almacen">Almacén</option>
+            <option value="repartidor">Repartidor</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn-submit" id="btn-login" onclick="doLogin()">
+        Ingresar al sistema
+      </button>
+
+      <!-- Registro cliente -->
+      <p style="text-align:center;margin-top:20px;font-size:13px;color:#9ca3af;" id="register-link">
+        ¿Cliente nuevo?
+        <a href="register.html" style="color:#10b981;font-weight:600;">Crear cuenta gratis</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  // ── Leer rol desde query param (?rol=admin)
+  const params   = new URLSearchParams(window.location.search);
+  const rolParam = params.get('rol') || '';
+
+  const ROLES_META = {
+    admin:      { label:'Administrador', icon:'🏢', sub:'Panel de control del sistema',       chip:'admin' },
+    cliente:    { label:'Cliente',       icon:'🚴', sub:'Comienza tu aventura en bicicleta',   chip:'cliente' },
+    arrendador: { label:'Arrendador',    icon:'🏪', sub:'Gestión de tu flota de bicicletas',   chip:'arrendador' },
+    mecanico:   { label:'Mecánico',      icon:'🔧', sub:'Portal de taller y mantenimiento',    chip:'mecanico' },
+    almacen:    { label:'Almacén',       icon:'📦', sub:'Control de inventario y repuestos',   chip:'almacen' },
+    repartidor: { label:'Repartidor',    icon:'🛵', sub:'Gestión de tus entregas del día',     chip:'repartidor' }
+  };
+
+  if (rolParam && ROLES_META[rolParam]) {
+    const m = ROLES_META[rolParam];
+    document.getElementById('login-icon').textContent  = m.icon;
+    document.getElementById('login-title').textContent = m.label;
+    document.getElementById('login-sub').textContent   = m.sub;
+    const chip = document.getElementById('rol-chip');
+    chip.textContent   = m.label;
+    chip.className     = `rol-chip ${m.chip}`;
+    chip.style.display = 'inline-flex';
+    document.getElementById('rol-selector-wrap').style.display = 'none';
+    document.getElementById('rol').value = rolParam;
+    if (rolParam !== 'cliente') document.getElementById('register-link').style.display = 'none';
+  }
+
+  // Si ya tiene sesión activa, redirigir directo
+  const s = getSession();
+  if (s.rol) redirectByRole(s.rol);
+
+  function togglePass() {
+    const p = document.getElementById('password');
+    const i = document.getElementById('eye-icon');
+    const isPass = p.type === 'password';
+    p.type      = isPass ? 'text' : 'password';
+    i.className = isPass ? 'bi bi-eye-slash' : 'bi bi-eye';
+  }
+
+  async function doLogin() {
+    const email    = getVal('email');
+    const password = getVal('password');
+    const rol      = getVal('rol');
+
+    document.getElementById('login-error').style.display = 'none';
+    if (!email)    { toast('Ingresa tu correo electrónico', 'warning'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('El correo no es válido', 'warning'); return; }
+    if (!password) { toast('Ingresa tu contraseña', 'warning'); return; }
+    if (!rol)      { toast('Selecciona tu rol', 'warning'); return; }
+
+    setLoading('btn-login', true);
+    try {
+      const data = await AuthAPI.login(email, password);
+
+      // El AuthServlet devuelve: { id, name, email, role, token }
+      const token  = data.token  || '';
+      const userId = data.id     || '';
+      const nombre = data.name   || email.split('@')[0];
+      // Normalizar siempre a minúsculas para que coincida con redirectByRole
+      const roleBack = (data.role || rol).toLowerCase();
+
+      setSession(userId, nombre, email, roleBack, token);
+      toast('¡Bienvenido, ' + nombre + '!');
+      setTimeout(() => redirectByRole(roleBack), 500);
+
+    } catch (e) {
+      document.getElementById('login-error-msg').textContent = e.message || 'Credenciales incorrectas';
+      document.getElementById('login-error').style.display = 'flex';
+    } finally {
+      setLoading('btn-login', false);
+    }
+  }
+
+  function redirectByRole(role) {
+    // Normalizar por si viene en mayúsculas desde otro punto
+    const r = (role || '').toLowerCase();
+    const rutas = {
+      admin:      '../admin/dashboard.html',
+      cliente:    '../cliente/dashboard.html',
+      arrendador: '../arrendador/dashboard.html',
+      mecanico:   '../mecanico/dashboard.html',
+      almacen:    '../almacen/dashboard.html',
+      repartidor: '../repartidor/dashboard.html'
+    };
+    const dest = rutas[r];
+    if (dest) window.location.href = dest;
+    else toast('Rol no reconocido: ' + role, 'error');
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Novedades Taller</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Taller</a>
+  <div class="navbar-user">
+    <div class="user-chip amber"><i class="bi bi-wrench-adjustable" style="color:#d97706;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">MC</div>
+    <button class="btn-icon" onclick="logout()" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="mantenimiento.html"><i class="bi bi-tools"></i> Órdenes de Mantenimiento</a></li>
+      <li><a href="novedades.html" class="active"><i class="bi bi-flag"></i> Novedades</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="page-header mb-0">
+        <h1>Novedades de Taller</h1>
+        <p>Reporta herramientas dañadas, cierres o percances para que administración resuelva</p>
+      </div>
+      <button class="btn-primary-custom" onclick="abrirModal()">
+        <i class="bi bi-flag me-2"></i>Reportar novedad
+      </button>
+    </div>
+
+    <div id="lista-novedades"></div>
+  </div>
+</div>
+
+<!-- Modal reportar novedad -->
+<div class="modal fade" id="modalNovedad" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Registrar novedad de taller</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="bs-label">Asunto / Título <span class="text-danger">*</span></label>
+          <input type="text" id="nov-titulo" class="bs-input" placeholder="Ej: Elevador averiado, sin laca de cadena...">
+        </div>
+        <div class="mb-3">
+          <label class="bs-label">Descripción del problema <span class="text-danger">*</span></label>
+          <textarea id="nov-desc" class="bs-input" rows="3" placeholder="Detalla el impedimento técnico..."></textarea>
+        </div>
+        <div class="bs-alert bs-alert-info">
+          <i class="bi bi-info-circle-fill"></i>
+          <span>Administración recibirá este reporte vía <strong>ReviewService</strong> y será notificada automáticamente.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-nov" onclick="enviarNovedad()">
+          <i class="bi bi-send me-2"></i>Enviar reporte
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('mecanico');
+  if (session) { initNavbar(); cargarNovedades(); }
+
+  function abrirModal() {
+    setVal('nov-titulo', '');
+    setVal('nov-desc', '');
+    new bootstrap.Modal(document.getElementById('modalNovedad')).show();
+  }
+
+  async function cargarNovedades() {
+    const cont = document.getElementById('lista-novedades');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Cargando novedades...</div>`;
+    try {
+      // ✅ El ReviewService NO filtra por idUsuario — devuelve todas.
+      // Filtramos en el cliente por tipoUsuario === 'Mecanico' y
+      // si el objeto trae idUsuario, filtramos también por session.id.
+      const data = await ReviewAPI.listarNovedades();
+      const todas = Array.isArray(data) ? data : (data?.data || []);
+
+      // Filtrar las del mecánico logueado
+      // El servidor puede devolver: idUsuario o userId o createdBy
+      const mias = todas.filter(n => {
+        const uid = n.idUsuario || n.userId || n.createdBy || n.creadoPor;
+        const tipo = n.tipoUsuario || n.userType || '';
+        // Si tiene idUsuario que coincide, o si es de tipo Mecanico y no tiene id (mostramos todas del taller)
+        if (uid) return String(uid) === String(session.id);
+        return tipo.toLowerCase().includes('mecanico') || tipo.toLowerCase().includes('mecánico');
+      });
+
+      if (!mias.length) {
+        cont.innerHTML = emptyState('📋', 'Sin novedades enviadas',
+          'No has reportado ninguna novedad ante administración aún.');
+        return;
+      }
+
+      cont.innerHTML = `
+        <div class="bs-table-wrapper fade-in">
+          <table class="bs-table">
+            <thead>
+              <tr><th>#</th><th>Asunto</th><th>Descripción</th><th>Fecha</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              ${mias.map(n => `
+                <tr>
+                  <td class="col-id">#${n.id || n._id || '—'}</td>
+                  <td class="fw-600">${n.titulo || n.title || '—'}</td>
+                  <td class="fs-13 text-muted-fg" style="max-width:280px;">
+                    ${(n.descripcion || n.description || '—').substring(0, 80)}
+                    ${(n.descripcion || n.description || '').length > 80 ? '…' : ''}
+                  </td>
+                  <td class="fs-13">${formatFecha(n.fechaCreacion || n.createdAt || n.fecha)}</td>
+                  <td>
+                    <span class="bs-badge ${
+                      n.estado === 'Cerrada'     ? 'bs-badge-completada' :
+                      n.estado === 'En revisión' ? 'bs-badge-pendiente'  :
+                      'bs-badge-pendiente'
+                    }">
+                      ${n.estado || 'Abierta'}
+                    </span>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    } catch(e) {
+      cont.innerHTML = errorState(e.message || 'No se pudo cargar las novedades.');
+    }
+  }
+
+  async function enviarNovedad() {
+    const titulo = getVal('nov-titulo');
+    const desc   = getVal('nov-desc');
+    if (!titulo) { toast('Escribe un asunto para la novedad', 'warning'); return; }
+    if (!desc)   { toast('Escribe la descripción del problema', 'warning'); return; }
+
+    // ✅ ReviewService espera: titulo, descripcion, idUsuario, tipoUsuario
+    // tipoUsuario debe coincidir con lo que guarda el servidor
+    const body = {
+      titulo:      titulo,
+      descripcion: desc,
+      idUsuario:   parseInt(session.id),
+      tipoUsuario: 'Mecanico'   // ✅ exactamente como lo espera el servidor
+    };
+
+    setLoading('btn-nov', true);
+    try {
+      await ReviewAPI.crearNovedad(body);
+      toast('Novedad reportada. Administración fue notificada automáticamente.');
+      bootstrap.Modal.getInstance(document.getElementById('modalNovedad')).hide();
+      await cargarNovedades();
+    } catch(e) {
+      toast(e.message || 'Error al enviar la novedad', 'error');
+    } finally {
+      setLoading('btn-nov', false);
+    }
+  }
+</script>
+</script>
+</body>
+</html>

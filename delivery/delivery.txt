@@ -1,0 +1,1453 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   delivery.txt
+│   nb-configuration.xml
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───delivery
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       DeliveryResponseDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       Delivery.java
+│   │   │       │       Rider.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       DeliveryServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       DeliveryDao.java
+│   │   │       │       DeliveryDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       DeliveryService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               JwtUtil.java
+│   │   │               
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   delivery-1.0-SNAPSHOT.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───delivery
+    │   │   ├───config
+    │   │   │       DatabaseConfig.class
+    │   │   │       
+    │   │   ├───dto
+    │   │   │       DeliveryResponseDto.class
+    │   │   │       
+    │   │   ├───exception
+    │   │   │       ApiException.class
+    │   │   │       
+    │   │   ├───factory
+    │   │   │       DaoFactory.class
+    │   │   │       
+    │   │   ├───model
+    │   │   │       Delivery$ClientInfo.class
+    │   │   │       Delivery$Destination.class
+    │   │   │       Delivery$RiderInfo.class
+    │   │   │       Delivery.class
+    │   │   │       Rider.class
+    │   │   │       
+    │   │   ├───presentation
+    │   │   │       DeliveryServlet.class
+    │   │   │       
+    │   │   ├───repository
+    │   │   │       DeliveryDao.class
+    │   │   │       DeliveryDaoImpl.class
+    │   │   │       
+    │   │   ├───service
+    │   │   │       DeliveryService.class
+    │   │   │       
+    │   │   └───util
+    │   │           JsonUtil.class
+    │   │           JwtUtil.class
+    │   │           
+    │   └───META-INF
+    │           persistence.xml
+    │           
+    ├───delivery-1.0-SNAPSHOT
+    │   │   index.html
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───delivery
+    │       │   │   ├───config
+    │       │   │   │       DatabaseConfig.class
+    │       │   │   │       
+    │       │   │   ├───dto
+    │       │   │   │       DeliveryResponseDto.class
+    │       │   │   │       
+    │       │   │   ├───exception
+    │       │   │   │       ApiException.class
+    │       │   │   │       
+    │       │   │   ├───factory
+    │       │   │   │       DaoFactory.class
+    │       │   │   │       
+    │       │   │   ├───model
+    │       │   │   │       Delivery$ClientInfo.class
+    │       │   │   │       Delivery$Destination.class
+    │       │   │   │       Delivery$RiderInfo.class
+    │       │   │   │       Delivery.class
+    │       │   │   │       Rider.class
+    │       │   │   │       
+    │       │   │   ├───presentation
+    │       │   │   │       DeliveryServlet.class
+    │       │   │   │       
+    │       │   │   ├───repository
+    │       │   │   │       DeliveryDao.class
+    │       │   │   │       DeliveryDaoImpl.class
+    │       │   │   │       
+    │       │   │   ├───service
+    │       │   │   │       DeliveryService.class
+    │       │   │   │       
+    │       │   │   └───util
+    │       │   │           JsonUtil.class
+    │       │   │           JwtUtil.class
+    │       │   │           
+    │       │   └───META-INF
+    │       │           persistence.xml
+    │       │           
+    │       └───lib
+    │               checker-qual-3.42.0.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               jackson-annotations-2.12.7.jar
+    │               jackson-core-2.12.7.jar
+    │               jackson-databind-2.12.7.1.jar
+    │               jjwt-api-0.12.6.jar
+    │               jjwt-impl-0.12.6.jar
+    │               jjwt-jackson-0.12.6.jar
+    │               postgresql-42.7.3.jar
+    │               
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\config\DatabaseConfig.java
+==================================================
+
+package delivery.config;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+public class DatabaseConfig {
+
+    private static DatabaseConfig instance;
+    private Properties props;
+
+    private DatabaseConfig() {
+        props = new Properties();
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if (input == null) {
+                props.setProperty("db.url", "jdbc:postgresql://localhost:5432/delivery_db");
+                props.setProperty("db.user", "postgres");
+                props.setProperty("db.password", "postgres");
+            } else {
+                props.load(input);
+            }
+            Class.forName("org.postgresql.Driver");
+        } catch (Exception e) {
+            throw new RuntimeException("Error cargando la configuración de Delivery", e);
+        }
+    }
+
+    public static synchronized DatabaseConfig getInstance() {
+        if (instance == null) instance = new DatabaseConfig();
+        return instance;
+    }
+
+    public Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password"));
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\dto\DeliveryResponseDto.java
+==================================================
+
+package delivery.dto;
+
+import delivery.model.Delivery;
+
+/**
+ * DTO de respuesta estándar para entregas.
+ * Encapsula la entidad Delivery para el contrato de la API.
+ */
+public class DeliveryResponseDto {
+    private String delivery_id;
+    private String status;
+    private Delivery.RiderInfo rider;
+    private Delivery.ClientInfo client;
+    private String bike_id;
+    private Delivery.Destination destination;
+    private String estimated_arrival;
+    private String updated_at;
+    private String created_at;
+
+    public DeliveryResponseDto() {}
+
+    public static DeliveryResponseDto from(Delivery d) {
+        DeliveryResponseDto dto = new DeliveryResponseDto();
+        dto.delivery_id = d.getDelivery_id();
+        dto.status = d.getStatus();
+        dto.rider = d.getRider();
+        dto.client = d.getClient();
+        dto.bike_id = d.getBike_id();
+        dto.destination = d.getDestination();
+        dto.estimated_arrival = d.getEstimated_arrival();
+        dto.updated_at = d.getUpdated_at();
+        dto.created_at = d.getCreated_at();
+        return dto;
+    }
+
+    public String getDelivery_id() { return delivery_id; }
+    public String getStatus() { return status; }
+    public Delivery.RiderInfo getRider() { return rider; }
+    public Delivery.ClientInfo getClient() { return client; }
+    public String getBike_id() { return bike_id; }
+    public Delivery.Destination getDestination() { return destination; }
+    public String getEstimated_arrival() { return estimated_arrival; }
+    public String getUpdated_at() { return updated_at; }
+    public String getCreated_at() { return created_at; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\exception\ApiException.java
+==================================================
+
+package delivery.exception;
+
+public class ApiException extends RuntimeException {
+    private final int httpStatus;
+
+    public ApiException(int httpStatus, String message) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() { return httpStatus; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\factory\DaoFactory.java
+==================================================
+
+package delivery.factory;
+
+import delivery.repository.DeliveryDao;
+import delivery.repository.DeliveryDaoImpl;
+
+/**
+ * Patrón Factory: centraliza la creación de DAOs desacoplando la capa de servicio
+ * de las implementaciones concretas de persistencia.
+ */
+public class DaoFactory {
+    private static final DeliveryDao deliveryDao = new DeliveryDaoImpl();
+
+    public static DeliveryDao getDeliveryDao() {
+        return deliveryDao;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\model\Delivery.java
+==================================================
+
+package delivery.model;
+
+public class Delivery {
+
+    private String delivery_id;
+    private String status;
+    private RiderInfo rider;
+    private ClientInfo client;
+    private String bike_id;
+    private Destination destination;
+    private String estimated_arrival;
+    private String updated_at;
+    private String created_at;
+
+    public static class RiderInfo {
+        public String id;
+        public String name;
+        public String phone;
+        public RiderInfo() {}
+        public RiderInfo(String id, String name, String phone) {
+            this.id = id; this.name = name; this.phone = phone;
+        }
+    }
+
+    public static class ClientInfo {
+        public String id;
+        public String name;
+        public ClientInfo() {}
+        public ClientInfo(String id, String name) {
+            this.id = id; this.name = name;
+        }
+    }
+
+    public static class Destination {
+        public String address;
+        public double lat;
+        public double lng;
+        public Destination() {}
+        public Destination(String address, double lat, double lng) {
+            this.address = address; this.lat = lat; this.lng = lng;
+        }
+    }
+
+    public String getDelivery_id() { return delivery_id; }
+    public void setDelivery_id(String delivery_id) { this.delivery_id = delivery_id; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public RiderInfo getRider() { return rider; }
+    public void setRider(RiderInfo rider) { this.rider = rider; }
+    public ClientInfo getClient() { return client; }
+    public void setClient(ClientInfo client) { this.client = client; }
+    public String getBike_id() { return bike_id; }
+    public void setBike_id(String bike_id) { this.bike_id = bike_id; }
+    public Destination getDestination() { return destination; }
+    public void setDestination(Destination destination) { this.destination = destination; }
+    public String getEstimated_arrival() { return estimated_arrival; }
+    public void setEstimated_arrival(String e) { this.estimated_arrival = e; }
+    public String getUpdated_at() { return updated_at; }
+    public void setUpdated_at(String u) { this.updated_at = u; }
+    public String getCreated_at() { return created_at; }
+    public void setCreated_at(String c) { this.created_at = c; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\model\Rider.java
+==================================================
+
+package delivery.model;
+
+public class Rider {
+    private String id;
+    private String name;
+    private String phone;
+    private String status;
+    private String last_delivery_at;
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public String getLast_delivery_at() { return last_delivery_at; }
+    public void setLast_delivery_at(String last_delivery_at) { this.last_delivery_at = last_delivery_at; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\presentation\DeliveryServlet.java
+==================================================
+
+package delivery.presentation;
+
+import delivery.dto.DeliveryResponseDto;
+import delivery.exception.ApiException;
+import delivery.model.Delivery;
+import delivery.model.Rider;
+import delivery.service.DeliveryService;
+import delivery.util.JsonUtil;
+import delivery.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Jakarta Servlet MVC Controller para el Delivery Service.
+ *
+ * Rutas:
+ *   POST   /api/deliveries                       → Crear entrega
+ *   PUT    /api/deliveries/{id}/assign           → Asignar repartidor
+ *   PUT    /api/deliveries/{id}/status           → Cambiar estado
+ *   GET    /api/deliveries?rider_id={id}         → Entregas por repartidor
+ *   GET    /api/deliveries/history?rider_id={id} → Historial completadas
+ *   GET    /api/deliveries/riders/inactive       → Repartidores inactivos
+ *   GET    /api/deliveries/{id}                  → Detalle de entrega
+ */
+@WebServlet(name = "DeliveryServlet", urlPatterns = {"/api/deliveries", "/api/deliveries/*"})
+public class DeliveryServlet extends HttpServlet {
+
+    private DeliveryService deliveryService;
+
+    @Override
+    public void init() throws ServletException {
+        this.deliveryService = new DeliveryService();
+    }
+
+    // ── POST /api/deliveries ──────────────────────────────────────────────────
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        setupHeaders(resp);
+        if (!isAuthorized(req, resp)) return;
+
+        String body = JsonUtil.readBody(req);
+        if (body == null || body.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "El cuerpo de la petición está vacío");
+            return;
+        }
+        try {
+            Delivery input = JsonUtil.GSON.fromJson(body, Delivery.class);
+            DeliveryResponseDto created = deliveryService.createDelivery(input);
+            JsonUtil.writeJson(resp, HttpServletResponse.SC_CREATED, created);
+        } catch (ApiException e) {
+            JsonUtil.writeError(resp, e.getHttpStatus(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error interno del servidor");
+        }
+    }
+
+    // ── PUT /api/deliveries/{id}/assign  |  /status ───────────────────────────
+
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        setupHeaders(resp);
+        if (!isAuthorized(req, resp)) return;
+
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null || pathInfo.equals("/")) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST,
+                "Se requiere /{delivery_id}/assign o /{delivery_id}/status");
+            return;
+        }
+
+        String[] parts = pathInfo.split("/");
+        if (parts.length < 3) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST,
+                "URL inválida. Formato: /{delivery_id}/{accion}");
+            return;
+        }
+
+        String deliveryId = parts[1];
+        String action = parts[2];
+        String body = JsonUtil.readBody(req);
+
+        try {
+            if ("assign".equalsIgnoreCase(action)) {
+                handleAssign(resp, deliveryId, body);
+            } else if ("status".equalsIgnoreCase(action)) {
+                handleStatusUpdate(resp, deliveryId, body);
+            } else {
+                JsonUtil.writeError(resp, HttpServletResponse.SC_NOT_FOUND,
+                    "Acción no reconocida: " + action);
+            }
+        } catch (ApiException e) {
+            JsonUtil.writeError(resp, e.getHttpStatus(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error interno del servidor");
+        }
+    }
+
+    private void handleAssign(HttpServletResponse resp, String deliveryId, String body) throws IOException {
+        if (body == null || body.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "Se requiere {\"rider_id\": \"...\"}");
+            return;
+        }
+        Map<?, ?> payload = JsonUtil.GSON.fromJson(body, Map.class);
+        String riderId = (String) payload.get("rider_id");
+        if (riderId == null || riderId.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "El campo rider_id es obligatorio");
+            return;
+        }
+        DeliveryResponseDto updated = deliveryService.assignRider(deliveryId, riderId);
+        JsonUtil.writeJson(resp, HttpServletResponse.SC_OK, updated);
+    }
+
+    private void handleStatusUpdate(HttpServletResponse resp, String deliveryId, String body) throws IOException {
+        if (body == null || body.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "Se requiere {\"status\": \"...\"}");
+            return;
+        }
+        Map<?, ?> payload = JsonUtil.GSON.fromJson(body, Map.class);
+        String newStatus = (String) payload.get("status");
+        if (newStatus == null || newStatus.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "El campo status es obligatorio");
+            return;
+        }
+        DeliveryResponseDto updated = deliveryService.updateStatus(deliveryId, newStatus.toUpperCase());
+        JsonUtil.writeJson(resp, HttpServletResponse.SC_OK, updated);
+    }
+
+    // ── GET ───────────────────────────────────────────────────────────────────
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        setupHeaders(resp);
+        if (!isAuthorized(req, resp)) return;
+
+        String pathInfo = req.getPathInfo();
+
+        try {
+            if (pathInfo == null || pathInfo.equals("/")) {
+                handleListByRider(req, resp);
+
+            } else if (pathInfo.equals("/history")) {
+                handleHistory(req, resp);
+
+            } else if (pathInfo.equals("/riders/inactive")) {
+                handleInactiveRiders(req, resp);
+
+            } else {
+                String deliveryId = pathInfo.substring(1);
+                DeliveryResponseDto delivery = deliveryService.getDelivery(deliveryId);
+                JsonUtil.writeJson(resp, HttpServletResponse.SC_OK, delivery);
+            }
+        } catch (ApiException e) {
+            JsonUtil.writeError(resp, e.getHttpStatus(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error interno del servidor");
+        }
+    }
+
+    private void handleListByRider(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String riderId = req.getParameter("rider_id");
+        if (riderId == null || riderId.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "Parámetro rider_id es requerido");
+            return;
+        }
+        List<Delivery> deliveries = deliveryService.getDeliveriesByRider(riderId);
+        JsonUtil.writeJson(resp, HttpServletResponse.SC_OK,
+            Map.of("rider_id", riderId, "total", deliveries.size(), "deliveries", deliveries));
+    }
+
+    private void handleHistory(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String riderId = req.getParameter("rider_id");
+        if (riderId == null || riderId.isBlank()) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_BAD_REQUEST, "Parámetro rider_id es requerido");
+            return;
+        }
+        List<Delivery> history = deliveryService.getCompletedByRider(riderId);
+        JsonUtil.writeJson(resp, HttpServletResponse.SC_OK,
+            Map.of("rider_id", riderId, "total_completed", history.size(), "history", history));
+    }
+
+    private void handleInactiveRiders(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        int days = 7;
+        String daysParam = req.getParameter("days");
+        if (daysParam != null && !daysParam.isBlank()) {
+            try { days = Integer.parseInt(daysParam); } catch (NumberFormatException ignored) {}
+        }
+        List<Rider> inactive = deliveryService.getInactiveRiders(days);
+        JsonUtil.writeJson(resp, HttpServletResponse.SC_OK,
+            Map.of("inactive_since_days", days, "total", inactive.size(), "riders", inactive));
+    }
+
+    @Override
+    protected void doOptions(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException {
+    	setupHeaders(resp);
+    	resp.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    	resp.setStatus(204);
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    private void setupHeaders(HttpServletResponse resp) {
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setHeader("Access-Control-Allow-Origin", "*");
+    }
+
+    private boolean isAuthorized(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_UNAUTHORIZED, "Token ausente o inválido.");
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            JsonUtil.writeError(resp, HttpServletResponse.SC_UNAUTHORIZED, "Firma JWT inválida o expirada.");
+            return false;
+        }
+        return true;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\repository\DeliveryDao.java
+==================================================
+
+package delivery.repository;
+
+import delivery.model.Delivery;
+import delivery.model.Rider;
+import java.util.List;
+
+/**
+ * Interfaz DAO para operaciones de persistencia del Delivery Service.
+ */
+public interface DeliveryDao {
+    Delivery create(Delivery delivery) throws Exception;
+    Delivery findById(String deliveryId) throws Exception;
+    Delivery assignRider(String deliveryId, String riderId) throws Exception;
+    Delivery updateStatus(String deliveryId, String newStatus) throws Exception;
+    List<Delivery> findByRider(String riderId) throws Exception;
+    List<Delivery> findCompletedByRider(String riderId) throws Exception;
+    List<Rider> findInactiveRiders(int days) throws Exception;
+    boolean riderExists(String riderId) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\repository\DeliveryDaoImpl.java
+==================================================
+
+package delivery.repository;
+
+import delivery.config.DatabaseConfig;
+import delivery.model.Delivery;
+import delivery.model.Rider;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementación JDBC del DeliveryDao.
+ * Toda consulta usa PreparedStatement para prevenir SQL Injection.
+ */
+public class DeliveryDaoImpl implements DeliveryDao {
+
+    private static final String BASE_SELECT =
+        "SELECT d.delivery_id, d.status, d.bike_id, " +
+        "d.estimated_arrival, d.updated_at, d.created_at, " +
+        "d.client_id, d.client_name, " +
+        "d.dest_address, d.dest_lat, d.dest_lng, " +
+        "r.rider_id, r.name AS rider_name, r.phone AS rider_phone " +
+        "FROM deliveries d " +
+        "LEFT JOIN riders r ON r.rider_id = d.rider_id ";
+
+    private Delivery mapDelivery(ResultSet rs) throws SQLException {
+        Delivery d = new Delivery();
+        d.setDelivery_id(rs.getString("delivery_id"));
+        d.setStatus(rs.getString("status"));
+        d.setBike_id(rs.getString("bike_id"));
+
+        Timestamp est = rs.getTimestamp("estimated_arrival");
+        if (est != null) d.setEstimated_arrival(est.toInstant().toString());
+        Timestamp upd = rs.getTimestamp("updated_at");
+        if (upd != null) d.setUpdated_at(upd.toInstant().toString());
+        Timestamp cre = rs.getTimestamp("created_at");
+        if (cre != null) d.setCreated_at(cre.toInstant().toString());
+
+        String riderId = rs.getString("rider_id");
+        if (riderId != null) {
+            d.setRider(new Delivery.RiderInfo(
+                riderId,
+                rs.getString("rider_name"),
+                rs.getString("rider_phone")));
+        }
+        d.setClient(new Delivery.ClientInfo(
+            rs.getString("client_id"),
+            rs.getString("client_name")));
+        d.setDestination(new Delivery.Destination(
+            rs.getString("dest_address"),
+            rs.getDouble("dest_lat"),
+            rs.getDouble("dest_lng")));
+        return d;
+    }
+
+    @Override
+    public Delivery create(Delivery delivery) throws Exception {
+        String sql = "INSERT INTO deliveries " +
+            "(delivery_id, status, bike_id, client_id, client_name, " +
+            "dest_address, dest_lat, dest_lng, estimated_arrival, updated_at, created_at) " +
+            "VALUES (?, 'PENDIENTE', ?, ?, ?, ?, ?, ?, ?, NOW(), NOW()) RETURNING delivery_id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, delivery.getDelivery_id());
+            ps.setString(2, delivery.getBike_id());
+            ps.setString(3, delivery.getClient().id);
+            ps.setString(4, delivery.getClient().name);
+            ps.setString(5, delivery.getDestination().address);
+            ps.setDouble(6, delivery.getDestination().lat);
+            ps.setDouble(7, delivery.getDestination().lng);
+            ps.setString(8, delivery.getEstimated_arrival());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return findById(rs.getString("delivery_id"));
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Delivery findById(String deliveryId) throws Exception {
+        String sql = BASE_SELECT + "WHERE d.delivery_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, deliveryId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return mapDelivery(rs);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Delivery assignRider(String deliveryId, String riderId) throws Exception {
+        String sql = "UPDATE deliveries SET rider_id = ?, status = 'EN_CAMINO', updated_at = NOW() " +
+                     "WHERE delivery_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, riderId);
+            ps.setString(2, deliveryId);
+            if (ps.executeUpdate() == 0) return null;
+        }
+        return findById(deliveryId);
+    }
+
+    @Override
+    public Delivery updateStatus(String deliveryId, String newStatus) throws Exception {
+        String sql = "UPDATE deliveries SET status = ?, updated_at = NOW() WHERE delivery_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newStatus);
+            ps.setString(2, deliveryId);
+            if (ps.executeUpdate() == 0) return null;
+        }
+        return findById(deliveryId);
+    }
+
+    @Override
+    public List<Delivery> findByRider(String riderId) throws Exception {
+        String sql = BASE_SELECT + "WHERE d.rider_id = ? ORDER BY d.created_at DESC";
+        List<Delivery> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, riderId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) list.add(mapDelivery(rs));
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public List<Delivery> findCompletedByRider(String riderId) throws Exception {
+        String sql = BASE_SELECT + "WHERE d.rider_id = ? AND d.status = 'ENTREGADO' ORDER BY d.updated_at DESC";
+        List<Delivery> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, riderId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) list.add(mapDelivery(rs));
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public List<Rider> findInactiveRiders(int days) throws Exception {
+        String sql = "SELECT r.rider_id, r.name, r.phone, r.status, " +
+            "MAX(d.updated_at) AS last_delivery_at " +
+            "FROM riders r " +
+            "LEFT JOIN deliveries d ON d.rider_id = r.rider_id AND d.status = 'ENTREGADO' " +
+            "WHERE r.status = 'ACTIVO' " +
+            "GROUP BY r.rider_id, r.name, r.phone, r.status " +
+            "HAVING MAX(d.updated_at) IS NULL " +
+            "   OR MAX(d.updated_at) < NOW() - (? || ' days')::INTERVAL " +
+            "ORDER BY last_delivery_at ASC NULLS FIRST";
+        List<Rider> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, days);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Rider rider = new Rider();
+                    rider.setId(rs.getString("rider_id"));
+                    rider.setName(rs.getString("name"));
+                    rider.setPhone(rs.getString("phone"));
+                    rider.setStatus(rs.getString("status"));
+                    Timestamp last = rs.getTimestamp("last_delivery_at");
+                    rider.setLast_delivery_at(last != null ? last.toInstant().toString() : null);
+                    list.add(rider);
+                }
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public boolean riderExists(String riderId) throws Exception {
+        String sql = "SELECT 1 FROM riders WHERE rider_id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, riderId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\service\DeliveryService.java
+==================================================
+
+package delivery.service;
+
+import delivery.dto.DeliveryResponseDto;
+import delivery.exception.ApiException;
+import delivery.factory.DaoFactory;
+import delivery.model.Delivery;
+import delivery.model.Rider;
+import delivery.repository.DeliveryDao;
+
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Capa de negocio del Delivery Service.
+ * Aplica validaciones de dominio antes de delegar al DAO.
+ */
+public class DeliveryService {
+
+    private static final Set<String> VALID_STATUSES = Set.of("PENDIENTE", "EN_CAMINO", "ENTREGADO");
+
+    private final DeliveryDao deliveryDao;
+
+    public DeliveryService() {
+        this.deliveryDao = DaoFactory.getDeliveryDao();
+    }
+
+    // Constructor para tests (inyección de dependencias)
+    public DeliveryService(DeliveryDao deliveryDao) {
+        this.deliveryDao = deliveryDao;
+    }
+
+    public DeliveryResponseDto createDelivery(Delivery delivery) {
+        try {
+            if (delivery.getDelivery_id() == null || delivery.getDelivery_id().isBlank())
+                throw new ApiException(400, "delivery_id es obligatorio");
+            if (delivery.getBike_id() == null || delivery.getBike_id().isBlank())
+                throw new ApiException(400, "bike_id es obligatorio");
+            if (delivery.getClient() == null || delivery.getClient().id == null)
+                throw new ApiException(400, "client.id es obligatorio");
+            if (delivery.getDestination() == null || delivery.getDestination().address == null)
+                throw new ApiException(400, "destination.address es obligatoria");
+
+            Delivery created = deliveryDao.create(delivery);
+            return DeliveryResponseDto.from(created);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error creando entrega: " + e.getMessage());
+        }
+    }
+
+    public DeliveryResponseDto getDelivery(String deliveryId) {
+        try {
+            Delivery d = deliveryDao.findById(deliveryId);
+            if (d == null) throw new ApiException(404, "Entrega no encontrada: " + deliveryId);
+            return DeliveryResponseDto.from(d);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error obteniendo entrega: " + e.getMessage());
+        }
+    }
+
+    public DeliveryResponseDto assignRider(String deliveryId, String riderId) {
+        try {
+            if (!deliveryDao.riderExists(riderId))
+                throw new ApiException(404, "El repartidor con id '" + riderId + "' no existe");
+
+            Delivery d = deliveryDao.findById(deliveryId);
+            if (d == null) throw new ApiException(404, "Entrega no encontrada: " + deliveryId);
+
+            if (!"PENDIENTE".equals(d.getStatus()))
+                throw new ApiException(400, "Solo se puede asignar repartidor a entregas en estado PENDIENTE");
+
+            Delivery updated = deliveryDao.assignRider(deliveryId, riderId);
+            return DeliveryResponseDto.from(updated);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error asignando repartidor: " + e.getMessage());
+        }
+    }
+
+    public DeliveryResponseDto updateStatus(String deliveryId, String newStatus) {
+        try {
+            if (!VALID_STATUSES.contains(newStatus))
+                throw new ApiException(400, "Estado inválido. Use: PENDIENTE, EN_CAMINO o ENTREGADO");
+
+            Delivery d = deliveryDao.findById(deliveryId);
+            if (d == null) throw new ApiException(404, "Entrega no encontrada: " + deliveryId);
+
+            Delivery updated = deliveryDao.updateStatus(deliveryId, newStatus);
+            return DeliveryResponseDto.from(updated);
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ApiException(500, "Error actualizando estado: " + e.getMessage());
+        }
+    }
+
+    public List<Delivery> getDeliveriesByRider(String riderId) {
+        try {
+            return deliveryDao.findByRider(riderId);
+        } catch (Exception e) {
+            throw new ApiException(500, "Error obteniendo entregas del repartidor: " + e.getMessage());
+        }
+    }
+
+    public List<Delivery> getCompletedByRider(String riderId) {
+        try {
+            return deliveryDao.findCompletedByRider(riderId);
+        } catch (Exception e) {
+            throw new ApiException(500, "Error obteniendo historial: " + e.getMessage());
+        }
+    }
+
+    public List<Rider> getInactiveRiders(int days) {
+        try {
+            if (days <= 0) days = 7;
+            return deliveryDao.findInactiveRiders(days);
+        } catch (Exception e) {
+            throw new ApiException(500, "Error obteniendo repartidores inactivos: " + e.getMessage());
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\util\JsonUtil.java
+==================================================
+
+package delivery.util;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Map;
+
+public class JsonUtil {
+
+    public static final Gson GSON = new GsonBuilder()
+            .setPrettyPrinting()
+            .serializeNulls()
+            .create();
+
+    private JsonUtil() {}
+
+    public static String readBody(HttpServletRequest req) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = req.getReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) sb.append(line);
+        }
+        return sb.toString();
+    }
+
+    public static void writeJson(HttpServletResponse resp, int status, Object data) throws IOException {
+        resp.setStatus(status);
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+        try (PrintWriter out = resp.getWriter()) {
+            out.print(GSON.toJson(data));
+        }
+    }
+
+    public static void writeError(HttpServletResponse resp, int status, String message) throws IOException {
+        writeJson(resp, status, Map.of("error", message, "status", status));
+    }
+
+    public static String toJson(Object obj) { return GSON.toJson(obj); }
+
+    public static <T> T fromJson(String json, Class<T> clazz) { return GSON.fromJson(json, clazz); }
+
+    public static String errorJson(String message) {
+        return "{\"error\":\"" + message + "\"}";
+    }
+
+    public static String extractString(String json, String key) {
+        try {
+            return GSON.fromJson(json, com.google.gson.JsonObject.class).get(key).getAsString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static Long extractLong(String json, String key) {
+        try {
+            return GSON.fromJson(json, com.google.gson.JsonObject.class).get(key).getAsLong();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\delivery\util\JwtUtil.java
+==================================================
+
+package delivery.util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+/**
+ * Utilidades JWT compartidas con el Auth Service.
+ * Valida tokens firmados con HMAC-SHA256. El secreto debe coincidir con el de Auth.
+ */
+public class JwtUtil {
+
+    private static final String SECRET_KEY = "mi_secreto_super_seguro_warehouse_2026";
+
+    public static boolean isValid(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+            String signatureInput = parts[0] + "." + parts[1];
+            String expectedSig = sign(signatureInput, SECRET_KEY);
+            if (!expectedSig.equals(parts[2])) return false;
+            String payload = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+            Long exp = JsonUtil.extractLong(payload, "exp");
+            if (exp != null && System.currentTimeMillis() / 1000 > exp) return false;
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static String getSubject(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            String payload = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+            return JsonUtil.extractString(payload, "sub");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public static String extractRole(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            String payload = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+            return JsonUtil.extractString(payload, "role");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static String sign(String data, String key) throws Exception {
+        Mac hmac = Mac.getInstance("HmacSHA256");
+        hmac.init(new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+        return Base64.getUrlEncoder().withoutPadding()
+            .encodeToString(hmac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/delivery"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\delivery-1.0-SNAPSHOT\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/delivery"/>
+
+
+==================================================
+ ARCHIVO: .\target\delivery-1.0-SNAPSHOT\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\delivery-1.0-SNAPSHOT\WEB-INF\classes\config.properties
+==================================================
+
+# ── SEGURIDAD (JWT) ────────────────────────────────────────
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# ── URLS DE LOS MICROSERVICIOS (Puerto 8080 Único) ─────────
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\delivery-1.0-SNAPSHOT\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\delivery-1.0-SNAPSHOT\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=delivery
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>delivery</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.3</version>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- JWT -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

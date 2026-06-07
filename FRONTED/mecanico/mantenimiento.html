@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Órdenes de Mantenimiento</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Taller</a>
+  <div class="navbar-user">
+    <div class="user-chip amber"><i class="bi bi-wrench-adjustable" style="color:#d97706;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">MC</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Panel</a></li>
+      <li><a href="mantenimiento.html"><i class="bi bi-tools"></i> Órdenes de Mantenimiento</a></li>
+      <li><a href="novedades.html"><i class="bi bi-flag"></i> Novedades</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="page-header mb-0">
+        <h1>Órdenes de Trabajo</h1>
+        <p>Historial y fichas hidráulicas/mecánicas asignadas a tu cuenta</p>
+      </div>
+      <button class="btn-primary-custom" onclick="abrirCrearMantenimiento()" style="background:#d97706;border-color:#d97706;color:#fff;">
+        <i class="bi bi-plus-circle me-2"></i>Iniciar Reparación / Ficha
+      </button>
+    </div>
+
+    <!-- Active tasks list -->
+    <div id="cont-mantenimientos"></div>
+  </div>
+</div>
+
+<!-- Modal finalizar mantenimiento -->
+<div class="modal fade" id="modalFinalizar" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Finalizar Ficha de Mantenimiento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-xs">
+        <input type="hidden" id="fin-id">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="bs-label">Diagnóstico final y trabajo realizado</label>
+            <textarea id="fin-diagnostico" class="bs-input" rows="3" placeholder="Se ajustaron las pastillas de freno y se engrasó la transmisión..."></textarea>
+          </div>
+          <div class="col-6">
+            <label class="bs-label">Costo Repuestos ($ COP)</label>
+            <input type="number" id="fin-costo" class="bs-input" value="15000">
+          </div>
+          <div class="col-6">
+            <label class="bs-label">Horas Trabajadas</label>
+            <input type="number" id="fin-horas" class="bs-input" value="1" step="0.5">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-finalizar-ok" onclick="confirmarFinalización()" style="background:#d97706;border-color:#d97706;color:#fff;">
+          <i class="bi bi-check-circle me-2"></i>Completar Ficha
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal solicitar repuesto -->
+<div class="modal fade" id="modalRepuesto" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Solitud de Repuesto al Almacén</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-xs">
+        <input type="hidden" id="part-id-mnt">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="bs-label">Seleccionar Repuesto</label>
+            <select id="part-select" class="bs-input">
+              <option value="1">Pastillas de freno disco (Pares)</option>
+              <option value="2">Cadena Shimano 11vel (Und)</option>
+              <option value="3">Llantas de montaña 29'' (Und)</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Cantidad Requerida</label>
+            <input type="number" id="part-cant" class="bs-input" value="1">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-repuesto-ok" onclick="confirmarRepuesto()" style="background:#d97706;border-color:#d97706;color:#fff;">
+          <i class="bi bi-basket me-2"></i>Solicitar Repuesto
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal crear mantenimiento -->
+<div class="modal fade" id="modalCrear" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Abrir Ficha de Taller</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-xs">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="bs-label">ID Bicicleta esperada en taller</label>
+            <input type="number" id="crear-bici" class="bs-input" placeholder="Ej: 3">
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Tipo de avería</label>
+            <select id="crear-tipo" class="bs-input">
+              <option value="Correctivo">Correctivo (Reparación)</option>
+              <option value="Preventivo">Preventivo (Revisión ordinaria)</option>
+              <option value="inspeccion">Inspección Diagnóstica</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Descripción de falla reportada</label>
+            <textarea id="crear-desc" class="bs-input" rows="2" placeholder="Frenos largos, llanta delantera ponchada..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-crear-ok" onclick="confirmarCrear()" style="background:#d97706;border-color:#d97706;color:#fff;">
+          <i class="bi bi-wrench me-2"></i>Iniciar Mantenimiento
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('mecanico');
+  if (session) { initNavbar(); cargarMantenimientos(); }
+
+  async function cargarMantenimientos() {
+    const cont = document.getElementById('cont-mantenimientos');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Solicitando historial...</div>`;
+    try {
+      // ✅ GET /api/mantenimientos — no filtra por mecánico.
+      // Traemos todos y filtramos por idEmpleado === session.id en el cliente.
+      // El filtro ?resultado= es opcional: Pendiente | En proceso | Finalizado
+      const data = await MaintenanceAPI.listarTodos();
+      const todos = Array.isArray(data) ? data : (data.data || []);
+
+      // Filtrar los asignados a este mecánico
+      const mios = todos.filter(m =>
+        String(m.idEmpleado) === String(session.id)
+      );
+
+      // Si ninguno coincide (ej: token no guarda idEmpleado), mostrar todos
+      const list = mios.length > 0 ? mios : todos;
+
+      if (!list.length) {
+        cont.innerHTML = emptyState('🔧', 'Sin órdenes de trabajo',
+          'No tienes asignadas órdenes de mantenimiento en el sistema.');
+        return;
+      }
+
+      cont.innerHTML = `
+        <div class="bs-table-wrapper fade-in">
+          <table class="bs-table">
+            <thead>
+              <tr>
+                <th>Ficha</th>
+                <th>Bicicleta</th>
+                <th>Modelo / Color</th>
+                <th>Descripción</th>
+                <th>Inicio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(m => {
+                // ✅ resultado: 'Pendiente' | 'En proceso' | 'Finalizado'
+                const activa = m.resultado === 'Pendiente' || m.resultado === 'En proceso';
+                return `<tr>
+                  <td class="col-id font-mono">#${m.idMantenimiento}</td>
+                  <td class="fw-600">Bici #${m.idBicicleta}</td>
+                  <td>
+                    <span class="fw-500">${m.modeloBicicleta || '—'}</span>
+                    ${m.colorBicicleta ? `<br><span class="fs-12 text-muted-fg">${m.colorBicicleta}</span>` : ''}
+                  </td>
+                  <td class="fs-13 text-muted-fg" style="max-width:220px;">
+                    ${(m.observaciones || 'Sin observaciones').substring(0, 70)}
+                    ${(m.observaciones || '').length > 70 ? '…' : ''}
+                  </td>
+                  <td class="fs-13">${formatFecha(m.fechaInicio)}</td>
+                  <td>${badgeResultado(m.resultado)}</td>
+                  <td>
+                    ${activa ? `
+                      <div class="d-flex gap-1 flex-wrap">
+                        <button class="btn btn-outline-success py-1 px-2 fs-12"
+                          onclick="abrirFinalizar(${m.idMantenimiento})">
+                          <i class="bi bi-check-lg"></i> Listo
+                        </button>
+                        <button class="btn btn-outline-warning py-1 px-2 fs-12"
+                          onclick="abrirRepuesto(${m.idMantenimiento})">
+                          <i class="bi bi-basket"></i> Repuesto
+                        </button>
+                      </div>
+                    ` : `<span class="text-emerald fs-12 fw-600">
+                        <i class="bi bi-check2-all"></i> Finalizada
+                      </span>`}
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    } catch(e) {
+      cont.innerHTML = errorState(e.message || 'No se pudo cargar el historial de mantenimientos.');
+    }
+  }
+
+  // ✅ Badge usando los valores reales de resultado
+  function badgeResultado(resultado) {
+    const map = {
+      'Pendiente':   'bs-badge-pendiente',
+      'En proceso':  'bs-badge-mantenimiento',
+      'Finalizado':  'bs-badge-completada'
+    };
+    return `<span class="bs-badge ${map[resultado] || 'bs-badge-pendiente'}">
+      ${resultado || 'Pendiente'}
+    </span>`;
+  }
+
+  // ── Finalizar mantenimiento ───────────────────────────────────────────────
+  function abrirFinalizar(id) {
+    document.getElementById('fin-id').value = id;
+    setVal('fin-diagnostico', '');
+    setVal('fin-costo', '15000');
+    setVal('fin-horas', '1');
+    new bootstrap.Modal(document.getElementById('modalFinalizar')).show();
+  }
+
+  async function confirmarFinalización() {
+    const id  = document.getElementById('fin-id').value;
+    const obs = getVal('fin-diagnostico');
+    if (!obs) { toast('Ingresa el diagnóstico / trabajo realizado', 'warning'); return; }
+
+    // ✅ TerminarRequest solo acepta: idMantenimiento (int), idEmpleado (int), observaciones (String)
+    // Los campos costo y horas NO existen en el servidor — los ignoramos.
+    const body = {
+      idMantenimiento: parseInt(id),
+      idEmpleado:      parseInt(session.id),
+      observaciones:   obs
+    };
+
+    setLoading('btn-finalizar-ok', true);
+    try {
+      // ✅ POST /api/mantenimientos/terminar
+      await MaintenanceAPI.terminar(body.idMantenimiento, body.idEmpleado, body.observaciones);
+      toast('¡Ficha cerrada! La bicicleta fue marcada como Disponible automáticamente.');
+      bootstrap.Modal.getInstance(document.getElementById('modalFinalizar')).hide();
+      await cargarMantenimientos();
+    } catch(e) {
+      toast(e.message || 'Error al finalizar el mantenimiento', 'error');
+    } finally {
+      setLoading('btn-finalizar-ok', false);
+    }
+  }
+
+  // ── Solicitar repuesto al almacén ─────────────────────────────────────────
+  function abrirRepuesto(idMnt) {
+    document.getElementById('part-id-mnt').value = idMnt;
+    setVal('part-cant', '1');
+    new bootstrap.Modal(document.getElementById('modalRepuesto')).show();
+  }
+
+  async function confirmarRepuesto() {
+    const idMnt  = parseInt(document.getElementById('part-id-mnt').value);
+    // ✅ el select tiene value="1", "2", "3" — ese es el idRepuesto real
+    const idRep  = parseInt(document.getElementById('part-select').value);
+    const cant   = parseInt(getVal('part-cant')) || 1;
+
+    if (cant < 1) { toast('La cantidad debe ser mayor a 0', 'warning'); return; }
+
+    // ✅ AgregarRepuestoServlet.RepuestoRequest espera:
+    // idMantenimiento (int), idEmpleado (int), idRepuesto (int), cantidad (int)
+    setLoading('btn-repuesto-ok', true);
+    try {
+      await MaintenanceAPI.solicitarRepuesto(idMnt, parseInt(session.id), idRep, cant);
+      toast('Repuesto solicitado. El almacén descontará el stock automáticamente.');
+      bootstrap.Modal.getInstance(document.getElementById('modalRepuesto')).hide();
+    } catch(e) {
+      toast(e.message || 'Error al solicitar repuesto', 'error');
+    } finally {
+      setLoading('btn-repuesto-ok', false);
+    }
+  }
+
+  // ── Crear mantenimiento ───────────────────────────────────────────────────
+  function abrirCrearMantenimiento() {
+    setVal('crear-bici', '');
+    setVal('crear-desc', '');
+    new bootstrap.Modal(document.getElementById('modalCrear')).show();
+  }
+
+  async function confirmarCrear() {
+    const idBici = parseInt(getVal('crear-bici'));
+    const obs    = getVal('crear-desc');
+
+    if (!idBici || idBici <= 0) { toast('Ingresa el ID de la bicicleta', 'warning'); return; }
+    if (!obs)                   { toast('Describe la falla o avería reportada', 'warning'); return; }
+
+    // ✅ MantenimientoRequest espera: idBicicleta (int), idEmpleado (int), observaciones (String)
+    // El campo "tipo" NO existe — se elimina. El campo es idEmpleado no idMecanico.
+    const body = {
+      idBicicleta:  idBici,
+      idEmpleado:   parseInt(session.id),
+      observaciones: obs
+      // ✅ El tipo del formulario (crear-tipo) no lo acepta el servidor — ignorado.
+    };
+
+    setLoading('btn-crear-ok', true);
+    try {
+      // ✅ POST /api/mantenimientos/crear
+      await MaintenanceAPI.crear(body);
+      toast('¡Ficha de taller abierta! La bicicleta fue puesta en estado "En mantenimiento".');
+      bootstrap.Modal.getInstance(document.getElementById('modalCrear')).hide();
+      await cargarMantenimientos();
+    } catch(e) {
+      toast(e.message || 'Error al crear el mantenimiento', 'error');
+    } finally {
+      setLoading('btn-crear-ok', false);
+    }
+  }
+</script>
+</body>
+</html>

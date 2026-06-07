@@ -1,0 +1,14 @@
+com\bikeshare\reservation\client\BikeServiceClient.class
+com\bikeshare\reservation\presentation\ReservationServlet.class
+com\bikeshare\reservation\util\JsonUtil.class
+com\bikeshare\reservation\config\DatabaseConfig.class
+com\bikeshare\reservation\presentation\SecurityFilter.class
+com\bikeshare\reservation\service\ReservationService.class
+com\bikeshare\reservation\model\Reservation.class
+com\bikeshare\reservation\presentation\CancelReservationServlet.class
+com\bikeshare\reservation\presentation\AccessoryServlet.class
+com\bikeshare\reservation\service\ServiceException.class
+com\bikeshare\reservation\repository\ReservationRepository.class
+com\bikeshare\reservation\client\PaymentServiceClient.class
+com\bikeshare\reservation\model\ReservationAccessory.class
+com\bikeshare\reservation\util\JwtUtil.class

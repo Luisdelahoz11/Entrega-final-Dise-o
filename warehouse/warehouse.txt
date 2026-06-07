@@ -1,0 +1,2877 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   nb-configuration.xml
+│   payment_db_backup.dump
+│   pom.xml
+│   warehouse.txt
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   └───warehouse
+│   │   │       ├───config
+│   │   │       │       DatabaseConfig.java
+│   │   │       │       
+│   │   │       ├───dto
+│   │   │       │       OrderDeliveryDto.java
+│   │   │       │       PartRequestDto.java
+│   │   │       │       PartResponseDto.java
+│   │   │       │       StockAlertResponseDto.java
+│   │   │       │       UpdateStockDto.java
+│   │   │       │       
+│   │   │       ├───exception
+│   │   │       │       ApiException.java
+│   │   │       │       InsufficientStockException.java
+│   │   │       │       PartNotFoundException.java
+│   │   │       │       
+│   │   │       ├───factory
+│   │   │       │       DaoFactory.java
+│   │   │       │       
+│   │   │       ├───model
+│   │   │       │       Novedad.java
+│   │   │       │       Part.java
+│   │   │       │       PartOrder.java
+│   │   │       │       StockAlert.java
+│   │   │       │       
+│   │   │       ├───presentation
+│   │   │       │       OrderServlet.java
+│   │   │       │       PartServlet.java
+│   │   │       │       ReportServlet.java
+│   │   │       │       StockServlet.java
+│   │   │       │       
+│   │   │       ├───repository
+│   │   │       │       NovedadDao.java
+│   │   │       │       NovedadDaoImpl.java
+│   │   │       │       PartDao.java
+│   │   │       │       PartDaoImpl.java
+│   │   │       │       PartOrderDao.java
+│   │   │       │       PartOrderDaoImpl.java
+│   │   │       │       StockAlertDao.java
+│   │   │       │       StockAlertDaoImpl.java
+│   │   │       │       
+│   │   │       ├───service
+│   │   │       │       AlertService.java
+│   │   │       │       OrderService.java
+│   │   │       │       PartService.java
+│   │   │       │       StockService.java
+│   │   │       │       
+│   │   │       └───util
+│   │   │               JsonUtil.java
+│   │   │               JwtUtil.java
+│   │   │               
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   warehouse.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───META-INF
+    │   │       persistence.xml
+    │   │       
+    │   └───warehouse
+    │       ├───config
+    │       │       DatabaseConfig.class
+    │       │       
+    │       ├───dto
+    │       │       OrderDeliveryDto.class
+    │       │       PartRequestDto.class
+    │       │       PartResponseDto.class
+    │       │       StockAlertResponseDto.class
+    │       │       UpdateStockDto.class
+    │       │       
+    │       ├───exception
+    │       │       ApiException.class
+    │       │       InsufficientStockException.class
+    │       │       PartNotFoundException.class
+    │       │       
+    │       ├───factory
+    │       │       DaoFactory.class
+    │       │       
+    │       ├───model
+    │       │       Novedad.class
+    │       │       Part.class
+    │       │       PartOrder.class
+    │       │       StockAlert.class
+    │       │       
+    │       ├───presentation
+    │       │       OrderServlet.class
+    │       │       PartServlet.class
+    │       │       ReportServlet.class
+    │       │       StockServlet.class
+    │       │       
+    │       ├───repository
+    │       │       NovedadDao.class
+    │       │       NovedadDaoImpl$Binder.class
+    │       │       NovedadDaoImpl.class
+    │       │       PartDao.class
+    │       │       PartDaoImpl.class
+    │       │       PartOrderDao.class
+    │       │       PartOrderDaoImpl$Binder.class
+    │       │       PartOrderDaoImpl.class
+    │       │       StockAlertDao.class
+    │       │       StockAlertDaoImpl.class
+    │       │       
+    │       ├───service
+    │       │       AlertService.class
+    │       │       OrderService.class
+    │       │       PartService.class
+    │       │       StockService.class
+    │       │       
+    │       └───util
+    │               JsonUtil.class
+    │               JwtUtil.class
+    │               
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    ├───test-classes
+    └───warehouse
+        │   index.html
+        │   Tomcat.dpf
+        │   
+        ├───META-INF
+        │       context.xml
+        │       
+        └───WEB-INF
+            │   beans.xml
+            │   web.xml
+            │   
+            ├───classes
+            │   │   config.properties
+            │   │   
+            │   ├───META-INF
+            │   │       persistence.xml
+            │   │       
+            │   └───warehouse
+            │       ├───config
+            │       │       DatabaseConfig.class
+            │       │       
+            │       ├───dto
+            │       │       OrderDeliveryDto.class
+            │       │       PartRequestDto.class
+            │       │       PartResponseDto.class
+            │       │       StockAlertResponseDto.class
+            │       │       UpdateStockDto.class
+            │       │       
+            │       ├───exception
+            │       │       ApiException.class
+            │       │       InsufficientStockException.class
+            │       │       PartNotFoundException.class
+            │       │       
+            │       ├───factory
+            │       │       DaoFactory.class
+            │       │       
+            │       ├───model
+            │       │       Novedad.class
+            │       │       Part.class
+            │       │       PartOrder.class
+            │       │       StockAlert.class
+            │       │       
+            │       ├───presentation
+            │       │       OrderServlet.class
+            │       │       PartServlet.class
+            │       │       ReportServlet.class
+            │       │       StockServlet.class
+            │       │       
+            │       ├───repository
+            │       │       NovedadDao.class
+            │       │       NovedadDaoImpl$Binder.class
+            │       │       NovedadDaoImpl.class
+            │       │       PartDao.class
+            │       │       PartDaoImpl.class
+            │       │       PartOrderDao.class
+            │       │       PartOrderDaoImpl$Binder.class
+            │       │       PartOrderDaoImpl.class
+            │       │       StockAlertDao.class
+            │       │       StockAlertDaoImpl.class
+            │       │       
+            │       ├───service
+            │       │       AlertService.class
+            │       │       OrderService.class
+            │       │       PartService.class
+            │       │       StockService.class
+            │       │       
+            │       └───util
+            │               JsonUtil.class
+            │               JwtUtil.class
+            │               
+            └───lib
+                    checker-qual-3.49.3.jar
+                    error_prone_annotations-2.38.0.jar
+                    gson-2.13.1.jar
+                    jackson-annotations-2.12.7.jar
+                    jackson-core-2.12.7.jar
+                    jackson-databind-2.12.7.1.jar
+                    jjwt-api-0.12.6.jar
+                    jjwt-impl-0.12.6.jar
+                    jjwt-jackson-0.12.6.jar
+                    postgresql-42.7.7.jar
+                    
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\config\DatabaseConfig.java
+==================================================
+
+package warehouse.config;
+
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.Properties;
+
+/**
+ * Patrón Singleton para manejar la Configuración y Conexiones de Base de Datos (PostgreSQL)
+ * en Apache Tomcat de forma centralizada y segura.
+ */
+public class DatabaseConfig {
+
+    private static DatabaseConfig instance;
+    private Properties props;
+
+    private DatabaseConfig() {
+        props = new Properties();
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if (input == null) {
+                // Valores de fallback por defecto para el entorno
+                props.setProperty("db.url", "jdbc:postgresql://localhost:5432/warehouse_db");
+                props.setProperty("db.user", "duban");
+                props.setProperty("db.password", "DubanPro123!");
+            } else {
+                props.load(input);
+            }
+            Class.forName("org.postgresql.Driver");
+        } catch (Exception e) {
+            throw new RuntimeException("Error cargando la configuración de base de datos", e);
+        }
+    }
+
+    public static synchronized DatabaseConfig getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConfig();
+        }
+        return instance;
+    }
+
+    public Connection getConnection() throws Exception {
+        return DriverManager.getConnection(
+            props.getProperty("db.url"),
+            props.getProperty("db.user"),
+            props.getProperty("db.password")
+        );
+    }
+
+    public String getProperty(String key, String defaultValue) {
+        return props.getProperty(key, defaultValue);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\dto\OrderDeliveryDto.java
+==================================================
+
+package warehouse.dto;
+
+/**
+ * DTO para registrar la entrega física de un repuesto a un mecánico en el taller.
+ */
+public class OrderDeliveryDto {
+    private long partId;
+    private String mechanicId;
+    private String maintenanceId;
+    private int quantity;
+
+    // Getters y Setters
+    public long getPartId() { return partId; }
+    public void setPartId(long partId) { this.partId = partId; }
+
+    public String getMechanicId() { return mechanicId; }
+    public void setMechanicId(String mechanicId) { this.mechanicId = mechanicId; }
+
+    public String getMaintenanceId() { return maintenanceId; }
+    public void setMaintenanceId(String maintenanceId) { this.maintenanceId = maintenanceId; }
+
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\dto\PartRequestDto.java
+==================================================
+
+package warehouse.dto;
+
+/**
+ * DTO para crear o solicitar nuevos repuestos.
+ */
+public class PartRequestDto {
+    private String name;
+    private String code;
+    private String category;
+    private String description;
+    private int minimumStock;
+    private String unit;
+    private double unitPrice;
+
+    // Getters y Setters
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public int getMinimumStock() { return minimumStock; }
+    public void setMinimumStock(int minimumStock) { this.minimumStock = minimumStock; }
+
+    public String getUnit() { return unit; }
+    public void setUnit(String unit) { this.unit = unit; }
+
+    public double getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(double unitPrice) { this.unitPrice = unitPrice; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\dto\PartResponseDto.java
+==================================================
+
+package warehouse.dto;
+
+import warehouse.model.Part;
+
+/**
+ * DTO para la representación del repuesto que se devuelve en las respuestas JSON.
+ * Incluye lógica de negocio para derivar stockStatus de forma dinámica.
+ */
+public class PartResponseDto {
+    private long id;
+    private String name;
+    private String code;
+    private String category;
+    private String description;
+    private int currentStock;
+    private int minimumStock;
+    private String unit;
+    private double unitPrice;
+    private String stockStatus; // "OK" | "BAJO" | "CRITICO"
+
+    public static PartResponseDto from(Part part) {
+        PartResponseDto dto = new PartResponseDto();
+        dto.setId(part.getId());
+        dto.setName(part.getName());
+        dto.setCode(part.getCode());
+        dto.setCategory(part.getCategory());
+        dto.setDescription(part.getDescription());
+        dto.setCurrentStock(part.getCurrentStock());
+        dto.setMinimumStock(part.getMinimumStock());
+        dto.setUnit(part.getUnit());
+        dto.setUnitPrice(part.getUnitPrice());
+
+        // Derivar el estado del stock
+        if (part.getCurrentStock() == 0) {
+            dto.setStockStatus("CRITICO");
+        } else if (part.getCurrentStock() <= part.getMinimumStock()) {
+            dto.setStockStatus("BAJO");
+        } else {
+            dto.setStockStatus("OK");
+        }
+        return dto;
+    }
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public int getCurrentStock() { return currentStock; }
+    public void setCurrentStock(int currentStock) { this.currentStock = currentStock; }
+
+    public int getMinimumStock() { return minimumStock; }
+    public void setMinimumStock(int minimumStock) { this.minimumStock = minimumStock; }
+
+    public String getUnit() { return unit; }
+    public void setUnit(String unit) { this.unit = unit; }
+
+    public double getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(double unitPrice) { this.unitPrice = unitPrice; }
+
+    public String getStockStatus() { return stockStatus; }
+    public void setStockStatus(String stockStatus) { this.stockStatus = stockStatus; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\dto\StockAlertResponseDto.java
+==================================================
+
+package warehouse.dto;
+
+import warehouse.model.StockAlert;
+
+/**
+ * DTO para la respuesta JSON de una alerta de stock.
+ * Calcula de manera desnormalizada e interactiva el deficit necesario para alcanzar el stock mínimo.
+ */
+public class StockAlertResponseDto {
+    private long id;
+    private long partId;
+    private String partName;
+    private int currentStock;
+    private int minimumStock;
+    private int deficit; // Campo calculado en tiempo de transporte: minimumStock - currentStock
+    private String status;
+    private String triggeredAt;
+    private String resolvedAt;
+
+    public static StockAlertResponseDto from(StockAlert alert) {
+        StockAlertResponseDto dto = new StockAlertResponseDto();
+        dto.setId(alert.getId());
+        dto.setPartId(alert.getPartId());
+        dto.setPartName(alert.getPartName());
+        dto.setCurrentStock(alert.getCurrentStock());
+        dto.setMinimumStock(alert.getMinimumStock());
+        dto.setDeficit(Math.max(0, alert.getMinimumStock() - alert.getCurrentStock()));
+        dto.setStatus(alert.getStatus());
+        dto.setTriggeredAt(alert.getTriggeredAt());
+        dto.setResolvedAt(alert.getResolvedAt());
+        return dto;
+    }
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public long getPartId() { return partId; }
+    public void setPartId(long partId) { this.partId = partId; }
+
+    public String getPartName() { return partName; }
+    public void setPartName(String partName) { this.partName = partName; }
+
+    public int getCurrentStock() { return currentStock; }
+    public void setCurrentStock(int currentStock) { this.currentStock = currentStock; }
+
+    public int getMinimumStock() { return minimumStock; }
+    public void setMinimumStock(int minimumStock) { this.minimumStock = minimumStock; }
+
+    public int getDeficit() { return deficit; }
+    public void setDeficit(int deficit) { this.deficit = deficit; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public String getTriggeredAt() { return triggeredAt; }
+    public void setTriggeredAt(String triggeredAt) { this.triggeredAt = triggeredAt; }
+
+    public String getResolvedAt() { return resolvedAt; }
+    public void setResolvedAt(String resolvedAt) { this.resolvedAt = resolvedAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\dto\UpdateStockDto.java
+==================================================
+
+package warehouse.dto;
+
+/**
+ * DTO para la petición de actualizar manualmente el stock de una pieza.
+ */
+public class UpdateStockDto {
+    private int newQuantity;
+    private String reason;
+
+    // Getters y Setters
+    public int getNewQuantity() { return newQuantity; }
+    public void setNewQuantity(int newQuantity) { this.newQuantity = newQuantity; }
+
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\exception\ApiException.java
+==================================================
+
+package warehouse.exception;
+
+/**
+ * Excepción base para el servicio de Warehouse. Permite que los Servlets capturen
+ * excepciones de negocio con un solo bloque catch y respondan con el código HTTP adecuado.
+ */
+public class ApiException extends RuntimeException {
+    private final int httpStatus;
+
+    public ApiException(int httpStatus, String message) {
+        super(message);
+        this.httpStatus = httpStatus;
+    }
+
+    public int getHttpStatus() {
+        return httpStatus;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\exception\InsufficientStockException.java
+==================================================
+
+package warehouse.exception;
+
+/**
+ * Excepción lanzada cuando la cantidad solicitada de repuestos supera las existencias físicas.
+ */
+public class InsufficientStockException extends ApiException {
+    public InsufficientStockException(String partName, int available) {
+        super(409, "Stock insuficiente para el repuesto '" + partName + "'. Unidades físicas disponibles: " + available);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\exception\PartNotFoundException.java
+==================================================
+
+package warehouse.exception;
+
+/**
+ * Excepción cuando un repuesto requerido no existe.
+ */
+public class PartNotFoundException extends ApiException {
+    public PartNotFoundException(long id) {
+        super(404, "Repuesto con ID " + id + " no encontrado en el inventario.");
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\factory\DaoFactory.java
+==================================================
+
+package warehouse.factory;
+
+import warehouse.repository.*;
+
+/**
+ * Patrón Fábrica (Factory): Abstrae y automatiza la instanciación de los componentes de persistencia.
+ * Desacopla la lógica de negocio y servicios de la implementación de base de datos específica (SQL / PostgreSQL).
+ */
+public class DaoFactory {
+
+    private static final PartDao partDao = new PartDaoImpl();
+    private static final StockAlertDao stockAlertDao = new StockAlertDaoImpl();
+    private static final PartOrderDao partOrderDao = new PartOrderDaoImpl();
+    private static final NovedadDao novedadDao = new NovedadDaoImpl();
+
+    public static PartDao getPartDao() {
+        return partDao;
+    }
+
+    public static StockAlertDao getStockAlertDao() {
+        return stockAlertDao;
+    }
+
+    public static PartOrderDao getPartOrderDao() {
+        return partOrderDao;
+    }
+
+    public static NovedadDao getNovedadDao() {
+        return novedadDao;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\model\Novedad.java
+==================================================
+
+package warehouse.model;
+
+/**
+ * Modelo para el reporte de novedades e incidencias por mecánicos o clientes.
+ * Mapeado de la tabla "novedades".
+ */
+public class Novedad {
+    private long id;
+    private String userId;
+    private String role; // MECANICO | CLIENTE
+    private String title;
+    private String description;
+    private String createdAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getCreatedAt() { return createdAt; }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\model\Part.java
+==================================================
+
+package warehouse.model;
+
+/**
+ * Modelo de Repuesto o Pieza física. Representa la tabla "parts".
+ */
+public class Part {
+    private long id;
+    private String name;
+    private String code;
+    private String category;
+    private String description;
+    private int currentStock;
+    private int minimumStock;
+    private String unit;
+    private double unitPrice;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public int getCurrentStock() { return currentStock; }
+    public void setCurrentStock(int currentStock) { this.currentStock = currentStock; }
+
+    public int getMinimumStock() { return minimumStock; }
+    public void setMinimumStock(int minimumStock) { this.minimumStock = minimumStock; }
+
+    public String getUnit() { return unit; }
+    public void setUnit(String unit) { this.unit = unit; }
+
+    public double getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(double unitPrice) { this.unitPrice = unitPrice; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\model\PartOrder.java
+==================================================
+
+package warehouse.model;
+
+/**
+ * Modelo para el registro de cada pieza despachada al Taller del mecánico.
+ * Mapeado de la tabla "part_orders".
+ */
+public class PartOrder {
+    private long id;
+    private long partId;
+    private String partName; // Desnormalizado a través de JOINs de Base de Datos
+    private String mechanicId;
+    private String maintenanceId;
+    private int quantity;
+    private String status; // ENTREGADO | CONFIRMADO
+    private String deliveredAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public long getPartId() { return partId; }
+    public void setPartId(long partId) { this.partId = partId; }
+
+    public String getPartName() { return partName; }
+    public void setPartName(String partName) { this.partName = partName; }
+
+    public String getMechanicId() { return mechanicId; }
+    public void setMechanicId(String mechanicId) { this.mechanicId = mechanicId; }
+
+    public String getMaintenanceId() { return maintenanceId; }
+    public void setMaintenanceId(String maintenanceId) { this.maintenanceId = maintenanceId; }
+
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public String getDeliveredAt() { return deliveredAt; }
+    public void setDeliveredAt(String deliveredAt) { this.deliveredAt = deliveredAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\model\StockAlert.java
+==================================================
+
+package warehouse.model;
+
+/**
+ * Modelo para las Alertas por stock mínimo alcanzado. Mapeado de la tabla "stock_alerts".
+ */
+public class StockAlert {
+    private long id;
+    private long partId;
+    private String partName; // Desnormalizado a través de JOINs de Base de Datos
+    private int currentStock;
+    private int minimumStock;
+    private String status; // PENDIENTE | RESUELTA
+    private String triggeredAt;
+    private String resolvedAt;
+
+    // Getters y Setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public long getPartId() { return partId; }
+    public void setPartId(long partId) { this.partId = partId; }
+
+    public String getPartName() { return partName; }
+    public void setPartName(String partName) { this.partName = partName; }
+
+    public int getCurrentStock() { return currentStock; }
+    public void setCurrentStock(int currentStock) { this.currentStock = currentStock; }
+
+    public int getMinimumStock() { return minimumStock; }
+    public void setMinimumStock(int minimumStock) { this.minimumStock = minimumStock; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public String getTriggeredAt() { return triggeredAt; }
+    public void setTriggeredAt(String triggeredAt) { this.triggeredAt = triggeredAt; }
+
+    public String getResolvedAt() { return resolvedAt; }
+    public void setResolvedAt(String resolvedAt) { this.resolvedAt = resolvedAt; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\presentation\OrderServlet.java
+==================================================
+
+package warehouse.presentation;
+
+import warehouse.exception.ApiException;
+import warehouse.model.PartOrder;
+import warehouse.dto.OrderDeliveryDto;
+import warehouse.service.OrderService;
+import warehouse.util.JsonUtil;
+import warehouse.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Servlet encargado de la gestión de pedidos y entregas de repuestos para el Taller de Mecánicos.
+ */
+@WebServlet("/api/warehouse/orders/*")
+public class OrderServlet extends HttpServlet {
+
+    private OrderService orderService;
+
+    @Override
+    public void init() throws ServletException {
+        this.orderService = new OrderService();
+    }
+
+    @Override
+    protected void service(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        String method = request.getMethod();
+        if (method.equalsIgnoreCase("PATCH")) {
+            doPatch(request, response);
+        } else {
+            super.service(request, response);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // GET /api/warehouse/orders/mechanic/{mechanicId}
+            if (pathInfo != null && pathInfo.contains("/mechanic/")) {
+                String[] segments = pathInfo.split("/");
+                // pathInfo viene como /mechanic/{mechanicId} -> ["", "mechanic", "{mechanicId}"]
+                if (segments.length >= 3) {
+                    String mechanicId = segments[2];
+                    List<PartOrder> orders = orderService.historialPorMecanico(mechanicId);
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    out.print(JsonUtil.toJson(orders));
+                } else {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Especifique un ID de mecánico válido."));
+                }
+                return;
+            }
+
+            // GET /api/warehouse/orders (Filtro por status opcional)
+            if (pathInfo == null || pathInfo.equals("/")) {
+                String status = request.getParameter("status");
+                List<PartOrder> orders = orderService.listar(status);
+                response.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(orders));
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("Recurso consultado no válido."));
+            }
+
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error listando órdenes: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // POST /api/warehouse/orders/deliver
+            if (pathInfo != null && pathInfo.equals("/deliver")) {
+                String body = readBody(request);
+                OrderDeliveryDto dto = JsonUtil.fromJson(body, OrderDeliveryDto.class);
+
+                if (dto == null || dto.getPartId() <= 0 || dto.getQuantity() <= 0) {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("El ID de repuesto y la cantidad solicitada son campos obligatorios."));
+                    return;
+                }
+
+                PartOrder order = orderService.registrarEntrega(
+                    dto.getPartId(),
+                    dto.getMechanicId(),
+                    dto.getMaintenanceId(),
+                    dto.getQuantity()
+                );
+                response.setStatus(HttpServletResponse.SC_CREATED);
+                out.print(JsonUtil.toJson(order));
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("Ruta de entrega POST incorrecta."));
+            }
+        } catch (ApiException e) {
+            response.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error registrando entrega: " + e.getMessage()));
+        }
+    }
+
+    protected void doPatch(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // PATCH /api/warehouse/orders/{id}/confirm
+            if (pathInfo != null && pathInfo.endsWith("/confirm")) {
+                String[] segments = pathInfo.split("/");
+                // pathInfo viene como /{id}/confirm -> ["", "{id}", "confirm"]
+                if (segments.length >= 3) {
+                    long orderId = Long.parseLong(segments[1]);
+                    orderService.confirmarPedido(orderId);
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    out.print(JsonUtil.successJson("Entrega de repuesto confirmada por el mecánico encargado."));
+                } else {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Asigne un ID de orden en el formato correcto: /{id}/confirm"));
+                }
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("Acción PATCH no soportada."));
+            }
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error confirmando orden: " + e.getMessage()));
+        }
+    }
+
+    private void setupHeaders(HttpServletResponse response) {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest request, HttpServletResponse response, PrintWriter out) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Token faltante."));
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Token expirado o corrupto."));
+            return false;
+        }
+        return true;
+    }
+
+    private String readBody(HttpServletRequest request) throws IOException {
+        try (BufferedReader reader = request.getReader()) {
+            return reader.lines().collect(Collectors.joining(System.lineSeparator()));
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\presentation\PartServlet.java
+==================================================
+
+package warehouse.presentation;
+
+import warehouse.exception.ApiException;
+import warehouse.model.Part;
+import warehouse.dto.PartResponseDto;
+import warehouse.dto.PartRequestDto;
+import warehouse.service.PartService;
+import warehouse.util.JsonUtil;
+import warehouse.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * Servlet que procesa consultas, listados y solicitudes de nuevos repuestos en
+ * Apache Tomcat utilizando Jakarta Servlets 6.0+.
+ */
+@WebServlet("/api/warehouse/parts/*")
+public class PartServlet extends HttpServlet {
+
+    private PartService partService;
+
+    @Override
+    public void init() throws ServletException {
+        this.partService = new PartService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        // 1. Validar Token JWT
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // GET /api/warehouse/parts o GET /api/warehouse/parts/ (Listar Todos)
+            if (pathInfo == null || pathInfo.equals("/")) {
+                List<Part> parts = partService.listarTodos();
+                List<PartResponseDto> dtos = parts.stream()
+                        .map(PartResponseDto::from)
+                        .collect(Collectors.toList());
+                response.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(dtos));
+                return;
+            }
+            // --- NUEVO: Endpoint para report-service ---
+            if ("/demand".equals(pathInfo)) {
+                String from = request.getParameter("from");
+                String to = request.getParameter("to");
+                // Llama al servicio (Debes implementar getPartsDemand en PartService)
+                List<java.util.Map<String, Object>> demandData = partService.getPartsDemand(from, to);
+                out.print(JsonUtil.toJson(Map.of("data", demandData)));
+                return;
+            }
+
+            // GET /api/warehouse/parts/search?query=cadena
+            if (pathInfo.equals("/search")) {
+                String query = request.getParameter("query");
+                if (query == null || query.trim().isEmpty()) {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("El parámetro 'query' es obligatorio en la consulta."));
+                    return;
+                }
+                List<Part> parts = partService.buscar(query);
+                List<PartResponseDto> dtos = parts.stream()
+                        .map(PartResponseDto::from)
+                        .collect(Collectors.toList());
+                response.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(dtos));
+                return;
+            }
+
+            // GET /api/warehouse/parts/{id}
+            String idStr = pathInfo.substring(1);
+            if (idStr.matches("\\d+")) {
+                long id = Long.parseLong(idStr);
+                Part part = partService.obtenerPorId(id);
+                response.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(PartResponseDto.from(part)));
+            } else {
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print(JsonUtil.errorJson("El formato o parámetro ID especificado no es válido."));
+            }
+
+        } catch (ApiException e) {
+            response.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno del servidor: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // POST /api/warehouse/parts/request-new
+            if (pathInfo != null && pathInfo.equals("/request-new")) {
+                String body = readBody(request);
+                PartRequestDto dto = JsonUtil.fromJson(body, PartRequestDto.class);
+
+                if (dto == null || dto.getName() == null || dto.getName().isEmpty()) {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("El campo de nombre del repuesto es obligatorio."));
+                    return;
+                }
+
+                partService.solicitarNuevoRepuesto(dto.getName(), dto.getDescription(), dto.getCategory());
+                response.setStatus(HttpServletResponse.SC_CREATED);
+                out.print(JsonUtil.successJson("Solicitud de nuevo repuesto registrada exitosamente por canal Tomcat."));
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("Ruta Post de repuesto inválida."));
+            }
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error procesando solicitud de repuesto: " + e.getMessage()));
+        }
+    }
+
+    private void setupHeaders(HttpServletResponse response) {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest request, HttpServletResponse response, PrintWriter out) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token JWT ausente o sin formato Bearer."));
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token JWT inválido, adulterado o expirado."));
+            return false;
+        }
+        return true;
+    }
+
+    private String readBody(HttpServletRequest request) throws IOException {
+        try (BufferedReader reader = request.getReader()) {
+            return reader.lines().collect(Collectors.joining(System.lineSeparator()));
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\presentation\ReportServlet.java
+==================================================
+
+package warehouse.presentation;
+
+import warehouse.model.Part;
+import warehouse.model.PartOrder;
+import warehouse.repository.PartOrderDao;
+import warehouse.repository.PartDao;
+import warehouse.factory.DaoFactory;
+import warehouse.util.JsonUtil;
+import warehouse.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Servlet para consultar reportes e insights de inventario y demanda en Apache Tomcat.
+ * Solo ADMIN y ALMACEN poseen permisos de acceso para consultar reportes.
+ */
+@WebServlet("/api/warehouse/reports/*")
+public class ReportServlet extends HttpServlet {
+
+    private PartDao partDao;
+    private PartOrderDao orderDao;
+
+    @Override
+    public void init() throws ServletException {
+        this.partDao = DaoFactory.getPartDao();
+        this.orderDao = DaoFactory.getPartOrderDao();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        // 1. Validar Token JWT
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token JWT ausente."));
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token de autenticación inválido."));
+            return;
+        }
+
+        // 2. Control sutil de Rol autorizado en la capa de presentación
+        String role = JwtUtil.extractRole(token);
+        if (!"ADMIN".equals(role) && !"ALMACEN".equals(role)) {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            out.print(JsonUtil.errorJson("Permisos Insuficientes: Se requiere rol de ADMIN o ALMACEN para reportes."));
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // GET /api/warehouse/reports/demand?from=2026-01-01&to=2026-05-31
+            if (pathInfo != null && pathInfo.endsWith("/demand")) {
+                handleDemandReport(request, response, out);
+                return;
+            }
+
+            // GET /api/warehouse/reports/low-stock
+            if (pathInfo != null && pathInfo.endsWith("/low-stock")) {
+                handleLowStockReport(response, out);
+                return;
+            }
+
+            // GET /api/warehouse/reports/summary?from=2026-01-01&to=2026-05-31 (or orders/summary)
+            if (pathInfo != null && (pathInfo.endsWith("/summary") || pathInfo.contains("/orders/summary"))) {
+                handleOrdersSummary(request, response, out);
+                return;
+            }
+
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            out.print(JsonUtil.errorJson("Tipo de reporte no reconocido."));
+
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Fallo al generar el reporte solicitado: " + e.getMessage()));
+        }
+    }
+
+    private void handleDemandReport(HttpServletRequest request, HttpServletResponse response, PrintWriter out) throws Exception {
+        String from = request.getParameter("from");
+        String to = request.getParameter("to");
+
+        if (from == null || to == null) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("Los parámetros 'from' y 'to' son obligatorios para este reporte."));
+            return;
+        }
+
+        List<PartOrder> orders = orderDao.findByPeriod(from, to);
+
+        // Agrupar por ID de pieza y acumular demanda
+        Map<Long, Long> demanda = new LinkedHashMap<>();
+        for (PartOrder o : orders) {
+            demanda.put(o.getPartId(), demanda.getOrDefault(o.getPartId(), 0L) + o.getQuantity());
+        }
+
+        // Ordenar demanda de mayor a menor
+        List<Map.Entry<Long, Long>> list = new ArrayList<>(demanda.entrySet());
+        list.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\"period\":{\"from\":\"").append(from).append("\",\"to\":\"").append(to).append("\"},\"data\":[");
+
+        boolean first = true;
+        for (Map.Entry<Long, Long> entry : list) {
+            if (!first) sb.append(",");
+            Part p = partDao.findById(entry.getKey());
+            String partName = p != null ? p.getName() : "Pieza Desconocida";
+            sb.append("{\"partId\":").append(entry.getKey())
+              .append(",\"partName\":\"").append(partName.replace("\"", "\\\"")).append("\"")
+              .append(",\"totalOrdered\":").append(entry.getValue()).append("}");
+            first = false;
+        }
+        sb.append("]}");
+
+        response.setStatus(HttpServletResponse.SC_OK);
+        out.print(sb.toString());
+    }
+
+    private void handleLowStockReport(HttpServletResponse response, PrintWriter out) throws Exception {
+        List<Part> all = partDao.findAll();
+        StringBuilder sb = new StringBuilder("[");
+        boolean first = true;
+        for (Part p : all) {
+            if (p.getCurrentStock() <= p.getMinimumStock()) {
+                if (!first) sb.append(",");
+                sb.append("{")
+                  .append("\"id\":").append(p.getId()).append(",")
+                  .append("\"name\":\"").append(p.getName().replace("\"", "\\\"")).append("\",")
+                  .append("\"code\":\"").append(p.getCode()).append("\",")
+                  .append("\"currentStock\":").append(p.getCurrentStock()).append(",")
+                  .append("\"minimumStock\":").append(p.getMinimumStock()).append(",")
+                  .append("\"deficit\":").append(Math.max(0, p.getMinimumStock() - p.getCurrentStock()))
+                  .append("}");
+                first = false;
+            }
+        }
+        sb.append("]");
+        response.setStatus(HttpServletResponse.SC_OK);
+        out.print(sb.toString());
+    }
+
+    private void handleOrdersSummary(HttpServletRequest request, HttpServletResponse response, PrintWriter out) throws Exception {
+        String from = request.getParameter("from");
+        String to = request.getParameter("to");
+
+        if (from == null || to == null) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            out.print(JsonUtil.errorJson("Los parámetros 'from' y 'to' son obligatorios para el reporte consolidado."));
+            return;
+        }
+
+        List<PartOrder> orders = orderDao.findByPeriod(from, to);
+
+        // Agrupar cantidades entregadas por mecánico
+        Map<String, Integer> porMecanico = new LinkedHashMap<>();
+        for (PartOrder o : orders) {
+            porMecanico.put(o.getMechanicId(), porMecanico.getOrDefault(o.getMechanicId(), 0) + o.getQuantity());
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\"period\":{\"from\":\"").append(from).append("\",\"to\":\"").append(to).append("\"},\"data\":[");
+
+        boolean first = true;
+        for (Map.Entry<String, Integer> e : porMecanico.entrySet()) {
+            if (!first) sb.append(",");
+            sb.append("{\"mechanicId\":\"").append(e.getKey()).append("\"")
+              .append(",\"totalPartsReceived\":").append(e.getValue()).append("}");
+            first = false;
+        }
+        sb.append("]}");
+
+        response.setStatus(HttpServletResponse.SC_OK);
+        out.print(sb.toString());
+    }
+
+    private void setupHeaders(HttpServletResponse response) {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\presentation\StockServlet.java
+==================================================
+
+package warehouse.presentation;
+
+import warehouse.exception.ApiException;
+import warehouse.model.StockAlert;
+import warehouse.dto.StockAlertResponseDto;
+import warehouse.dto.UpdateStockDto;
+import warehouse.service.StockService;
+import warehouse.util.JsonUtil;
+import warehouse.util.JwtUtil;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Servlet para gestionar el Stock y Alertas de Repuestos en Apache Tomcat.
+ */
+@WebServlet("/api/warehouse/stock/*")
+public class StockServlet extends HttpServlet {
+
+    private StockService stockService;
+
+    @Override
+    public void init() throws ServletException {
+        this.stockService = new StockService();
+    }
+
+    @Override
+    protected void service(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        String method = request.getMethod();
+        // Soportar PATCH simulado o nativo para resolver alertas
+        if (method.equalsIgnoreCase("PATCH")) {
+            doPatch(request, response);
+        } else {
+            super.service(request, response);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // GET /api/warehouse/stock/alerts
+            if (pathInfo != null && pathInfo.equals("/alerts")) {
+                List<StockAlert> alerts = stockService.listarAlertasPendientes();
+                List<StockAlertResponseDto> dtos = alerts.stream()
+                        .map(StockAlertResponseDto::from)
+                        .collect(Collectors.toList());
+                response.setStatus(HttpServletResponse.SC_OK);
+                out.print(JsonUtil.toJson(dtos));
+            } else {
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                out.print(JsonUtil.errorJson("Ruta incorrecta en consulta de stock. El formato correcto es /alerts."));
+            }
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error consultando alertas de stock: " + e.getMessage()));
+        }
+    }
+
+    @Override
+    protected void doPut(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // PUT /api/warehouse/stock/{partId}/update
+            if (pathInfo != null && pathInfo.contains("/update")) {
+                String[] segments = pathInfo.split("/");
+                // pathInfo viene como /{partId}/update -> splits en ["", "{partId}", "update"]
+                if (segments.length >= 3) {
+                    long partId = Long.parseLong(segments[1]);
+                    String body = readBody(request);
+                    UpdateStockDto dto = JsonUtil.fromJson(body, UpdateStockDto.class);
+
+                    if (dto == null) {
+                        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                        out.print(JsonUtil.errorJson("El payload enviado en la actualización de stock no es válido."));
+                        return;
+                    }
+
+                    stockService.actualizarStock(partId, dto.getNewQuantity());
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    out.print(JsonUtil.successJson("Stock modificado y guardado para el repuesto asignado."));
+                } else {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Faltó especificar el ID de repuesto. Formato requerido: /{id}/update"));
+                }
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("Ruta PUT no admitida."));
+            }
+        } catch (ApiException e) {
+            response.setStatus(e.getHttpStatus());
+            out.print(JsonUtil.errorJson(e.getMessage()));
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno procesando stock: " + e.getMessage()));
+        }
+    }
+
+    protected void doPatch(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        setupHeaders(response);
+        PrintWriter out = response.getWriter();
+
+        if (!isAuthorized(request, response, out)) {
+            return;
+        }
+
+        String pathInfo = request.getPathInfo();
+
+        try {
+            // PATCH /api/warehouse/stock/alerts/{id}/resolve
+            if (pathInfo != null && pathInfo.startsWith("/alerts/") && pathInfo.endsWith("/resolve")) {
+                String[] segments = pathInfo.split("/");
+                // pathInfo viene como /alerts/{alertId}/resolve -> ["", "alerts", "{alertId}", "resolve"]
+                if (segments.length >= 4) {
+                    long alertId = Long.parseLong(segments[2]);
+                    stockService.resolverAlerta(alertId);
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    out.print(JsonUtil.successJson("Alerta de stock mínimo resuelta y archivada."));
+                } else {
+                    response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                    out.print(JsonUtil.errorJson("Especifique un ID de alerta de stock válido."));
+                }
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                out.print(JsonUtil.errorJson("La acción PATCH solicitada no es adecuada."));
+            }
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            out.print(JsonUtil.errorJson("Error interno al resolver alerta de stock: " + e.getMessage()));
+        }
+    }
+
+    private void setupHeaders(HttpServletResponse response) {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader("Access-Control-Allow-Origin", "*");
+        response.setHeader("Access-Control-Allow-Methods", "GET, PUT, PATCH, OPTIONS");
+        response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    }
+
+    private boolean isAuthorized(HttpServletRequest request, HttpServletResponse response, PrintWriter out) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token JWT ausente."));
+            return false;
+        }
+        String token = authHeader.substring(7);
+        if (!JwtUtil.isValid(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            out.print(JsonUtil.errorJson("Acceso Denegado: Token JWT inválido o expirado."));
+            return false;
+        }
+        return true;
+    }
+
+    private String readBody(HttpServletRequest request) throws IOException {
+        try (BufferedReader reader = request.getReader()) {
+            return reader.lines().collect(Collectors.joining(System.lineSeparator()));
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\NovedadDao.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.model.Novedad;
+import java.util.List;
+
+/**
+ * Patrón DAO: Interfaz de abstracción para la gestión de novedades o incidencias.
+ */
+public interface NovedadDao {
+    long save(String userId, String role, String title, String description) throws Exception;
+    Novedad findById(long id) throws Exception;
+    List<Novedad> findByUser(String userId) throws Exception;
+    List<Novedad> findAll() throws Exception;
+    void update(long id, String title, String description) throws Exception;
+    void delete(long id) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\NovedadDaoImpl.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.config.DatabaseConfig;
+import warehouse.model.Novedad;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementación JDBC para administrar novedades de taller de mecánicos y de clientes.
+ */
+public class NovedadDaoImpl implements NovedadDao {
+
+    @Override
+    public long save(String userId, String role, String title, String description) throws Exception {
+        String sql = "INSERT INTO novedades (user_id, role, title, description, created_at) "
+                   + "VALUES (?, ?, ?, ?, NOW()) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, userId);
+            ps.setString(2, role);
+            ps.setString(3, title);
+            ps.setString(4, description);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1);
+            }
+        }
+    }
+
+    @Override
+    public Novedad findById(long id) throws Exception {
+        String sql = "SELECT * FROM novedades WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapRow(rs) : null;
+            }
+        }
+    }
+
+    @Override
+    public List<Novedad> findByUser(String userId) throws Exception {
+        String sql = "SELECT * FROM novedades WHERE user_id = ? ORDER BY created_at DESC";
+        return query(sql, ps -> ps.setString(1, userId));
+    }
+
+    @Override
+    public List<Novedad> findAll() throws Exception {
+        String sql = "SELECT * FROM novedades ORDER BY created_at DESC";
+        return query(sql, ps -> {});
+    }
+
+    @Override
+    public void update(long id, String title, String description) throws Exception {
+        String sql = "UPDATE novedades SET title = ?, description = ? WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, title);
+            ps.setString(2, description);
+            ps.setLong(3, id);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void delete(long id) throws Exception {
+        String sql = "DELETE FROM novedades WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        }
+    }
+
+    @FunctionalInterface
+    private interface Binder {
+        void bind(PreparedStatement ps) throws Exception;
+    }
+
+    private List<Novedad> query(String sql, Binder binder) throws Exception {
+        List<Novedad> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            binder.bind(ps);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    private Novedad mapRow(ResultSet rs) throws SQLException {
+        Novedad n = new Novedad();
+        n.setId(rs.getLong("id"));
+        n.setUserId(rs.getString("user_id"));
+        n.setRole(rs.getString("role"));
+        n.setTitle(rs.getString("title"));
+        n.setDescription(rs.getString("description"));
+        n.setCreatedAt(rs.getString("created_at"));
+        return n;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\PartDao.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.model.Part;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Patrón DAO: Interfaz de abstracción para la persistencia de Repuestos y
+ * Piezas.
+ */
+public interface PartDao {
+
+    Part findById(long id) throws Exception;
+
+    List<Part> findByNameOrCode(String query) throws Exception;
+
+    List<Part> findAll() throws Exception;
+
+    List<Map<String, Object>> getDemand(String from, String to) throws Exception;
+
+    void updateStock(long partId, int newStock) throws Exception;
+
+    void saveRequest(String name, String description, String category) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\PartDaoImpl.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.config.DatabaseConfig;
+import warehouse.model.Part;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Implementación JDBC para almacenar y buscar repuestos en PostgreSQL.
+ */
+public class PartDaoImpl implements PartDao {
+
+    @Override
+    public Part findById(long id) throws Exception {
+        String sql = "SELECT * FROM parts WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return mapRow(rs);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Part> findByNameOrCode(String query) throws Exception {
+        String sql = "SELECT * FROM parts WHERE LOWER(name) LIKE ? OR LOWER(code) LIKE ?";
+        String pattern = "%" + query.toLowerCase() + "%";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            return executeList(ps);
+        }
+    }
+
+    @Override
+    public List<Part> findAll() throws Exception {
+        String sql = "SELECT * FROM parts ORDER BY name";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            return executeList(ps);
+        }
+    }
+
+    @Override
+    public void updateStock(long partId, int newStock) throws Exception {
+        String sql = "UPDATE parts SET current_stock = ?, updated_at = NOW() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, newStock);
+            ps.setLong(2, partId);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void saveRequest(String name, String description, String category) throws Exception {
+        String sql = "INSERT INTO part_requests (name, description, category, created_at) VALUES (?, ?, ?, NOW())";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setString(2, description);
+            ps.setString(3, category);
+            ps.executeUpdate();
+        }
+    }
+
+    private List<Part> executeList(PreparedStatement ps) throws Exception {
+        List<Part> list = new ArrayList<>();
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
+        }
+        return list;
+    }
+
+    private Part mapRow(ResultSet rs) throws SQLException {
+        Part p = new Part();
+        p.setId(rs.getLong("id"));
+        p.setName(rs.getString("name"));
+        p.setCode(rs.getString("code"));
+        p.setCategory(rs.getString("category"));
+        p.setDescription(rs.getString("description"));
+        p.setCurrentStock(rs.getInt("current_stock"));
+        p.setMinimumStock(rs.getInt("minimum_stock"));
+        p.setUnit(rs.getString("unit"));
+        p.setUnitPrice(rs.getDouble("unit_price"));
+        return p;
+    }
+
+    @Override
+    public List<Map<String, Object>> getDemand(String from, String to) throws Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\PartOrderDao.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.model.PartOrder;
+import java.util.List;
+
+/**
+ * Patrón DAO: Interfaz de abstracción para la entrega de repuestos en el taller.
+ */
+public interface PartOrderDao {
+    long save(long partId, String mechanicId, String maintenanceId, int quantity) throws Exception;
+    PartOrder findById(long id) throws Exception;
+    List<PartOrder> findAll() throws Exception;
+    List<PartOrder> findByStatus(String status) throws Exception;
+    List<PartOrder> findByMechanic(String mechanicId) throws Exception;
+    List<PartOrder> findByPeriod(String from, String to) throws Exception;
+    void updateStatus(long orderId, String newStatus) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\PartOrderDaoImpl.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.config.DatabaseConfig;
+import warehouse.model.PartOrder;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementación JDBC para administrar los pedidos de repuestos facturados a mecánicos.
+ */
+public class PartOrderDaoImpl implements PartOrderDao {
+
+    @Override
+    public long save(long partId, String mechanicId, String maintenanceId, int quantity) throws Exception {
+        String sql = "INSERT INTO part_orders (part_id, mechanic_id, maintenance_id, quantity, status, delivered_at) "
+                   + "VALUES (?, ?, ?, ?, 'PENDIENTE', NOW()) RETURNING id";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, partId);
+            ps.setString(2, mechanicId);
+            ps.setString(3, maintenanceId);
+            ps.setInt(4, quantity);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1);
+            }
+        }
+    }
+
+    @Override
+    public PartOrder findById(long id) throws Exception {
+        String sql = "SELECT po.*, p.name AS part_name "
+                   + "FROM part_orders po "
+                   + "JOIN parts p ON p.id = po.part_id "
+                   + "WHERE po.id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapRow(rs) : null;
+            }
+        }
+    }
+
+    @Override
+    public List<PartOrder> findAll() throws Exception {
+        String sql = "SELECT po.*, p.name AS part_name "
+                   + "FROM part_orders po "
+                   + "JOIN parts p ON p.id = po.part_id "
+                   + "ORDER BY po.delivered_at DESC";
+        return query(sql, ps -> {});
+    }
+
+    @Override
+    public List<PartOrder> findByStatus(String status) throws Exception {
+        String sql = "SELECT po.*, p.name AS part_name "
+                   + "FROM part_orders po "
+                   + "JOIN parts p ON p.id = po.part_id "
+                   + "WHERE po.status = ? "
+                   + "ORDER BY po.delivered_at DESC";
+        return query(sql, ps -> ps.setString(1, status));
+    }
+
+    @Override
+    public List<PartOrder> findByMechanic(String mechanicId) throws Exception {
+        String sql = "SELECT po.*, p.name AS part_name "
+                   + "FROM part_orders po "
+                   + "JOIN parts p ON p.id = po.part_id "
+                   + "WHERE po.mechanic_id = ? "
+                   + "ORDER BY po.delivered_at DESC";
+        return query(sql, ps -> ps.setString(1, mechanicId));
+    }
+
+    @Override
+    public List<PartOrder> findByPeriod(String from, String to) throws Exception {
+        String sql = "SELECT po.*, p.name AS part_name "
+                   + "FROM part_orders po "
+                   + "JOIN parts p ON p.id = po.part_id "
+                   + "WHERE po.delivered_at BETWEEN ?::TIMESTAMP AND ?::TIMESTAMP "
+                   + "ORDER BY po.delivered_at DESC";
+        return query(sql, ps -> {
+            ps.setString(1, from);
+            ps.setString(2, to);
+        });
+    }
+
+    @Override
+    public void updateStatus(long orderId, String newStatus) throws Exception {
+        String sql = "UPDATE part_orders SET status = ? WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newStatus);
+            ps.setLong(2, orderId);
+            ps.executeUpdate();
+        }
+    }
+
+    @FunctionalInterface
+    private interface Binder {
+        void bind(PreparedStatement ps) throws Exception;
+    }
+
+    private List<PartOrder> query(String sql, Binder binder) throws Exception {
+        List<PartOrder> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            binder.bind(ps);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
+    private PartOrder mapRow(ResultSet rs) throws SQLException {
+        PartOrder o = new PartOrder();
+        o.setId(rs.getLong("id"));
+        o.setPartId(rs.getLong("part_id"));
+        o.setPartName(rs.getString("part_name"));
+        o.setMechanicId(rs.getString("mechanic_id"));
+        o.setMaintenanceId(rs.getString("maintenance_id"));
+        o.setQuantity(rs.getInt("quantity"));
+        o.setStatus(rs.getString("status"));
+        o.setDeliveredAt(rs.getString("delivered_at"));
+        return o;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\StockAlertDao.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.model.StockAlert;
+import java.util.List;
+
+/**
+ * Patrón DAO: Interfaz de abstracción para la gestión de Alertas de Stock.
+ */
+public interface StockAlertDao {
+    boolean existsPendingForPart(long partId) throws Exception;
+    void createAlert(long partId) throws Exception;
+    List<StockAlert> findPending() throws Exception;
+    void resolve(long alertId) throws Exception;
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\repository\StockAlertDaoImpl.java
+==================================================
+
+package warehouse.repository;
+
+import warehouse.config.DatabaseConfig;
+import warehouse.model.StockAlert;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementación JDBC de la gestión de alertas de stock mínimo.
+ */
+public class StockAlertDaoImpl implements StockAlertDao {
+
+    @Override
+    public boolean existsPendingForPart(long partId) throws Exception {
+        String sql = "SELECT COUNT(*) FROM stock_alerts WHERE part_id = ? AND status = 'PENDIENTE'";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, partId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void createAlert(long partId) throws Exception {
+        String sql = "INSERT INTO stock_alerts (part_id, status, triggered_at) VALUES (?, 'PENDIENTE', NOW())";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, partId);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public List<StockAlert> findPending() throws Exception {
+        String sql = "SELECT sa.id, sa.part_id, p.name AS part_name, "
+                   + "p.current_stock, p.minimum_stock, sa.status, sa.triggered_at "
+                   + "FROM stock_alerts sa "
+                   + "JOIN parts p ON p.id = sa.part_id "
+                   + "WHERE sa.status = 'PENDIENTE' "
+                   + "ORDER BY sa.triggered_at DESC";
+        List<StockAlert> list = new ArrayList<>();
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                StockAlert a = new StockAlert();
+                a.setId(rs.getLong("id"));
+                a.setPartId(rs.getLong("part_id"));
+                a.setPartName(rs.getString("part_name"));
+                a.setCurrentStock(rs.getInt("current_stock"));
+                a.setMinimumStock(rs.getInt("minimum_stock"));
+                a.setStatus(rs.getString("status"));
+                a.setTriggeredAt(rs.getString("triggered_at"));
+                list.add(a);
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public void resolve(long alertId) throws Exception {
+        String sql = "UPDATE stock_alerts SET status = 'RESUELTA', resolved_at = NOW() WHERE id = ?";
+        try (Connection conn = DatabaseConfig.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, alertId);
+            ps.executeUpdate();
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\service\AlertService.java
+==================================================
+
+package warehouse.service;
+
+import java.net.URI;
+import java.net.http.*;
+import java.util.Properties;
+
+public class AlertService {
+    public void notificarAlertaStock(String partName, int currentStock, int minimumStock) {
+        new Thread(() -> {
+            try {
+                Properties p = new Properties();
+                p.load(getClass().getClassLoader().getResourceAsStream("config.properties"));
+                String url = p.getProperty("notification.service.url") + "/api/notifications/send";
+
+                String json = "{\"event\":\"STOCK_BAJO\",\"recipient\":\"ALMACEN\",\"message\":\"Repuesto "+partName+" bajo minimos.\"}";
+                
+                HttpClient.newBuilder().build().send(HttpRequest.newBuilder().uri(URI.create(url))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json)).build(), 
+                    HttpResponse.BodyHandlers.ofString());
+            } catch (Exception e) { e.printStackTrace(); }
+        }).start();
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\service\OrderService.java
+==================================================
+
+package warehouse.service;
+
+import warehouse.exception.InsufficientStockException;
+import warehouse.exception.PartNotFoundException;
+import warehouse.model.Part;
+import warehouse.model.PartOrder;
+import warehouse.repository.PartDao;
+import warehouse.repository.PartOrderDao;
+import warehouse.factory.DaoFactory;
+import java.util.List;
+
+/**
+ * Servicio encargado de gestionar las entregas u órdenes de repuestos requeridas por mecánicos.
+ */
+public class OrderService {
+
+    private final PartDao partDao = DaoFactory.getPartDao();
+    private final PartOrderDao orderDao = DaoFactory.getPartOrderDao();
+    private final StockService stockSvc = new StockService();
+
+    public PartOrder registrarEntrega(long partId, String mechanicId, String maintenanceId, int quantity) throws Exception {
+        // 1. Verificar existencia
+        Part part = partDao.findById(partId);
+        if (part == null) {
+            throw new PartNotFoundException(partId);
+        }
+
+        // 2. Verificar disponibilidad de stock
+        if (part.getCurrentStock() < quantity) {
+            throw new InsufficientStockException(part.getName(), part.getCurrentStock());
+        }
+
+        // 3. Descontar las unidades
+        int nuevoStock = part.getCurrentStock() - quantity;
+        partDao.updateStock(partId, nuevoStock);
+        part.setCurrentStock(nuevoStock);
+
+        // 4. Guardar orden de despacho
+        long orderId = orderDao.save(partId, mechanicId, maintenanceId, quantity);
+
+        // 5. Verificar si bajó de la línea de stock seguro
+        stockSvc.verificarStockMinimo(part);
+
+        // 6. Devolver el registro completo de entrega
+        return orderDao.findById(orderId);
+    }
+
+    public List<PartOrder> listar(String status) throws Exception {
+        if (status != null && !status.trim().isEmpty()) {
+            return orderDao.findByStatus(status);
+        }
+        return orderDao.findAll();
+    }
+
+    public List<PartOrder> historialPorMecanico(String mechanicId) throws Exception {
+        return orderDao.findByMechanic(mechanicId);
+    }
+
+    public void confirmarPedido(long orderId) throws Exception {
+        orderDao.updateStatus(orderId, "CONFIRMADO");
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\service\PartService.java
+==================================================
+
+package warehouse.service;
+
+import warehouse.exception.PartNotFoundException;
+import warehouse.model.Part;
+import warehouse.repository.PartDao;
+import warehouse.factory.DaoFactory;
+import java.util.List;
+
+/**
+ * Servicio encargado de gestionar las operaciones de negocio sobre los
+ * Repuestos del Almacén.
+ */
+public class PartService {
+
+    private final PartDao partDao = DaoFactory.getPartDao();
+
+    public List<Part> buscar(String query) throws Exception {
+        return partDao.findByNameOrCode(query);
+    }
+
+    public Part obtenerPorId(long id) throws Exception {
+        Part part = partDao.findById(id);
+        if (part == null) {
+            throw new PartNotFoundException(id);
+        }
+        return part;
+    }
+
+    public List<Part> listarTodos() throws Exception {
+        return partDao.findAll();
+    }
+
+    public void solicitarNuevoRepuesto(String name, String description, String category) throws Exception {
+        partDao.saveRequest(name, description, category);
+    }
+    // Agrega este método al final de tu clase PartService
+
+    public List<java.util.Map<String, Object>> getPartsDemand(String from, String to) throws Exception {
+        if (from == null || to == null) {
+            throw new IllegalArgumentException("Las fechas son obligatorias para el reporte de demanda");
+        }
+        return partDao.getDemand(from, to);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\service\StockService.java
+==================================================
+
+package warehouse.service;
+
+import warehouse.exception.PartNotFoundException;
+import warehouse.model.Part;
+import warehouse.model.StockAlert;
+import warehouse.repository.PartDao;
+import warehouse.repository.StockAlertDao;
+import warehouse.factory.DaoFactory;
+import java.util.List;
+
+/**
+ * Servicio encargado de la auditoría y actualización del stock físico, y disparo de alertas de reposición.
+ */
+public class StockService {
+
+    private final PartDao partDao = DaoFactory.getPartDao();
+    private final StockAlertDao alertDao = DaoFactory.getStockAlertDao();
+    private final AlertService alertSvc = new AlertService();
+
+    public void actualizarStock(long partId, int nuevaCantidad) throws Exception {
+        Part part = partDao.findById(partId);
+        if (part == null) {
+            throw new PartNotFoundException(partId);
+        }
+
+        part.setCurrentStock(nuevaCantidad);
+        partDao.updateStock(partId, nuevaCantidad);
+
+        // Dispara o revisa alertas por debajo del stock mínimo
+        verificarStockMinimo(part);
+    }
+
+    public void verificarStockMinimo(Part part) throws Exception {
+        if (part.getCurrentStock() <= part.getMinimumStock()) {
+            boolean yaExiste = alertDao.existsPendingForPart(part.getId());
+            if (!yaExiste) {
+                alertDao.createAlert(part.getId());
+                // Notificar de forma síncrona/asíncrona a través de REST
+                alertSvc.notificarAlertaStock(
+                    part.getName(),
+                    part.getCurrentStock(),
+                    part.getMinimumStock()
+                );
+            }
+        }
+    }
+
+    public List<StockAlert> listarAlertasPendientes() throws Exception {
+        return alertDao.findPending();
+    }
+
+    public void resolverAlerta(long alertId) throws Exception {
+        alertDao.resolve(alertId);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\util\JsonUtil.java
+==================================================
+
+package warehouse.util;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+/**
+ * Utilitario de serialización y deserialización JSON utilizando Gson.
+ * Proporciona conversiones seguras y consistentes de modelos y DTOs para las respuestas REST del Servlet.
+ */
+public class JsonUtil {
+
+    private static final Gson gson = new GsonBuilder()
+            .setPrettyPrinting()
+            .serializeNulls()
+            .create();
+
+    public static String toJson(Object obj) {
+        return gson.toJson(obj);
+    }
+
+    public static <T> T fromJson(String json, Class<T> clazz) {
+        return gson.fromJson(json, clazz);
+    }
+
+    public static String errorJson(String message) {
+        return "{\"error\":\"" + message.replace("\"", "\\\"") + "\"}";
+    }
+
+    public static String successJson(String message) {
+        return "{\"message\":\"" + message.replace("\"", "\\\"") + "\"}";
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\warehouse\util\JwtUtil.java
+==================================================
+
+package warehouse.util;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# --- Configuraci\u00c3\u00b3n de Base de Datos PostgreSQL ---
+db.url=jdbc:postgresql://localhost:5432/warehouse_db
+db.user=duban
+db.password=DubanPro123!
+
+# --- Integraci\u00c3\u00b3n con otros Microservicios ---
+# Esta es la URL que utiliza AlertService.java
+# --- Configuraci\u00c3\u00b3n de Logs o Entorno (Opcional para futuras expansiones) ---
+app.environment=development
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/warehouse"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# --- Configuraci\u00c3\u00b3n de Base de Datos PostgreSQL ---
+db.url=jdbc:postgresql://localhost:5432/warehouse_db
+db.user=duban
+db.password=DubanPro123!
+
+# --- Integraci\u00c3\u00b3n con otros Microservicios ---
+# Esta es la URL que utiliza AlertService.java
+# --- Configuraci\u00c3\u00b3n de Logs o Entorno (Opcional para futuras expansiones) ---
+app.environment=development
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=warehouse
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\target\warehouse\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/warehouse"/>
+
+
+==================================================
+ ARCHIVO: .\target\warehouse\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\warehouse\WEB-INF\classes\config.properties
+==================================================
+
+# --- Configuraci\u00c3\u00b3n de Base de Datos PostgreSQL ---
+db.url=jdbc:postgresql://localhost:5432/warehouse_db
+db.user=duban
+db.password=DubanPro123!
+
+# --- Integraci\u00c3\u00b3n con otros Microservicios ---
+# Esta es la URL que utiliza AlertService.java
+# --- Configuraci\u00c3\u00b3n de Logs o Entorno (Opcional para futuras expansiones) ---
+app.environment=development
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\warehouse\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\warehouse\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>warehouse</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>warehouse</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+        </dependency>
+
+        <!-- JWT API -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+
+        <!-- JWT Runtime -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>warehouse</finalName>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>

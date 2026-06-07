@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Reportes Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Admin</a>
+  <div class="navbar-user">
+    <div class="user-avatar" id="nav-avatar">AD</div>
+    <span class="user-name d-none d-md-inline" id="nav-user-name"></span>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+      <li><a href="bicicletas.html"><i class="bi bi-bicycle"></i> Bicicletas</a></li>
+      <li><a href="reservas.html"><i class="bi bi-calendar-check"></i> Reservas</a></li>
+      <li><a href="alquileres.html"><i class="bi bi-clock-history"></i> Alquileres</a></li>
+      <li><a href="reportes.html" class="active"><i class="bi bi-bar-chart"></i> Reportes</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="page-header">
+      <h1>Reportes del sistema</h1>
+      <p>Análisis y métricas de operación</p>
+    </div>
+
+    <!-- Selector de rango de fechas -->
+    <div class="bs-card mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="bs-label">Fecha desde</label>
+          <input type="date" id="fecha-desde" class="bs-input">
+        </div>
+        <div class="col-md-4">
+          <label class="bs-label">Fecha hasta</label>
+          <input type="date" id="fecha-hasta" class="bs-input">
+        </div>
+        <div class="col-md-4">
+          <button class="btn-primary-custom w-100" onclick="generarReportes()">
+            <i class="bi bi-bar-chart me-2"></i>Generar reportes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs de reportes -->
+    <ul class="nav nav-tabs mb-4" id="tabs-reportes">
+      <li class="nav-item"><a class="nav-link active" href="#" onclick="mostrarTab('demanda',this)">Demanda bicis</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarTab('arrendadores',this)">Arrendadores</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarTab('mecanicos',this)">Mecánicos</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarTab('clientes',this)">Clientes</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarTab('inventario',this)">Inventario</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarTab('resenas',this)">Reseñas</a></li>
+    </ul>
+
+    <div id="contenido-reporte">
+      <div class="text-center py-5 text-muted fs-13">
+        <i class="bi bi-calendar-range" style="font-size:2rem;"></i>
+        <p class="mt-2">Selecciona un rango de fechas y haz clic en <strong>Generar reportes</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('admin');
+  if (session) { initNavbar(); setFechasDefault(); }
+
+  let tabActual   = 'demanda';
+  let datosCache  = {};   // Guarda los resultados para no repetir llamadas
+
+  function setFechasDefault() {
+    const hoy    = new Date();
+    const hace30 = new Date(hoy); hace30.setDate(hoy.getDate() - 30);
+    document.getElementById('fecha-hasta').value = hoy.toISOString().split('T')[0];
+    document.getElementById('fecha-desde').value = hace30.toISOString().split('T')[0];
+  }
+
+  function mostrarTab(tab, el) {
+    tabActual = tab;
+    document.querySelectorAll('#tabs-reportes .nav-link').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    // Si ya tenemos datos cargados, mostrarlos
+    if (datosCache[tab]) renderReporte(tab, datosCache[tab]);
+    return false;
+  }
+
+  async function generarReportes() {
+    const desde = document.getElementById('fecha-desde').value;
+    const hasta = document.getElementById('fecha-hasta').value;
+    if (!desde || !hasta) { toast('Selecciona el rango de fechas', 'warning'); return; }
+    if (desde > hasta)    { toast('La fecha inicio no puede ser mayor al fin', 'warning'); return; }
+
+    datosCache = {};
+    mostrarCargando();
+
+    const [demanda, arrendadores, mecanicos, clientes, inventario, resenas] = await Promise.allSettled([
+      ReportAPI.demandaBicicletas(desde, hasta),
+      ReportAPI.arrendadoresActivos(desde, hasta),
+      ReportAPI.productividadMecanicos(desde, hasta),
+      ReportAPI.clientesActivos(desde, hasta),
+      ReportAPI.inventario(desde, hasta),
+      ReportAPI.resenas(desde, hasta)
+    ]);
+
+    datosCache['demanda']      = demanda.status      === 'fulfilled' ? demanda.value      : { error: demanda.reason?.message };
+    datosCache['arrendadores'] = arrendadores.status === 'fulfilled' ? arrendadores.value : { error: arrendadores.reason?.message };
+    datosCache['mecanicos']    = mecanicos.status    === 'fulfilled' ? mecanicos.value    : { error: mecanicos.reason?.message };
+    datosCache['clientes']     = clientes.status     === 'fulfilled' ? clientes.value     : { error: clientes.reason?.message };
+    datosCache['inventario']   = inventario.status   === 'fulfilled' ? inventario.value   : { error: inventario.reason?.message };
+    datosCache['resenas']      = resenas.status      === 'fulfilled' ? resenas.value      : { error: resenas.reason?.message };
+
+    // ✅ Solo muestra éxito si al menos uno funcionó
+    const exitosos = [demanda,arrendadores,mecanicos,clientes,inventario,resenas]
+      .filter(r => r.status === 'fulfilled').length;
+    const fallidos = 6 - exitosos;
+
+    if (exitosos === 6)       toast('Reportes generados correctamente');
+    else if (exitosos > 0)    toast(`${exitosos} reportes generados, ${fallidos} con error`, 'warning');
+    else                      toast('Error al conectar con el servidor de reportes', 'error');
+
+    renderReporte(tabActual, datosCache[tabActual]);
+}
+
+  function mostrarCargando() {
+    document.getElementById('contenido-reporte').innerHTML =
+      `<div class="text-center py-5 text-muted fs-13">
+         <span class="bs-spinner bs-spinner-muted"></span> Generando reportes...
+       </div>`;
+  }
+
+  function renderReporte(tab, datos) {
+    const cont = document.getElementById('contenido-reporte');
+    if (!datos) {
+      cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">Primero genera los reportes</div>`;
+      return;
+    }
+    if (datos.error) {
+      cont.innerHTML = errorState(datos.error);
+      return;
+    }
+
+    // El report-service devuelve: { reportName, period, generatedAt, data }
+    const list = Array.isArray(datos) ? datos
+                : Array.isArray(datos.data) ? datos.data
+                : [];
+
+    const CONFIGS = {
+  demanda: {
+    titulo: 'Demanda de bicicletas',
+    icono:  '🚲',
+    cols:   ['ID Bicicleta', 'Total alquileres', 'Horas activa'],
+    fila:   r => `
+      <td>#${r.id_bicicleta || '—'}</td>
+      <td>${r.total_rentals || 0}</td>
+      <td>${r.total_hours ? Number(r.total_hours).toFixed(1) : '0'}</td>`
+  },
+  arrendadores: {
+    titulo: 'Arrendadores activos',
+    icono:  '🏪',
+    cols:   ['ID', 'Nombre', 'Email', 'Rol'],
+    fila:   r => `
+      <td>#${r.id || r.userId || '—'}</td>
+      <td>${r.name || r.nombre || '—'}</td>
+      <td>${r.email || '—'}</td>
+      <td>${r.role || r.rol || '—'}</td>`
+  },
+  mecanicos: {
+    titulo: 'Productividad de mecánicos',
+    icono:  '🔧',
+    cols:   ['ID Mecánico', 'Mantenimientos', 'Tiempo promedio (h)'],
+    fila:   r => `
+      <td>#${r.id_mecanico || r.mechanic_id || r.id || '—'}</td>
+      <td>${r.total_mantenimientos || r.total_maintenances || 0}</td>
+      <td>${r.tiempo_promedio || r.avg_hours || '—'}</td>`
+  },
+  clientes: {
+    titulo: 'Clientes más activos',
+    icono:  '👤',
+    cols:   ['ID Cliente', 'Total alquileres', 'Total gastado'],
+    fila:   r => `
+      <td>#${r.id_usuario_cliente || '—'}</td>
+      <td>${r.total_rentals || 0}</td>
+      <td>${r.total_spent != null ? formatCOP(r.total_spent) : '—'}</td>`
+  },
+  inventario: {
+    titulo: 'Inventario de repuestos',
+    icono:  '📦',
+    cols:   ['ID Repuesto', 'Nombre', 'Stock actual', 'Stock mínimo', 'Estado'],
+    fila:   r => `
+      <td>#${r.id || r.part_id || r.idRepuesto || '—'}</td>
+      <td>${r.name || r.nombre || '—'}</td>
+      <td>${r.current_stock ?? r.stockActual ?? 0}</td>
+      <td>${r.min_stock ?? r.stockMinimo ?? 0}</td>
+      <td><span class="bs-badge ${(r.current_stock ?? 0) <= (r.min_stock ?? 0) ? 'bs-badge-cancelado' : 'bs-badge-activo'}">
+        ${(r.current_stock ?? 0) <= (r.min_stock ?? 0) ? 'Crítico' : 'OK'}
+      </span></td>`
+  },
+  resenas: {
+    titulo: 'Reseñas y calificaciones',
+    icono:  '⭐',
+    cols:   ['ID Bicicleta', 'Promedio', 'Total reseñas'],
+    fila:   r => `
+      <td>#${r.bike_id || r.id_bicicleta || '—'}</td>
+      <td>${r.avg_rating != null ? Number(r.avg_rating).toFixed(1) + ' ★' : '—'}</td>
+      <td>${r.total_reviews || r.total_resenas || 0}</td>`
+  }
+};
+
+    const cfg = CONFIGS[tab];
+    if (!list.length) {
+      cont.innerHTML = emptyState(cfg.icono, 'Sin datos', `No hay datos de ${cfg.titulo.toLowerCase()} en ese período`);
+      return;
+    }
+
+    cont.innerHTML = `
+      <div class="bs-card fade-in">
+        <h6 class="section-title mb-3">${cfg.icono} ${cfg.titulo}</h6>
+        <div class="bs-table-wrapper">
+          <table class="bs-table">
+            <thead><tr>${cfg.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${list.map(r => `<tr>${cfg.fila(r)}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function formatFecha(f) {
+    if (!f) return '—';
+    return new Date(f).toLocaleDateString('es-CO', { day:'2-digit', month:'short', year:'numeric' });
+  }
+
+  function formatCOP(v) {
+  if (v == null) return '—';
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency', currency: 'COP', maximumFractionDigits: 0
+  }).format(v);
+}
+</script>
+</body>
+</html>

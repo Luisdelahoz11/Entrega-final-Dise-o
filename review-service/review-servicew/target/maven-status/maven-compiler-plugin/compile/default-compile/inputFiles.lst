@@ -1,0 +1,11 @@
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Repository/NoveltyRepository.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Repository/ReviewRepository.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Util/MongoConnection.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Model/Review.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Service/ReviewService.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Util/JsonUtil.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Client/NotificationClient.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Servlet/NoveltyServlet.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Util/JwtUtil.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Servlet/ReviewServlet.java
+/home/duban/NetBeansProjects/review-service/review-servicew/src/main/java/Model/Novelty.java

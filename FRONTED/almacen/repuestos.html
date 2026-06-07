@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Inventario de Repuestos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">📦</div> BikeShare Almacén</a>
+  <div class="navbar-user">
+    <div class="user-chip orange"><i class="bi bi-box-seam" style="color:#ea580c;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">AL</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="repuestos.html" class="active"><i class="bi bi-box-seam"></i> Inventario de Repuestos</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="page-header mb-0">
+        <h1>Inventario de Repuestos</h1>
+        <p>Catálogo centralizado de componentes hidráulicos, neumáticos y de transmisión</p>
+      </div>
+      <button class="btn-primary-custom" onclick="abrirModalManual()" style="background:#ea580c;border-color:#ea580c;color:#fff;">
+        <i class="bi bi-truck me-2"></i>Registrar Ingreso de Lote
+      </button>
+    </div>
+
+    <!-- Search options -->
+    <div class="bs-card mb-4">
+      <div class="row g-3">
+        <div class="col-md-9">
+          <input type="text" id="inventario-search" class="bs-input" placeholder="Buscar por nombre, código o compatibilidad de repuesto..." onkeyup="filtrarInventario()">
+        </div>
+        <div class="col-md-3">
+          <select id="inventario-filtro-stock" class="bs-input" onchange="cargarInventario()">
+            <option value="">Todo el Stock</option>
+            <option value="bajo">Stock Crítico</option>
+            <option value="suficiente">Suficientes</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory table -->
+    <div id="cont-inventario"></div>
+  </div>
+</div>
+
+<!-- Modal registrar entrega/ingreso manual -->
+<div class="modal fade" id="modalLote" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-600">Registrar Ingreso de Mercancía</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-xs">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="bs-label">ID Repuesto (Insumo)</label>
+            <input type="number" id="lote-id" class="bs-input" placeholder="Ej: 1" value="1">
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Cantidad que ingresa a almacén</label>
+            <input type="number" id="lote-cant" class="bs-input" value="10">
+          </div>
+          <div class="col-12">
+            <label class="bs-label">Proveedor / Remisión</label>
+            <input type="text" id="lote-prov" class="bs-input" placeholder="Shimano Colombia S.A.S">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-primary-custom" id="btn-lote-ok" onclick="confirmarLote()" style="background:#ea580c;border-color:#ea580c;color:#fff;">
+          <i class="bi bi-save me-2"></i>Registrar Carga
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  let dataset = [];
+  const session = requireAuth('almacen');
+  if (session) { initNavbar(); cargarInventario(); }
+
+  async function cargarInventario() {
+    const cont = document.getElementById('cont-inventario');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Consultando almacén...</div>`;
+    try {
+      // ✅ GET /api/warehouse/parts — devuelve array de PartResponseDto
+      const data = await WarehouseAPI.listarRepuestos();
+      dataset = Array.isArray(data) ? data : (data.data || []);
+      renderParts(dataset);
+    } catch(e) {
+      cont.innerHTML = errorState(e.message || 'No se pudo conectar con el Warehouse Service.');
+    }
+  }
+
+  function renderParts(list) {
+    const cont        = document.getElementById('cont-inventario');
+    const filterStock = document.getElementById('inventario-filtro-stock').value;
+
+    // ✅ Filtrar usando los campos REALES: currentStock, minimumStock, stockStatus
+    let filtered = list;
+    if (filterStock === 'bajo') {
+      // stockStatus viene del servidor como "BAJO" o "CRITICO"
+      filtered = list.filter(p => p.stockStatus === 'BAJO' || p.stockStatus === 'CRITICO'
+        || p.currentStock <= p.minimumStock);
+    } else if (filterStock === 'suficiente') {
+      filtered = list.filter(p => p.currentStock > p.minimumStock);
+    }
+
+    if (!filtered.length) {
+      cont.innerHTML = emptyState('📦', 'Sin artículos',
+        'No se encontraron repuestos con los filtros seleccionados.');
+      return;
+    }
+
+    cont.innerHTML = `
+      <div class="bs-table-wrapper fade-in">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Mín.</th>
+              <th>Stock actual</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(p => `
+              <tr>
+                <td class="col-id font-mono">${p.code || ('#REP-' + p.id)}</td>
+                <td>
+                  <span class="fw-600">${p.name || '—'}</span>
+                  ${p.description ? `<br><span class="fs-12 text-muted-fg">${p.description}</span>` : ''}
+                </td>
+                <td>
+                  <span class="bs-badge bs-badge-completada">${p.category || 'General'}</span>
+                </td>
+                <td class="fw-500">${formatCOP(p.unitPrice || 0)}</td>
+                <td class="text-muted-fg">${p.minimumStock}</td>
+                <td>
+                  <span class="fw-700 ${colorStock(p)}">${p.currentStock}</span>
+                  <span class="text-muted-fg fs-12"> ${p.unit || 'und'}</span>
+                </td>
+                <td>${badgeStockStatus(p.stockStatus, p.currentStock, p.minimumStock)}</td>
+                <td>
+                  <button class="btn btn-outline-warning py-1 px-2 fs-12"
+                    onclick="abrirDespacho(${p.id}, '${(p.name||'').replace(/'/g,'')}')"
+                    title="Registrar despacho a mecánico">
+                    <i class="bi bi-box-arrow-right"></i> Despachar
+                  </button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  // ── Helpers de color/badge ────────────────────────────────────────────────
+  function colorStock(p) {
+    if (p.currentStock <= 0)             return 'text-danger fw-700';
+    if (p.stockStatus === 'CRITICO' || p.currentStock <= p.minimumStock) return 'text-warning fw-700';
+    return 'text-emerald';
+  }
+
+  function badgeStockStatus(status, current, min) {
+    // ✅ El servidor devuelve stockStatus: "OK" | "BAJO" | "CRITICO"
+    const s = status || (current <= 0 ? 'CRITICO' : current <= min ? 'BAJO' : 'OK');
+    const map = {
+      'OK':     'bs-badge-ok',
+      'BAJO':   'bs-badge-bajo',
+      'CRITICO':'bs-badge-critico'
+    };
+    return `<span class="bs-badge ${map[s] || 'bs-badge-bajo'}">${s}</span>`;
+  }
+
+  // ── Filtro de búsqueda ────────────────────────────────────────────────────
+  function filtrarInventario() {
+    const q = document.getElementById('inventario-search').value.toLowerCase();
+    // ✅ Buscar en campos reales: name, code, category
+    const filtered = dataset.filter(p =>
+      (p.name     || '').toLowerCase().includes(q) ||
+      (p.code     || '').toLowerCase().includes(q) ||
+      (p.category || '').toLowerCase().includes(q) ||
+      String(p.id).includes(q)
+    );
+    renderParts(filtered);
+  }
+
+  // ── Modal ingreso de lote ─────────────────────────────────────────────────
+  function abrirModalManual() {
+    setVal('lote-id', '');
+    setVal('lote-cant', '10');
+    setVal('lote-prov', '');
+    new bootstrap.Modal(document.getElementById('modalLote')).show();
+  }
+
+  async function confirmarLote() {
+    const partId   = parseInt(getVal('lote-id'));
+    const quantity = parseInt(getVal('lote-cant'));
+
+    if (!partId || partId <= 0)    { toast('Ingresa un ID de repuesto válido', 'warning'); return; }
+    if (!quantity || quantity <= 0){ toast('La cantidad debe ser mayor a 0', 'warning'); return; }
+
+    // ✅ OrderDeliveryDto espera: partId (long), quantity (int), mechanicId (String), maintenanceId (String)
+    // Para un ingreso manual de lote no hay mecánico ni orden — usamos valores vacíos.
+    const body = {
+      partId:        partId,
+      quantity:      quantity,
+      mechanicId:    'ALMACEN-' + session.id,   // identificador del encargado de almacén
+      maintenanceId: 'LOTE-' + Date.now()       // referencia del lote de ingreso
+    };
+
+    setLoading('btn-lote-ok', true);
+    try {
+      await WarehouseAPI.registrarEntrega(body);
+      toast('Ingreso de lote registrado exitosamente.');
+      bootstrap.Modal.getInstance(document.getElementById('modalLote')).hide();
+      await cargarInventario();
+    } catch(e) {
+      toast(e.message || 'Error al registrar el ingreso', 'error');
+    } finally {
+      setLoading('btn-lote-ok', false);
+    }
+  }
+
+  // ── Despacho a mecánico ───────────────────────────────────────────────────
+  let despachoActual = { id: null, nombre: '' };
+
+  function abrirDespacho(partId, nombre) {
+    despachoActual = { id: partId, nombre };
+    // Mostramos un mini modal inline reutilizando el modal de lote
+    // Cambiamos el título y el comportamiento del botón
+    document.querySelector('#modalLote .modal-title').textContent = `Despachar: ${nombre}`;
+    document.getElementById('lote-id').value    = partId;
+    document.getElementById('lote-id').readOnly = true;
+    setVal('lote-cant', '1');
+    setVal('lote-prov', '');
+
+    // Cambiar label del campo proveedor para despacho
+    document.querySelector('label[for="lote-prov"]') &&
+      (document.querySelector('#lote-prov').previousElementSibling.textContent = 'ID del Mecánico (opcional)');
+
+    // Reasignar el onclick del botón
+    document.getElementById('btn-lote-ok').onclick = confirmarDespacho;
+    new bootstrap.Modal(document.getElementById('modalLote')).show();
+  }
+
+  async function confirmarDespacho() {
+    const partId   = despachoActual.id;
+    const quantity = parseInt(getVal('lote-cant'));
+    const mechId   = getVal('lote-prov') || ('MEC-' + Date.now());
+
+    if (!quantity || quantity <= 0) { toast('La cantidad debe ser mayor a 0', 'warning'); return; }
+
+    // ✅ POST /api/warehouse/orders/deliver con campos reales:
+    // partId (long), quantity (int), mechanicId (String), maintenanceId (String)
+    const body = {
+      partId:        partId,
+      quantity:      quantity,
+      mechanicId:    mechId,
+      maintenanceId: 'DESPACHO-' + Date.now()
+    };
+
+    setLoading('btn-lote-ok', true);
+    try {
+      await WarehouseAPI.registrarEntrega(body);
+      toast(`Despacho de ${quantity} und de "${despachoActual.nombre}" registrado.`);
+      bootstrap.Modal.getInstance(document.getElementById('modalLote')).hide();
+      // Restaurar modal a modo ingreso
+      document.querySelector('#modalLote .modal-title').textContent = 'Registrar Ingreso de Mercancía';
+      document.getElementById('lote-id').readOnly = false;
+      document.getElementById('btn-lote-ok').onclick = confirmarLote;
+      await cargarInventario();
+    } catch(e) {
+      toast(e.message || 'Error al registrar despacho', 'error');
+    } finally {
+      setLoading('btn-lote-ok', false);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+com\bikeshare\reservation\client\BikeServiceClient.class
+com\bikeshare\rental\config\DatabaseConfig.class
+com\bikeshare\rental\presentation\SecurityFilter.class
+com\bikeshare\rental\presentation\RentalServlet.class
+com\bikeshare\rental\util\JwtUtil.class
+com\bikeshare\rental\service\ServiceException.class
+com\bikeshare\rental\service\RentalService.class
+com\bikeshare\rental\util\JsonUtil.class
+com\bikeshare\rental\model\Domicilio.class
+com\bikeshare\rental\repository\RentalRepository.class
+com\bikeshare\rental\model\Servicio.class
+com\bikeshare\rental\presentation\RentalActionServlet.class
+com\bikeshare\rental\model\DetalleServicio.class
+com\bikeshare\rental\util\DeliveryClient.class
+com\bikeshare\rental\model\Factura.class

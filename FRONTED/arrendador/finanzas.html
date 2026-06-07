@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeShare — Balance Arrendador</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="bs-navbar">
+  <a class="navbar-brand-custom" href="dashboard.html"><div class="navbar-logo">🚲</div> BikeShare Arrendador</a>
+  <div class="navbar-user">
+    <div class="user-chip purple"><i class="bi bi-shop" style="color:#7c3aed;"></i><span id="nav-user-name"></span></div>
+    <div class="user-avatar" id="nav-avatar">AR</div>
+    <button class="btn-icon" onclick="logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <div class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="bi bi-speedometer2"></i> Mi Panel</a></li>
+      <li><a href="bicicletas.html"><i class="bi bi-bicycle"></i> Mis Bicicletas</a></li>
+      <li><a href="finanzas.html" class="active"><i class="bi bi-cash-coin"></i> Finanzas / Balance</a></li>
+      <div class="sidebar-section-title">Cuenta</div>
+      <li><a href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <div class="page-wrapper w-100">
+    <div class="page-header">
+      <h1>Finanzas y Liquidación</h1>
+      <p>Reporte de rentabilidad, cobros del libro mayor y balance por arrendamiento</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="bs-card">
+          <p class="stat-label">Ingresos Brutos de Alquileres de tu Flota</p>
+          <p class="stat-value text-emerald" id="fin-bruto">$0</p>
+          <span class="fs-12 text-muted-fg">Facturación total recaudada por Wompi</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bs-card">
+          <p class="stat-label">Comisión Plataforma BikeShare (10%)</p>
+          <p class="stat-value text-rose" id="fin-commission">$0</p>
+          <span class="fs-12 text-muted-fg">Tarifa de canal por soporte técnico y pasarela</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="bs-card" style="border-color: #a7f3d0; background: #f0fdf4;">
+          <p class="stat-label">Tu Liquidación Neta (Balance)</p>
+          <p class="stat-value text-emerald-dark" id="fin-neto">$0</p>
+          <span class="fs-12 text-muted-fg fw-600">Monto disponible para transferencia bancaria</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conciliations / History table -->
+    <div class="bs-card mb-4 fade-in">
+      <h6 class="section-title mb-3">Historial de Transacciones de Conciliación</h6>
+      <div id="cont-pagos"></div>
+    </div>
+
+    <div class="bs-alert bs-alert-info">
+      <i class="bi bi-info-circle-fill"></i>
+      <span>Las liquidaciones se ejecutan de forma automática los días viernes a tu cuenta bancaria registrada, descontando cargos transaccionales de pasarela Sandbox de Wompi.</span>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+  const session = requireAuth('arrendador');
+  if (session) { initNavbar(); cargarFinanzas(); }
+
+  async function cargarFinanzas() {
+    const cont = document.getElementById('cont-pagos');
+    cont.innerHTML = `<div class="text-center py-4 text-muted fs-13">
+      <span class="bs-spinner bs-spinner-muted"></span> Consultando libro mayor...</div>`;
+
+    // ✅ El endpoint real requiere from y to:
+    // GET /api/payments/finance/owner/{ownerId}/balance?from=YYYY-MM-DD&to=YYYY-MM-DD
+    const hoy   = new Date();
+    const hace90 = new Date(); hace90.setDate(hoy.getDate() - 90);
+    const from  = hace90.toISOString().split('T')[0];  // "2026-03-07"
+    const to    = hoy.toISOString().split('T')[0];     // "2026-06-06"
+
+    try {
+      // ✅ Llamada real al FinanceServlet
+      const balanceData = await PaymentAPI.balanceArrendador(session.id, from, to);
+
+      // ✅ Campos reales del objeto OwnerBalance que devuelve el servidor:
+      // gross_income (o grossIncome), platform_fee (o platformFee),
+      // net_balance (o netBalance), total_rentals, owner_id
+      // Los nombres exactos dependen de cómo Gson serializa los getters
+      const bruto = balanceData.grossIncome
+        || balanceData.gross_income
+        || balanceData.ingresosBrutos
+        || balanceData.montoBruto
+        || 0;
+
+      const fee   = balanceData.platformFee
+        || balanceData.platform_fee
+        || balanceData.comision
+        || (bruto * 0.10);
+
+      const neto  = balanceData.netBalance
+        || balanceData.net_balance
+        || balanceData.balanceNeto
+        || balanceData.montoNeto
+        || (bruto - fee);
+
+      const totalAlquileres = balanceData.totalRentals
+        || balanceData.total_rentals
+        || '—';
+
+      // Actualizar stats cards
+      document.getElementById('fin-bruto').textContent      = formatCOP(bruto);
+      document.getElementById('fin-commission').textContent = formatCOP(fee);
+      document.getElementById('fin-neto').textContent       = formatCOP(neto);
+
+      // ✅ Para el historial de transacciones usamos el mismo balance
+      // El FinanceServlet también tiene GET /api/payments/finance/summary (solo ADMIN)
+      // Para el arrendador, construimos el resumen con los datos del balance
+      const entries = balanceData.entries
+        || balanceData.transactions
+        || balanceData.ledger
+        || [];
+
+      if (entries.length) {
+        // Si el servidor devuelve entradas del ledger, las mostramos
+        cont.innerHTML = `
+          <div class="bs-table-wrapper">
+            <table class="bs-table">
+              <thead>
+                <tr>
+                  <th>Referencia</th>
+                  <th>Descripción</th>
+                  <th>Facturación</th>
+                  <th>Comisión (10%)</th>
+                  <th>Neto</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entries.map(t => {
+                  const monto = t.amountCOP || t.amount || t.montoCOP || 0;
+                  const comision = Math.round(monto * 0.10);
+                  const netoEntry = monto - comision;
+                  return `
+                    <tr>
+                      <td class="col-id">${t.reference || t.transactionId || '#—'}</td>
+                      <td>${t.description || t.descripcion || '—'}</td>
+                      <td>${formatCOP(monto)}</td>
+                      <td style="color:#ef4444;">${formatCOP(comision)}</td>
+                      <td class="fw-600 text-emerald">${formatCOP(netoEntry)}</td>
+                      <td>${formatFecha(t.createdAt || t.fecha || t.timestamp)}</td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        // Si el balance no trae entradas individuales, mostramos un resumen
+        cont.innerHTML = `
+          <div class="bs-alert bs-alert-success mb-3">
+            <i class="bi bi-check-circle-fill"></i>
+            <div>
+              <strong>Balance consultado exitosamente</strong><br>
+              <span style="font-size:13px;">
+                Período: ${formatFecha(from)} — ${formatFecha(to)} ·
+                Total alquileres: ${totalAlquileres}
+              </span>
+            </div>
+          </div>
+          <div class="bs-table-wrapper">
+            <table class="bs-table">
+              <thead>
+                <tr><th>Concepto</th><th>Valor</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ingresos brutos generados por tu flota</td>
+                  <td class="fw-600">${formatCOP(bruto)}</td>
+                </tr>
+                <tr>
+                  <td>Comisión plataforma BikeShare (10%)</td>
+                  <td style="color:#ef4444;">${formatCOP(fee)}</td>
+                </tr>
+                <tr style="background:#f0fdf4;">
+                  <td class="fw-700">Liquidación neta disponible</td>
+                  <td class="fw-700 text-emerald">${formatCOP(neto)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+    } catch(e) {
+      // ✅ Fallback visual cuando el servidor no responde
+      // Mostramos los stats en 0 y un mensaje claro
+      document.getElementById('fin-bruto').textContent      = '$0';
+      document.getElementById('fin-commission').textContent = '$0';
+      document.getElementById('fin-neto').textContent       = '$0';
+
+      cont.innerHTML = `
+        <div class="bs-alert bs-alert-danger">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <div>
+            <strong>No se pudo cargar el balance financiero.</strong><br>
+            <span style="font-size:13px;">${e.message || 'Verifica que el Payment Service esté activo en el puerto 8080.'}</span>
+          </div>
+        </div>`;
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,2228 @@
+﻿Listado de rutas de carpetas
+El número de serie del volumen es E4F9-62FD
+C:.
+│   maintenance.txt
+│   nb-configuration.xml
+│   pom.xml
+│   
+├───src
+│   ├───main
+│   │   ├───java
+│   │   │   ├───config
+│   │   │   │       DatabaseConfig.java
+│   │   │   │       
+│   │   │   ├───dto
+│   │   │   │       MantenimientoResponse.java
+│   │   │   │       
+│   │   │   ├───exception
+│   │   │   │       ServiceException.java
+│   │   │   │       
+│   │   │   ├───model
+│   │   │   │       DetalleMantenimiento.java
+│   │   │   │       Mantenimiento.java
+│   │   │   │       Novedad.java
+│   │   │   │       
+│   │   │   ├───presentation
+│   │   │   │       AgregarRepuestoServlet.java
+│   │   │   │       CorsFilter.java
+│   │   │   │       CrearMantenimientoServlet.java
+│   │   │   │       DetalleMantenimientoServlet.java
+│   │   │   │       InspeccionesServlet.java
+│   │   │   │       JsonUtil.java
+│   │   │   │       ListarMantenimientosServlet.java
+│   │   │   │       NovedadesServlet.java
+│   │   │   │       TerminarMantenimientoServlet.java
+│   │   │   │       
+│   │   │   ├───repository
+│   │   │   │       MantenimientoRepository.java
+│   │   │   │       
+│   │   │   └───service
+│   │   │           BikeServiceClient.java
+│   │   │           JwtUtil.java
+│   │   │           MantenimientoService.java
+│   │   │           WarehouseClient.java
+│   │   │           
+│   │   ├───resources
+│   │   │   │   config.properties
+│   │   │   │   
+│   │   │   └───META-INF
+│   │   │           persistence.xml
+│   │   │           
+│   │   └───webapp
+│   │       │   index.html
+│   │       │   
+│   │       ├───META-INF
+│   │       │       context.xml
+│   │       │       
+│   │       └───WEB-INF
+│   │               beans.xml
+│   │               web.xml
+│   │               
+│   └───test
+│       └───java
+└───target
+    │   maintenance.war
+    │   
+    ├───classes
+    │   │   config.properties
+    │   │   
+    │   ├───config
+    │   │       DatabaseConfig.class
+    │   │       
+    │   ├───dto
+    │   │       MantenimientoResponse$DetalleMantenimientoDTO.class
+    │   │       MantenimientoResponse.class
+    │   │       
+    │   ├───exception
+    │   │       ServiceException.class
+    │   │       
+    │   ├───META-INF
+    │   │       persistence.xml
+    │   │       
+    │   ├───model
+    │   │       DetalleMantenimiento.class
+    │   │       Mantenimiento.class
+    │   │       Novedad.class
+    │   │       
+    │   ├───presentation
+    │   │       AgregarRepuestoServlet$RepuestoRequest.class
+    │   │       AgregarRepuestoServlet.class
+    │   │       CorsFilter.class
+    │   │       CrearMantenimientoServlet$MantenimientoRequest.class
+    │   │       CrearMantenimientoServlet.class
+    │   │       DetalleMantenimientoServlet.class
+    │   │       InspeccionesServlet.class
+    │   │       JsonUtil.class
+    │   │       ListarMantenimientosServlet.class
+    │   │       NovedadesServlet$NovedadRequest.class
+    │   │       NovedadesServlet.class
+    │   │       TerminarMantenimientoServlet$TerminarRequest.class
+    │   │       TerminarMantenimientoServlet.class
+    │   │       
+    │   ├───repository
+    │   │       MantenimientoRepository.class
+    │   │       
+    │   └───service
+    │           BikeServiceClient.class
+    │           JwtUtil.class
+    │           MantenimientoService.class
+    │           WarehouseClient.class
+    │           
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maintenance
+    │   │   index.html
+    │   │   Tomcat.dpf
+    │   │   
+    │   ├───META-INF
+    │   │       context.xml
+    │   │       
+    │   └───WEB-INF
+    │       │   beans.xml
+    │       │   web.xml
+    │       │   
+    │       ├───classes
+    │       │   │   config.properties
+    │       │   │   
+    │       │   ├───config
+    │       │   │       DatabaseConfig.class
+    │       │   │       
+    │       │   ├───dto
+    │       │   │       MantenimientoResponse$DetalleMantenimientoDTO.class
+    │       │   │       MantenimientoResponse.class
+    │       │   │       
+    │       │   ├───exception
+    │       │   │       ServiceException.class
+    │       │   │       
+    │       │   ├───META-INF
+    │       │   │       persistence.xml
+    │       │   │       
+    │       │   ├───model
+    │       │   │       DetalleMantenimiento.class
+    │       │   │       Mantenimiento.class
+    │       │   │       Novedad.class
+    │       │   │       
+    │       │   ├───presentation
+    │       │   │       AgregarRepuestoServlet$RepuestoRequest.class
+    │       │   │       AgregarRepuestoServlet.class
+    │       │   │       CorsFilter.class
+    │       │   │       CrearMantenimientoServlet$MantenimientoRequest.class
+    │       │   │       CrearMantenimientoServlet.class
+    │       │   │       DetalleMantenimientoServlet.class
+    │       │   │       InspeccionesServlet.class
+    │       │   │       JsonUtil.class
+    │       │   │       ListarMantenimientosServlet.class
+    │       │   │       NovedadesServlet$NovedadRequest.class
+    │       │   │       NovedadesServlet.class
+    │       │   │       TerminarMantenimientoServlet$TerminarRequest.class
+    │       │   │       TerminarMantenimientoServlet.class
+    │       │   │       
+    │       │   ├───repository
+    │       │   │       MantenimientoRepository.class
+    │       │   │       
+    │       │   └───service
+    │       │           BikeServiceClient.class
+    │       │           JwtUtil.class
+    │       │           MantenimientoService.class
+    │       │           WarehouseClient.class
+    │       │           
+    │       └───lib
+    │               checker-qual-3.49.3.jar
+    │               error_prone_annotations-2.38.0.jar
+    │               gson-2.13.1.jar
+    │               postgresql-42.7.7.jar
+    │               
+    ├───maven-archiver
+    │       pom.properties
+    │       
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           inputFiles.lst
+    │       │           
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   inputFiles.lst
+    │                   
+    └───test-classes
+
+
+==================================================
+ ARCHIVO: .\src\main\java\config\DatabaseConfig.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package config;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+/**
+ * ============================================================
+ * DatabaseConfig.java - Maintenance Service
+ * ============================================================
+ * Proporciona la conexión a PostgreSQL para el Maintenance Service.
+ *
+ * IMPORTANTE: Cambia PASSWORD por tu contraseña de PostgreSQL.
+ * Usa la misma base de datos que el bike-service (alquiler_db).
+ * ============================================================
+ */
+public class DatabaseConfig {
+
+    private static final String URL      = "jdbc:postgresql://localhost:5432/maintenance_db";
+    private static final String USUARIO  = "duban";
+    private static final String PASSWORD = "DubanPro123!";
+
+    static {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(
+                "ERROR: No se encontró el driver de PostgreSQL. " +
+                "Agrega postgresql-xx.jar a las dependencias.", e
+            );
+        }
+    }
+
+    /**
+     * Retorna una conexión nueva a la base de datos.
+     * Úsala siempre en try-with-resources para que se cierre automáticamente.
+     */
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, PASSWORD);
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\dto\MantenimientoResponse.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dto;
+
+import java.util.List;
+
+/**
+ * ================================================================
+ * MantenimientoResponse.java - DTO
+ * ================================================================
+ * Objeto que se convierte a JSON y se devuelve en los GET
+ * de mantenimientos. Incluye datos de la bicicleta y el mecánico
+ * para que el cliente no necesite hacer llamadas extra.
+ *
+ * Ejemplo del JSON devuelto:
+ * {
+ *   "idMantenimiento": 5,
+ *   "idBicicleta": 31,
+ *   "modeloBicicleta": "Sirrus",
+ *   "colorBicicleta": "Roja",
+ *   "tipoBicicleta": "urbana",
+ *   "idEmpleado": 12,
+ *   "observaciones": "Revisión técnico-mecánica antes de activar",
+ *   "resultado": "En proceso",
+ *   "fechaInicio": "2026-05-20",
+ *   "fechaFin": null,
+ *   "repuestos": [
+ *     { "idRepuesto": 7, "nombre": "Cable de freno", "cantidad": 2 }
+ *   ]
+ * }
+ * ================================================================
+ */
+public class MantenimientoResponse {
+
+    private int     idMantenimiento;
+    private int     idBicicleta;
+    private String  modeloBicicleta;
+    private String  colorBicicleta;
+    private String  tipoBicicleta;
+    private String  estadoOperativoBicicleta;
+
+    private int     idEmpleado;
+
+    private String  observaciones;
+    private String  resultado;       // Pendiente | En proceso | Finalizado
+    private String  fechaInicio;
+    private String  fechaFin;        // null mientras siga abierto
+    private String  fechaCreacion;
+
+    // Lista de repuestos usados en este mantenimiento (tabla detallemantenimiento)
+    private List<DetalleMantenimientoDTO> repuestos;
+
+    public MantenimientoResponse() {}
+
+    // ── Getters y Setters ─────────────────────────────────────────
+
+    public int getIdMantenimiento() { return idMantenimiento; }
+    public void setIdMantenimiento(int idMantenimiento) { this.idMantenimiento = idMantenimiento; }
+
+    public int getIdBicicleta() { return idBicicleta; }
+    public void setIdBicicleta(int idBicicleta) { this.idBicicleta = idBicicleta; }
+
+    public String getModeloBicicleta() { return modeloBicicleta; }
+    public void setModeloBicicleta(String modeloBicicleta) { this.modeloBicicleta = modeloBicicleta; }
+
+    public String getColorBicicleta() { return colorBicicleta; }
+    public void setColorBicicleta(String colorBicicleta) { this.colorBicicleta = colorBicicleta; }
+
+    public String getTipoBicicleta() { return tipoBicicleta; }
+    public void setTipoBicicleta(String tipoBicicleta) { this.tipoBicicleta = tipoBicicleta; }
+
+    public String getEstadoOperativoBicicleta() { return estadoOperativoBicicleta; }
+    public void setEstadoOperativoBicicleta(String estadoOperativoBicicleta) {
+        this.estadoOperativoBicicleta = estadoOperativoBicicleta;
+    }
+
+    public int getIdEmpleado() { return idEmpleado; }
+    public void setIdEmpleado(int idEmpleado) { this.idEmpleado = idEmpleado; }
+
+    public String getObservaciones() { return observaciones; }
+    public void setObservaciones(String observaciones) { this.observaciones = observaciones; }
+
+    public String getResultado() { return resultado; }
+    public void setResultado(String resultado) { this.resultado = resultado; }
+
+    public String getFechaInicio() { return fechaInicio; }
+    public void setFechaInicio(String fechaInicio) { this.fechaInicio = fechaInicio; }
+
+    public String getFechaFin() { return fechaFin; }
+    public void setFechaFin(String fechaFin) { this.fechaFin = fechaFin; }
+
+    public String getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(String fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+
+    public List<DetalleMantenimientoDTO> getRepuestos() { return repuestos; }
+    public void setRepuestos(List<DetalleMantenimientoDTO> repuestos) { this.repuestos = repuestos; }
+
+    // ── Clase interna: un repuesto dentro de un mantenimiento ────────────────
+    public static class DetalleMantenimientoDTO {
+        private int    idRepuesto;
+        private String nombre;
+        private int    cantidad;
+        private String descripcion;
+
+        public DetalleMantenimientoDTO() {}
+
+        public int getIdRepuesto() { return idRepuesto; }
+        public void setIdRepuesto(int idRepuesto) { this.idRepuesto = idRepuesto; }
+
+        public String getNombre() { return nombre; }
+        public void setNombre(String nombre) { this.nombre = nombre; }
+
+        public int getCantidad() { return cantidad; }
+        public void setCantidad(int cantidad) { this.cantidad = cantidad; }
+
+        public String getDescripcion() { return descripcion; }
+        public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\exception\ServiceException.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package exception;
+
+/**
+ * ============================================================
+ * ServiceException.java - Maintenance Service
+ * ============================================================
+ * Excepción personalizada para errores de lógica de negocio.
+ *
+ * Códigos HTTP más usados:
+ *   400 → Bad Request  (datos mal enviados)
+ *   404 → Not Found    (recurso no existe)
+ *   409 → Conflict     (viola una regla de negocio)
+ *   500 → Server Error (fallo interno)
+ * ============================================================
+ */
+public class ServiceException extends Exception {
+
+    private final int codigoHttp;
+
+    public ServiceException(String mensaje, int codigoHttp) {
+        super(mensaje);
+        this.codigoHttp = codigoHttp;
+    }
+
+    public int getCodigoHttp() {
+        return codigoHttp;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\DetalleMantenimiento.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package model;
+
+public class DetalleMantenimiento {
+
+    private int idDetalleMantenimiento;
+    private int idMantenimiento;
+    private int idRepuesto;
+    private String descripcion;
+    private int cantidad;
+
+    public DetalleMantenimiento() {
+    }
+
+    public DetalleMantenimiento(int idDetalleMantenimiento,
+                                int idMantenimiento,
+                                int idRepuesto,
+                                String descripcion,
+                                int cantidad) {
+        this.idDetalleMantenimiento = idDetalleMantenimiento;
+        this.idMantenimiento = idMantenimiento;
+        this.idRepuesto = idRepuesto;
+        this.descripcion = descripcion;
+        this.cantidad = cantidad;
+    }
+
+    public int getIdDetalleMantenimiento() {
+        return idDetalleMantenimiento;
+    }
+
+    public void setIdDetalleMantenimiento(int idDetalleMantenimiento) {
+        this.idDetalleMantenimiento = idDetalleMantenimiento;
+    }
+
+    public int getIdMantenimiento() {
+        return idMantenimiento;
+    }
+
+    public void setIdMantenimiento(int idMantenimiento) {
+        this.idMantenimiento = idMantenimiento;
+    }
+
+    public int getIdRepuesto() {
+        return idRepuesto;
+    }
+
+    public void setIdRepuesto(int idRepuesto) {
+        this.idRepuesto = idRepuesto;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Mantenimiento.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package model;
+
+import java.sql.Date;
+import java.sql.Timestamp;
+
+/**
+ * ============================================================
+ * Mantenimiento.java - Model
+ * ============================================================
+ * Representa una fila de la tabla "mantenimiento" en la BD.
+ *
+ * Columnas de la tabla:
+ *   id_mantenimiento  | id_bicicleta  | id_empleado
+ *   fecha_inicio      | fecha_fin     | observaciones
+ *   resultado         | fecha_creacion | fecha_actualizacion
+ *   creado_por        | actualizado_por
+ *
+ * Valores del campo resultado (definidos por el equipo):
+ *   'En proceso' | 'Finalizado' | 'Pendiente'
+ * ============================================================
+ */
+public class Mantenimiento {
+
+    private int       idMantenimiento;
+    private int       idBicicleta;
+    private int       idEmpleado;
+    private Date      fechaInicio;
+    private Date      fechaFin;          // null mientras esté en proceso
+    private String    observaciones;
+    private String    resultado;         // En proceso | Finalizado | Pendiente
+    private Timestamp fechaCreacion;
+    private Timestamp fechaActualizacion;
+    private Integer   creadoPor;
+    private Integer   actualizadoPor;
+
+    public Mantenimiento() {}
+
+    public Mantenimiento(int idMantenimiento, int idBicicleta, int idEmpleado,
+                         Date fechaInicio, Date fechaFin, String observaciones,
+                         String resultado, Timestamp fechaCreacion,
+                         Timestamp fechaActualizacion, Integer creadoPor,
+                         Integer actualizadoPor) {
+        this.idMantenimiento    = idMantenimiento;
+        this.idBicicleta        = idBicicleta;
+        this.idEmpleado         = idEmpleado;
+        this.fechaInicio        = fechaInicio;
+        this.fechaFin           = fechaFin;
+        this.observaciones      = observaciones;
+        this.resultado          = resultado;
+        this.fechaCreacion      = fechaCreacion;
+        this.fechaActualizacion = fechaActualizacion;
+        this.creadoPor          = creadoPor;
+        this.actualizadoPor     = actualizadoPor;
+    }
+
+    // ── Getters y Setters ─────────────────────────────────────────────────────
+
+    public int getIdMantenimiento() { return idMantenimiento; }
+    public void setIdMantenimiento(int idMantenimiento) { this.idMantenimiento = idMantenimiento; }
+
+    public int getIdBicicleta() { return idBicicleta; }
+    public void setIdBicicleta(int idBicicleta) { this.idBicicleta = idBicicleta; }
+
+    public int getIdEmpleado() { return idEmpleado; }
+    public void setIdEmpleado(int idEmpleado) { this.idEmpleado = idEmpleado; }
+
+    public Date getFechaInicio() { return fechaInicio; }
+    public void setFechaInicio(Date fechaInicio) { this.fechaInicio = fechaInicio; }
+
+    public Date getFechaFin() { return fechaFin; }
+    public void setFechaFin(Date fechaFin) { this.fechaFin = fechaFin; }
+
+    public String getObservaciones() { return observaciones; }
+    public void setObservaciones(String observaciones) { this.observaciones = observaciones; }
+
+    public String getResultado() { return resultado; }
+    public void setResultado(String resultado) { this.resultado = resultado; }
+
+    public Timestamp getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(Timestamp fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+
+    public Timestamp getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(Timestamp fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+
+    public Integer getCreadoPor() { return creadoPor; }
+    public void setCreadoPor(Integer creadoPor) { this.creadoPor = creadoPor; }
+
+    public Integer getActualizadoPor() { return actualizadoPor; }
+    public void setActualizadoPor(Integer actualizadoPor) { this.actualizadoPor = actualizadoPor; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\model\Novedad.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package model;
+
+import java.sql.Timestamp;
+
+/**
+ * ============================================================
+ * Novedad.java - Model
+ * ============================================================
+ * Representa una fila de la tabla "novedad" en la BD.
+ *
+ * Las novedades las crean mecánicos y clientes para reportar
+ * inconvenientes (daños, situaciones inesperadas, etc.).
+ *
+ * Columnas:
+ *   id_novedad  | id_usuario | tipo_usuario | titulo
+ *   descripcion | estado     | fecha_creacion | fecha_actualizacion
+ *   creado_por  | actualizado_por
+ *
+ * Estado: 'Abierta' | 'Cerrada'
+ * tipo_usuario: 'mecanico' | 'cliente'
+ * ============================================================
+ */
+public class Novedad {
+
+    private int       idNovedad;
+    private int       idUsuario;
+    private String    tipoUsuario;    // mecanico | cliente
+    private String    titulo;
+    private String    descripcion;
+    private String    estado;         // Abierta | Cerrada
+    private Timestamp fechaCreacion;
+    private Timestamp fechaActualizacion;
+    private Integer   creadoPor;
+    private Integer   actualizadoPor;
+
+    public Novedad() {}
+
+    // ── Getters y Setters ─────────────────────────────────────────────────────
+
+    public int getIdNovedad() { return idNovedad; }
+    public void setIdNovedad(int idNovedad) { this.idNovedad = idNovedad; }
+
+    public int getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
+
+    public String getTipoUsuario() { return tipoUsuario; }
+    public void setTipoUsuario(String tipoUsuario) { this.tipoUsuario = tipoUsuario; }
+
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+
+    public Timestamp getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(Timestamp fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+
+    public Timestamp getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(Timestamp fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+
+    public Integer getCreadoPor() { return creadoPor; }
+    public void setCreadoPor(Integer creadoPor) { this.creadoPor = creadoPor; }
+
+    public Integer getActualizadoPor() { return actualizadoPor; }
+    public void setActualizadoPor(Integer actualizadoPor) { this.actualizadoPor = actualizadoPor; }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\AgregarRepuestoServlet.java
+==================================================
+
+package presentation;
+
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+import java.io.IOException;
+
+@WebServlet("/api/mantenimientos/agregar-repuesto")
+public class AgregarRepuestoServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        
+        // 1. Obtener el Token del header (para pasárselo al almacén)
+        String authHeader = req.getHeader("Authorization");
+        String token = (authHeader != null && authHeader.startsWith("Bearer ")) 
+                       ? authHeader.substring(7) : null;
+
+        try {
+            // 2. Leer el JSON del cuerpo
+            RepuestoRequest data = JsonUtil.readBody(req, RepuestoRequest.class);
+            
+            if (data == null) {
+                JsonUtil.writeError(resp, 400, "Datos insuficientes");
+                return;
+            }
+
+            // 3. Llamar al servicio (que a su vez llama al WarehouseClient)
+            svc.agregarRepuesto(
+                data.idMantenimiento, 
+                data.idEmpleado, 
+                data.idRepuesto, 
+                data.cantidad, 
+                token
+            );
+
+            resp.getWriter().write("{\"mensaje\":\"Repuesto solicitado y descontado del inventario\"}");
+            
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 500, "Error: " + e.getMessage());
+        }
+    }
+
+    private static class RepuestoRequest {
+        int idMantenimiento;
+        int idEmpleado;
+        int idRepuesto;
+        int cantidad;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\CorsFilter.java
+==================================================
+
+package presentation;
+
+import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+// Importa tu clase JwtUtil (asumiendo que está en el paquete util o service)
+import service.JwtUtil; 
+
+@WebFilter("/*")
+public class CorsFilter implements Filter {
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+
+        HttpServletRequest httpReq = (HttpServletRequest) request;
+        HttpServletResponse httpResp = (HttpServletResponse) response;
+
+        // 1. Configurar Headers CORS
+        httpResp.setHeader("Access-Control-Allow-Origin", "*");
+        httpResp.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+        httpResp.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+        // 2. Manejar Preflight (OPTIONS)
+        if ("OPTIONS".equalsIgnoreCase(httpReq.getMethod())) {
+            httpResp.setStatus(HttpServletResponse.SC_OK);
+            return;
+        }
+
+        // 3. Lógica de Seguridad JWT
+        String authHeader = httpReq.getHeader("Authorization");
+        
+        // Permitimos GET sin token (para listar), pero pedimos token para POST, PUT, DELETE
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            if (!"GET".equalsIgnoreCase(httpReq.getMethod())) {
+                enviarError(httpResp, 401, "Token de autorizacion requerido");
+                return;
+            }
+        } else {
+            String token = authHeader.substring(7);
+            if (!JwtUtil.isValid(token)) {
+                enviarError(httpResp, 401, "Token invalido o expirado");
+                return;
+            }
+        }
+
+        // 4. CONTINUAR (Solo una vez!)
+        chain.doFilter(request, response);
+    }
+
+    private void enviarError(HttpServletResponse resp, int code, String mensaje) throws IOException {
+        resp.setStatus(code);
+        resp.setContentType("application/json");
+        resp.getWriter().write("{\"error\":\"" + mensaje + "\"}");
+    }
+
+    @Override public void init(FilterConfig filterConfig) {}
+    @Override public void destroy() {}
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\CrearMantenimientoServlet.java
+==================================================
+
+package presentation;
+
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+import java.io.IOException;
+
+@WebServlet("/api/mantenimientos/crear")
+public class CrearMantenimientoServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            MantenimientoRequest data = JsonUtil.readBody(req, MantenimientoRequest.class);
+            if (data == null) {
+                JsonUtil.writeError(resp, 400, "Cuerpo JSON requerido");
+                return;
+            }
+
+            // Extraer token para pasarlo al bike-service
+            String token = extraerToken(req);
+
+            int id = svc.crear(data.idBicicleta, data.idEmpleado, data.observaciones, token);
+            resp.setStatus(201);
+            resp.getWriter().write("{\"idMantenimiento\":" + id + ",\"mensaje\":\"Mantenimiento creado\"}");
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 500, "Error interno: " + e.getMessage());
+        }
+    }
+
+    private String extraerToken(HttpServletRequest req) {
+        String header = req.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")) {
+            return header.substring(7);
+        }
+        return null;
+    }
+
+    private static class MantenimientoRequest {
+        int idBicicleta;
+        int idEmpleado;
+        String observaciones;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\DetalleMantenimientoServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import com.google.gson.Gson;
+import dto.MantenimientoResponse;
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+
+import java.io.IOException;
+
+@WebServlet("/api/mantenimientos/*")
+public class DetalleMantenimientoServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+    private final Gson gson = new Gson();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            int id = Integer.parseInt(req.getPathInfo().replace("/", ""));
+            MantenimientoResponse m = svc.buscarPorId(id);
+            resp.getWriter().write(gson.toJson(m));
+        } catch (NumberFormatException e) {
+            resp.setStatus(400);
+            resp.getWriter().write("{\"error\":\"ID inválido\"}");
+        } catch (ServiceException e) {
+            resp.setStatus(e.getCodigoHttp());
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\InspeccionesServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import com.google.gson.Gson;
+import dto.MantenimientoResponse;
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/api/inspecciones")
+public class InspeccionesServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+    private final Gson gson = new Gson();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            List<MantenimientoResponse> lista = svc.listarInspecciones();
+            resp.getWriter().write(gson.toJson(lista));
+        } catch (ServiceException e) {
+            resp.setStatus(e.getCodigoHttp());
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\JsonUtil.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class JsonUtil {
+
+    public static final Gson GSON =
+            new GsonBuilder()
+                    .setDateFormat(
+                            "yyyy-MM-dd'T'HH:mm:ss"
+                    )
+                    .serializeNulls()
+                    .create();
+
+    public static <T> T readBody(
+            HttpServletRequest request,
+            Class<T> clazz)
+            throws IOException {
+
+        StringBuilder sb =
+                new StringBuilder();
+
+        try (BufferedReader reader =
+                     request.getReader()) {
+
+            String line;
+
+            while ((line =
+                    reader.readLine()) != null) {
+
+                sb.append(line);
+            }
+        }
+
+        String json =
+                sb.toString().trim();
+
+        if (json.isEmpty()) {
+            return null;
+        }
+
+        return GSON.fromJson(
+                json,
+                clazz
+        );
+    }
+
+    public static void writeResponse(
+            HttpServletResponse response,
+            int statusCode,
+            Object data)
+            throws IOException {
+
+        response.setContentType(
+                "application/json"
+        );
+
+        response.setCharacterEncoding(
+                "UTF-8"
+        );
+
+        response.setStatus(statusCode);
+
+        try (PrintWriter out =
+                     response.getWriter()) {
+
+            out.print(
+                    GSON.toJson(data)
+            );
+
+            out.flush();
+        }
+    }
+
+    public static void writeError(
+            HttpServletResponse response,
+            int statusCode,
+            String mensaje)
+            throws IOException {
+
+        JsonObject error =
+                new JsonObject();
+
+        error.addProperty(
+                "error",
+                true
+        );
+
+        error.addProperty(
+                "mensaje",
+                mensaje
+        );
+
+        error.addProperty(
+                "codigo",
+                statusCode
+        );
+
+        writeResponse(
+                response,
+                statusCode,
+                error
+        );
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\ListarMantenimientosServlet.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package presentation;
+
+import com.google.gson.Gson;
+import dto.MantenimientoResponse;
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/api/mantenimientos")
+public class ListarMantenimientosServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+    private final Gson gson = new Gson();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        String filtro = req.getParameter("resultado"); // opcional: Pendiente | En proceso | Finalizado
+        try {
+            List<MantenimientoResponse> lista = svc.listar(filtro);
+            resp.getWriter().write(gson.toJson(lista));
+        } catch (ServiceException e) {
+            resp.setStatus(e.getCodigoHttp());
+            resp.getWriter().write("{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\NovedadesServlet.java
+==================================================
+
+package presentation;
+
+import com.google.gson.Gson;
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import model.Novedad;
+import service.MantenimientoService;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/api/novedades")
+public class NovedadesServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+    private final Gson gson = new Gson();
+
+    // GET sigue usando Query Params (Es lo estándar para búsquedas)
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            String idStr = req.getParameter("idUsuario");
+            if (idStr == null) {
+                JsonUtil.writeError(resp, 400, "Falta idUsuario en la URL");
+                return;
+            }
+            int idUsuario = Integer.parseInt(idStr);
+            List<Novedad> lista = svc.listarNovedades(idUsuario);
+            resp.getWriter().write(gson.toJson(lista));
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        }
+    }
+
+    // POST - Crear Novedad (JSON)
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            NovedadRequest data = JsonUtil.readBody(req, NovedadRequest.class);
+            int id = svc.crearNovedad(data.idUsuario, data.titulo, data.descripcion);
+            resp.setStatus(201);
+            resp.getWriter().write("{\"idNovedad\":" + id + ",\"mensaje\":\"Novedad creada\"}");
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 400, "Error en los datos");
+        }
+    }
+
+    // PUT - Editar Novedad (JSON)
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            NovedadRequest data = JsonUtil.readBody(req, NovedadRequest.class);
+            svc.editarNovedad(data.idNovedad, data.idUsuario, data.titulo, data.descripcion);
+            resp.getWriter().write("{\"mensaje\":\"Novedad actualizada\"}");
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 400, "Error al actualizar");
+        }
+    }
+
+    // DELETE sigue usando Query Params (Es lo estándar para borrar)
+    @Override
+    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            int idNovedad = Integer.parseInt(req.getParameter("idNovedad"));
+            int idUsuario = Integer.parseInt(req.getParameter("idUsuario"));
+            svc.eliminarNovedad(idNovedad, idUsuario);
+            resp.getWriter().write("{\"mensaje\":\"Novedad eliminada\"}");
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 400, "Parámetros inválidos");
+        }
+    }
+
+    private static class NovedadRequest {
+
+        int idNovedad; // solo para PUT
+        int idUsuario;
+        String titulo;
+        String descripcion;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\presentation\TerminarMantenimientoServlet.java
+==================================================
+
+package presentation;
+
+import exception.ServiceException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import service.MantenimientoService;
+import java.io.IOException;
+
+@WebServlet("/api/mantenimientos/terminar")
+public class TerminarMantenimientoServlet extends HttpServlet {
+
+    private final MantenimientoService svc = new MantenimientoService();
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("application/json;charset=UTF-8");
+        try {
+            TerminarRequest data = JsonUtil.readBody(req, TerminarRequest.class);
+            if (data == null) {
+                JsonUtil.writeError(resp, 400, "Cuerpo JSON requerido");
+                return;
+            }
+
+            // Extraer token para pasarlo al bike-service
+            String token = extraerToken(req);
+
+            svc.terminar(data.idMantenimiento, data.idEmpleado, data.observaciones, token);
+            resp.getWriter().write("{\"mensaje\":\"Mantenimiento finalizado correctamente\"}");
+        } catch (ServiceException e) {
+            JsonUtil.writeError(resp, e.getCodigoHttp(), e.getMessage());
+        } catch (Exception e) {
+            JsonUtil.writeError(resp, 500, "Error: " + e.getMessage());
+        }
+    }
+
+    private String extraerToken(HttpServletRequest req) {
+        String header = req.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")) {
+            return header.substring(7);
+        }
+        return null;
+    }
+
+    private static class TerminarRequest {
+        int idMantenimiento;
+        int idEmpleado;
+        String observaciones;
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\repository\MantenimientoRepository.java
+==================================================
+
+package repository;
+
+import config.DatabaseConfig;
+import dto.MantenimientoResponse;
+import model.Mantenimiento;
+import model.Novedad;
+import service.BikeServiceClient;
+import com.google.gson.JsonObject;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class MantenimientoRepository {
+    
+        public List<Map<String, Object>> getProductivityReport(String from, String to) throws SQLException {
+        String sql = "SELECT id_empleado, COUNT(*) as total FROM mantenimiento " +
+                     "WHERE fecha_creacion BETWEEN ?::timestamp AND ?::timestamp " +
+                     "AND resultado = 'Finalizado' GROUP BY id_empleado";
+        
+        List<Map<String, Object>> list = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, from);
+            ps.setString(2, to);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Map<String, Object> row = new HashMap<>();
+                row.put("mechanic_id", rs.getInt("id_empleado"));
+                row.put("maintenances_completed", rs.getLong("total"));
+                list.add(row);
+            }
+        }
+        return list;
+    }
+
+    private MantenimientoResponse mapearResponse(ResultSet rs, Connection con) throws SQLException {
+        MantenimientoResponse r = new MantenimientoResponse();
+        r.setIdMantenimiento(rs.getInt("id_mantenimiento"));
+        r.setIdBicicleta(rs.getInt("id_bicicleta"));
+        r.setIdEmpleado(rs.getInt("id_empleado"));
+        r.setObservaciones(rs.getString("observaciones"));
+        r.setResultado(rs.getString("resultado"));
+        r.setFechaInicio(rs.getDate("fecha_inicio") != null ? rs.getDate("fecha_inicio").toString() : null);
+        r.setFechaFin(rs.getDate("fecha_fin") != null ? rs.getDate("fecha_fin").toString() : null);
+        r.setFechaCreacion(rs.getTimestamp("fecha_creacion") != null ? rs.getTimestamp("fecha_creacion").toString() : null);
+
+        // Consulta al bike-service
+        JsonObject bici = BikeServiceClient.obtenerBicicleta(rs.getInt("id_bicicleta"));
+        if (bici != null) {
+            r.setModeloBicicleta(bici.get("modelo").getAsString());
+            r.setColorBicicleta(bici.get("color").getAsString());
+            r.setTipoBicicleta(bici.get("tipo").getAsString());
+            r.setEstadoOperativoBicicleta(bici.get("estadoOperativo").getAsString());
+        }
+        return r;
+    }
+
+    // ─── LISTAR mantenimientos ───────────────────────────────────────────────
+    public List<MantenimientoResponse> listar(String filtroResultado) throws SQLException {
+        StringBuilder sql = new StringBuilder(
+                "SELECT m.id_mantenimiento, m.id_bicicleta, m.id_empleado, "
+                + "m.observaciones, m.resultado, m.fecha_inicio, m.fecha_fin, m.fecha_creacion "
+                + "FROM mantenimiento m"
+        );
+        if (filtroResultado != null && !filtroResultado.isBlank()) {
+            sql.append(" WHERE m.resultado = ?");
+        }
+        sql.append(" ORDER BY m.fecha_creacion DESC");
+
+        List<MantenimientoResponse> lista = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql.toString())) {
+
+            if (filtroResultado != null && !filtroResultado.isBlank()) {
+                ps.setString(1, filtroResultado);
+            }
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearResponse(rs, con));
+            }
+        }
+        return lista;
+    }
+
+    // ─── BUSCAR por ID ───────────────────────────────────────────────────────
+    public MantenimientoResponse buscarPorId(int id) throws SQLException {
+        String sql
+                = "SELECT m.id_mantenimiento, m.id_bicicleta, m.id_empleado, "
+                + "m.observaciones, m.resultado, m.fecha_inicio, m.fecha_fin, m.fecha_creacion "
+                + "FROM mantenimiento m "
+                + "WHERE m.id_mantenimiento = ?";
+
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapearResponse(rs, con);
+            }
+        }
+        return null;
+    }
+
+    // ─── CREAR mantenimiento ─────────────────────────────────────────────────
+    // token: JWT del mecánico, se necesita para llamar al bike-service (PATCH protegido)
+    public int crear(Mantenimiento m, String token) throws SQLException {
+        String sql
+                = "INSERT INTO mantenimiento (id_bicicleta, id_empleado, fecha_inicio, "
+                + "observaciones, resultado, fecha_creacion, creado_por) "
+                + "VALUES (?,?,?,?,?,NOW(),?) RETURNING id_mantenimiento";
+
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, m.getIdBicicleta());
+            ps.setInt(2, m.getIdEmpleado());
+            ps.setDate(3, m.getFechaInicio());
+            ps.setString(4, m.getObservaciones());
+            ps.setString(5, m.getResultado() != null ? m.getResultado() : "Pendiente");
+            ps.setInt(6, m.getIdEmpleado());
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                int idMantenimiento = rs.getInt(1);
+                // Notificar al bike-service que la bici entra en mantenimiento
+                boolean actualizado = BikeServiceClient.cambiarEstadoOperativo(
+                        m.getIdBicicleta(), "En mantenimiento", token
+                );
+                if (!actualizado) {
+                    System.err.println("[MantenimientoRepository] Advertencia: no se pudo "
+                            + "actualizar el estado de la bicicleta " + m.getIdBicicleta()
+                            + " en bike-service. El mantenimiento se creó igual.");
+                }
+                return idMantenimiento;
+            }
+        }
+        return -1;
+    }
+
+    // ─── TERMINAR mantenimiento ──────────────────────────────────────────────
+    // token: JWT del mecánico, se necesita para llamar al bike-service (PATCH protegido)
+    public boolean terminar(int idMantenimiento, int idEmpleado,
+            String observaciones, String token) throws SQLException {
+        String sqlVerify = "SELECT id_bicicleta, resultado FROM mantenimiento WHERE id_mantenimiento = ?";
+        String sqlUpdate
+                = "UPDATE mantenimiento SET resultado='Finalizado', fecha_fin=NOW()::date, "
+                + "observaciones=COALESCE(?,observaciones), fecha_actualizacion=NOW(), actualizado_por=? "
+                + "WHERE id_mantenimiento=? AND resultado != 'Finalizado'";
+
+        try (Connection con = DatabaseConfig.getConnection()) {
+            int idBicicleta = -1;
+            try (PreparedStatement psV = con.prepareStatement(sqlVerify)) {
+                psV.setInt(1, idMantenimiento);
+                ResultSet rs = psV.executeQuery();
+                if (rs.next()) {
+                    idBicicleta = rs.getInt("id_bicicleta");
+                    if ("Finalizado".equals(rs.getString("resultado"))) {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            }
+            try (PreparedStatement ps = con.prepareStatement(sqlUpdate)) {
+                ps.setString(1, observaciones);
+                ps.setInt(2, idEmpleado);
+                ps.setInt(3, idMantenimiento);
+                int rows = ps.executeUpdate();
+                if (rows > 0) {
+                    // Notificar al bike-service que la bici vuelve a estar Disponible
+                    boolean actualizado = BikeServiceClient.cambiarEstadoOperativo(
+                            idBicicleta, "Disponible", token
+                    );
+                    if (!actualizado) {
+                        System.err.println("[MantenimientoRepository] Advertencia: no se pudo "
+                                + "actualizar bicicleta " + idBicicleta + " a Disponible en bike-service.");
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // ─── LISTAR inspecciones ─────────────────────────────────────────────────
+    // Ya no hace JOIN con bicicleta, solo trae mantenimientos Pendientes
+    // y consulta al bike-service para enriquecer la respuesta
+    public List<MantenimientoResponse> listarInspecciones() throws SQLException {
+        String sql
+                = "SELECT m.id_mantenimiento, m.id_bicicleta, m.id_empleado, "
+                + "m.observaciones, m.resultado, m.fecha_inicio, m.fecha_fin, m.fecha_creacion "
+                + "FROM mantenimiento m "
+                + "WHERE m.resultado = 'Pendiente' "
+                + "ORDER BY m.fecha_creacion DESC";
+
+        List<MantenimientoResponse> lista = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearResponse(rs, con));
+            }
+        }
+        return lista;
+    }
+
+    // ─── NOVEDADES ───────────────────────────────────────────────────────────
+    public List<Novedad> listarNovedades(int idUsuario) throws SQLException {
+        String sql = "SELECT * FROM novedad WHERE id_usuario=? AND tipo_usuario='mecanico' ORDER BY fecha_creacion DESC";
+        List<Novedad> lista = new ArrayList<>();
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lista.add(mapearNovedad(rs));
+            }
+        }
+        return lista;
+    }
+
+    public int crearNovedad(Novedad n) throws SQLException {
+        String sql = "INSERT INTO novedad (id_usuario,tipo_usuario,titulo,descripcion,estado,fecha_creacion,creado_por) "
+                + "VALUES (?,?,?,?,'Abierta',NOW(),?) RETURNING id_novedad";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, n.getIdUsuario());
+            ps.setString(2, "mecanico");
+            ps.setString(3, n.getTitulo());
+            ps.setString(4, n.getDescripcion());
+            ps.setInt(5, n.getIdUsuario());
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+        return -1;
+    }
+
+    public boolean editarNovedad(int idNovedad, int idUsuario, String titulo, String descripcion) throws SQLException {
+        String sql = "UPDATE novedad SET titulo=?,descripcion=?,fecha_actualizacion=NOW(),actualizado_por=? "
+                + "WHERE id_novedad=? AND id_usuario=? AND tipo_usuario='mecanico'";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, titulo);
+            ps.setString(2, descripcion);
+            ps.setInt(3, idUsuario);
+            ps.setInt(4, idNovedad);
+            ps.setInt(5, idUsuario);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean eliminarNovedad(int idNovedad, int idUsuario) throws SQLException {
+        String sql = "DELETE FROM novedad WHERE id_novedad=? AND id_usuario=? AND tipo_usuario='mecanico'";
+        try (Connection con = DatabaseConfig.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idNovedad);
+            ps.setInt(2, idUsuario);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+
+    private List<MantenimientoResponse.DetalleMantenimientoDTO> cargarRepuestos(Connection con, int idMantenimiento) throws SQLException {
+        String sql = "SELECT dm.id_repuesto, rep.nombre, dm.cantidad, dm.descripcion "
+                + "FROM detallemantenimiento dm JOIN repuesto rep ON rep.id_repuesto=dm.id_repuesto "
+                + "WHERE dm.id_mantenimiento=?";
+        List<MantenimientoResponse.DetalleMantenimientoDTO> lista = new ArrayList<>();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idMantenimiento);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                MantenimientoResponse.DetalleMantenimientoDTO d = new MantenimientoResponse.DetalleMantenimientoDTO();
+                d.setIdRepuesto(rs.getInt("id_repuesto"));
+                d.setNombre(rs.getString("nombre"));
+                d.setCantidad(rs.getInt("cantidad"));
+                d.setDescripcion(rs.getString("descripcion"));
+                lista.add(d);
+            }
+        }
+        return lista;
+    }
+
+    private Novedad mapearNovedad(ResultSet rs) throws SQLException {
+        Novedad n = new Novedad();
+        n.setIdNovedad(rs.getInt("id_novedad"));
+        n.setIdUsuario(rs.getInt("id_usuario"));
+        n.setTipoUsuario(rs.getString("tipo_usuario"));
+        n.setTitulo(rs.getString("titulo"));
+        n.setDescripcion(rs.getString("descripcion"));
+        n.setEstado(rs.getString("estado"));
+        n.setFechaCreacion(rs.getTimestamp("fecha_creacion"));
+        n.setFechaActualizacion(rs.getTimestamp("fecha_actualizacion"));
+        return n;
+    }
+    // AÑADIR AL FINAL DE LA CLASE MantenimientoRepository.java
+
+
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\BikeServiceClient.java
+==================================================
+
+package service;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import java.net.URI;
+import java.net.http.*;
+import java.util.Properties;
+
+public class BikeServiceClient {
+    private static final HttpClient http = HttpClient.newBuilder().build();
+    private static final Gson GSON = new Gson();
+
+    private static String getUrl() {
+        try {
+            Properties p = new Properties();
+            p.load(BikeServiceClient.class.getClassLoader().getResourceAsStream("config.properties"));
+            return p.getProperty("bike.service.url", "http://localhost:8080/bike-service") + "/bikes/";
+        } catch (Exception e) {
+            return "http://localhost:8080/bike-service/bikes/";
+        }
+    }
+
+    public static JsonObject obtenerBicicleta(int id) {
+        try {
+            HttpRequest req = HttpRequest.newBuilder().uri(URI.create(getUrl() + id)).GET().build();
+            HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
+            return res.statusCode() == 200 ? GSON.fromJson(res.body(), JsonObject.class) : null;
+        } catch (Exception e) { return null; }
+    }
+
+    public static boolean cambiarEstadoOperativo(int id, String estado, String token) {
+        try {
+            String body = "{\"nuevoEstado\":\"" + estado + "\"}";
+            HttpRequest req = HttpRequest.newBuilder().uri(URI.create(getUrl() + id + "/status"))
+                .header("Content-Type", "application/json")
+                .header("Authorization", "Bearer " + token)
+                .method("PATCH", HttpRequest.BodyPublishers.ofString(body)).build();
+            return http.send(req, HttpResponse.BodyHandlers.ofString()).statusCode() == 200;
+        } catch (Exception e) { return false; }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\JwtUtil.java
+==================================================
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package service;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class JwtUtil {
+
+    private static final String SECRET = "mi_secreto_super_seguro_warehouse_2026";
+
+    /**
+     * Valida la firma del token y su expiración.
+     */
+    public static boolean isValid(String token) {
+        if (token == null || token.isBlank()) return false;
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length != 3) return false;
+
+            // 1. Validar Firma (HMAC-SHA256)
+            String signatureInput = parts[0] + "." + parts[1];
+            Mac hmac = Mac.getInstance("HmacSHA256");
+            hmac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            String expectedSig = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac.doFinal(signatureInput.getBytes(StandardCharsets.UTF_8)));
+            
+            if (!expectedSig.equals(parts[2])) return false;
+
+            // 2. Validar Expiración
+            String payload = getPayload(token);
+            String expStr = extractField(payload, "exp");
+            if (expStr != null) {
+                long exp = Long.parseLong(expStr);
+                if (System.currentTimeMillis() / 1000 > exp) return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Extrae el ID del usuario (sub o userId) del token.
+     */
+    public static String extractUserId(String token) {
+        String payload = getPayload(token);
+        String userId = extractField(payload, "sub"); // El estándar JWT usa 'sub'
+        if (userId == null) {
+            userId = extractField(payload, "userId"); // Fallback por si usaste userId
+        }
+        return userId;
+    }
+
+    /**
+     * Extrae el rol del usuario del token.
+     */
+    public static String extractRole(String token) {
+        String payload = getPayload(token);
+        return extractField(payload, "role");
+    }
+
+    /**
+     * Método genérico para extraer cualquier campo del JSON del payload.
+     * Funciona detectando las comillas y los dos puntos.
+     */
+    public static String extractField(String json, String key) {
+        if (json == null) return null;
+        String search = "\"" + key + "\"";
+        int keyPos = json.indexOf(search);
+        if (keyPos == -1) return null;
+
+        int colonPos = json.indexOf(":", keyPos + search.length());
+        if (colonPos == -1) return null;
+
+        int start = colonPos + 1;
+        while (start < json.length() && (json.charAt(start) == ' ' || json.charAt(start) == '"')) {
+            start++;
+        }
+
+        int end = start;
+        // Si el valor es un string (termina en comilla) o un número (termina en coma o llave)
+        while (end < json.length() && json.charAt(end) != '"' && json.charAt(end) != ',' && json.charAt(end) != '}') {
+            end++;
+        }
+
+        return json.substring(start, end).trim();
+    }
+
+    /**
+     * Obtiene el JSON del payload (bloque central del JWT).
+     */
+    private static String getPayload(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Específicamente para bike-service que usa GSON para procesar el objeto completo.
+     */
+    public static com.google.gson.JsonObject decodeToken(String token) {
+        try {
+            if (!isValid(token)) return null;
+            String payload = getPayload(token);
+            return com.google.gson.JsonParser.parseString(payload).getAsJsonObject();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\MantenimientoService.java
+==================================================
+
+package service;
+
+import dto.MantenimientoResponse;
+import exception.ServiceException;
+import model.Mantenimiento;
+import model.Novedad;
+import repository.MantenimientoRepository;
+
+import java.sql.Date;
+import java.sql.SQLException;
+import java.util.List;
+
+public class MantenimientoService {
+
+    private final MantenimientoRepository repo = new MantenimientoRepository();
+    private final WarehouseClient warehouse = new WarehouseClient();
+
+    public void agregarRepuesto(int idMantenimiento, int idEmpleado,
+                                 int idRepuesto, int cantidad, String token) throws ServiceException {
+        boolean ok = warehouse.solicitarRepuesto(idRepuesto, idEmpleado, idMantenimiento, cantidad, token);
+        if (!ok) {
+            throw new ServiceException("No se pudo obtener el repuesto del almacén (stock insuficiente o error)", 409);
+        }
+        // Si el warehouse dio OK, el detallemantenimiento ya lo registra el warehouse
+    }
+
+    public List<MantenimientoResponse> listar(String filtro) throws ServiceException {
+        try {
+            return repo.listar(filtro);
+        } catch (SQLException e) {
+            throw new ServiceException("Error al listar mantenimientos: " + e.getMessage(), 500);
+        }
+    }
+
+    public MantenimientoResponse buscarPorId(int id) throws ServiceException {
+        try {
+            MantenimientoResponse m = repo.buscarPorId(id);
+            if (m == null) throw new ServiceException("Mantenimiento no encontrado", 404);
+            return m;
+        } catch (SQLException e) {
+            throw new ServiceException("Error al buscar mantenimiento: " + e.getMessage(), 500);
+        }
+    }
+
+    // token: JWT del mecánico — se pasa al Repository para llamar al bike-service
+    public int crear(int idBicicleta, int idEmpleado, String observaciones, String token) throws ServiceException {
+        if (idBicicleta <= 0 || idEmpleado <= 0)
+            throw new ServiceException("idBicicleta e idEmpleado son requeridos", 400);
+
+        // Verificar que la bicicleta existe en el bike-service antes de crear
+        com.google.gson.JsonObject bici = BikeServiceClient.obtenerBicicleta(idBicicleta);
+        if (bici == null)
+            throw new ServiceException("La bicicleta con id " + idBicicleta +
+                " no existe o el bike-service no está disponible", 404);
+
+        // Verificar que no esté Ocupada o Retirada
+        String estadoActual = bici.get("estadoOperativo").getAsString();
+        if ("Ocupada".equals(estadoActual))
+            throw new ServiceException("No se puede crear un mantenimiento para una bicicleta Ocupada", 409);
+        if ("Retirada".equals(estadoActual))
+            throw new ServiceException("No se puede crear un mantenimiento para una bicicleta Retirada", 409);
+
+        try {
+            Mantenimiento m = new Mantenimiento();
+            m.setIdBicicleta(idBicicleta);
+            m.setIdEmpleado(idEmpleado);
+            m.setFechaInicio(new Date(System.currentTimeMillis()));
+            m.setObservaciones(observaciones);
+            m.setResultado("Pendiente");
+            int id = repo.crear(m, token);
+            if (id == -1) throw new ServiceException("No se pudo crear el mantenimiento", 500);
+            return id;
+        } catch (SQLException e) {
+            throw new ServiceException("Error al crear mantenimiento: " + e.getMessage(), 500);
+        }
+    }
+
+    // token: JWT del mecánico — se pasa al Repository para llamar al bike-service
+    public void terminar(int idMantenimiento, int idEmpleado,
+                          String observaciones, String token) throws ServiceException {
+        if (idMantenimiento <= 0 || idEmpleado <= 0)
+            throw new ServiceException("Parámetros inválidos", 400);
+        try {
+            boolean ok = repo.terminar(idMantenimiento, idEmpleado, observaciones, token);
+            if (!ok)
+                throw new ServiceException("No se pudo terminar el mantenimiento (ya finalizado o no existe)", 409);
+        } catch (SQLException e) {
+            throw new ServiceException("Error al terminar mantenimiento: " + e.getMessage(), 500);
+        }
+    }
+
+    public List<MantenimientoResponse> listarInspecciones() throws ServiceException {
+        try {
+            return repo.listarInspecciones();
+        } catch (SQLException e) {
+            throw new ServiceException("Error al listar inspecciones: " + e.getMessage(), 500);
+        }
+    }
+
+    public List<Novedad> listarNovedades(int idUsuario) throws ServiceException {
+        try {
+            return repo.listarNovedades(idUsuario);
+        } catch (SQLException e) {
+            throw new ServiceException("Error al listar novedades: " + e.getMessage(), 500);
+        }
+    }
+
+    public int crearNovedad(int idUsuario, String titulo, String descripcion) throws ServiceException {
+        if (descripcion == null || descripcion.isBlank())
+            throw new ServiceException("La descripción es requerida", 400);
+        try {
+            Novedad n = new Novedad();
+            n.setIdUsuario(idUsuario);
+            n.setTitulo(titulo);
+            n.setDescripcion(descripcion);
+            int id = repo.crearNovedad(n);
+            if (id == -1) throw new ServiceException("No se pudo crear la novedad", 500);
+            return id;
+        } catch (SQLException e) {
+            throw new ServiceException("Error al crear novedad: " + e.getMessage(), 500);
+        }
+    }
+
+    public void editarNovedad(int idNovedad, int idUsuario,
+                               String titulo, String descripcion) throws ServiceException {
+        if (descripcion == null || descripcion.isBlank())
+            throw new ServiceException("La descripción es requerida", 400);
+        try {
+            boolean ok = repo.editarNovedad(idNovedad, idUsuario, titulo, descripcion);
+            if (!ok) throw new ServiceException("Novedad no encontrada o sin permiso", 404);
+        } catch (SQLException e) {
+            throw new ServiceException("Error al editar novedad: " + e.getMessage(), 500);
+        }
+    }
+
+    public void eliminarNovedad(int idNovedad, int idUsuario) throws ServiceException {
+        try {
+            boolean ok = repo.eliminarNovedad(idNovedad, idUsuario);
+            if (!ok) throw new ServiceException("Novedad no encontrada o sin permiso", 404);
+        } catch (SQLException e) {
+            throw new ServiceException("Error al eliminar novedad: " + e.getMessage(), 500);
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\java\service\WarehouseClient.java
+==================================================
+
+package service;
+
+import com.google.gson.Gson;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Properties;
+
+public class WarehouseClient {
+
+    public boolean solicitarRepuesto(int partId, int idEmpleado, int idMantenimiento, int cantidad, String token) {
+        try {
+            // Cargar configuración
+            Properties props = new Properties();
+            props.load(getClass().getClassLoader().getResourceAsStream("config.properties"));
+            String baseUrl = props.getProperty("warehouse.service.url", "http://localhost:8080/warehouse");
+
+            URL url = new URL(baseUrl + "/api/warehouse/orders/deliver");
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("Authorization", "Bearer " + token); 
+            conn.setDoOutput(true);
+
+            Map<String, Object> body = new HashMap<>();
+            body.put("partId", partId);
+            body.put("mechanicId", String.valueOf(idEmpleado));
+            body.put("maintenanceId", String.valueOf(idMantenimiento));
+            body.put("quantity", cantidad);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(new Gson().toJson(body).getBytes(StandardCharsets.UTF_8));
+            }
+
+            return (conn.getResponseCode() == 200 || conn.getResponseCode() == 201);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\src\main\resources\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/maintenance"/>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\src\main\webapp\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\classes\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maintenance\META-INF\context.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/maintenance"/>
+
+
+==================================================
+ ARCHIVO: .\target\maintenance\WEB-INF\classes\META-INF\persistence.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+
+
+==================================================
+ ARCHIVO: .\target\maintenance\WEB-INF\classes\config.properties
+==================================================
+
+# \u2500\u2500 SEGURIDAD (JWT) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+jwt.secret=mi_secreto_super_seguro_warehouse_2026
+
+# \u2500\u2500 URLS DE LOS MICROSERVICIOS (Puerto 8080 \u00danico) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+auth.service.url=http://localhost:8080/auth
+user.service.url=http://localhost:8080/user
+bike.service.url=http://localhost:8080/bike-service
+rental.service.url=http://localhost:8080/RentalService
+reservation.service.url=http://localhost:8080/ReservationService
+maintenance.service.url=http://localhost:8080/maintenance
+warehouse.service.url=http://localhost:8080/warehouse
+paymentservice.url=http://localhost:8080/paymentservice
+notification.service.url=http://localhost:8080/notification-servicew
+review.service.url=http://localhost:8080/review-servicew
+report.service.url=http://localhost:8080/report-service
+delivery.service.url=http://localhost:8080/delivery
+cache.ttl.hours=1
+
+
+==================================================
+ ARCHIVO: .\target\maintenance\WEB-INF\beans.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       bean-discovery-mode="all">
+</beans>
+
+
+==================================================
+ ARCHIVO: .\target\maintenance\WEB-INF\web.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+   version="6.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
+
+
+==================================================
+ ARCHIVO: .\target\maven-archiver\pom.properties
+==================================================
+
+artifactId=maintenance
+groupId=com.bicicletas
+version=1.0-SNAPSHOT
+
+
+==================================================
+ ARCHIVO: .\nb-configuration.xml
+==================================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>10-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+    </properties>
+</project-shared-configuration>
+
+
+==================================================
+ ARCHIVO: .\pom.xml
+==================================================
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bicicletas</groupId>
+    <artifactId>maintenance</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>maintenance</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+
+        <jakartaee.version>10.0.0</jakartaee.version>
+        <gson.version>2.13.1</gson.version>
+        <postgresql.version>42.7.7</postgresql.version>
+
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+
+    <dependencies>
+
+        <!-- Jakarta Servlet -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>${gson.version}</version>
+        </dependency>
+
+        <!-- PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>maintenance</finalName>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

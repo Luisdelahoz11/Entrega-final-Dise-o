@@ -1,0 +1,11 @@
+Model/Novelty.class
+Service/ReviewService.class
+Repository/NoveltyRepository.class
+Util/JwtUtil.class
+Client/NotificationClient.class
+Servlet/NoveltyServlet.class
+Model/Review.class
+Util/MongoConnection.class
+Repository/ReviewRepository.class
+Util/JsonUtil.class
+Servlet/ReviewServlet.class
